@@ -139,3 +139,17 @@ footer p{font-size:15px}
  .subactions>*{gap:3px}.file img{display:none}.episode{font-size:14px;gap:7px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.lesson-row{display:flex;align-items:center;border-bottom:1px solid var(--border)}
+.lesson-row .episode{flex:1;min-width:0;border:0;gap:12px}
+.external{display:grid;place-items:center;flex:none;width:42px;height:44px;color:var(--dark);border-radius:8px}
+.external:hover{background:var(--pale)}
+.help{font-size:13px;line-height:1.5;margin:16px 8px 0}
+.practice{margin-top:24px;border-bottom:1px solid var(--border);padding:0 0 14px}
+.practice summary{cursor:pointer;font-weight:600;font-size:16px;padding:6px 0}
+.practice ol{margin:10px 0 6px;padding-left:25px;color:var(--muted);max-width:820px;font-size:15px}
+.practice li{margin:10px 0;padding-left:5px}
+.practice li::marker{color:var(--rust);font-variant-numeric:tabular-nums}
+@media(max-width:1060px){.lesson-row .episode{gap:8px}.episode .duration{font-size:12px}}
+@media(max-width:860px){.lesson-row .episode{padding-right:4px}.lesson-row .external{width:38px}.episode .icon{display:none}}
+@media(max-width:740px){.help{margin:13px 0 0}.add-on{margin-top:14px}.practice{margin-top:15px}.lesson-row .episode{gap:10px;padding-right:8px}.lesson-row .external{width:42px}}
+@media(max-width:365px){.lesson-row .episode{gap:7px;padding-left:4px;padding-right:5px}.episodeTitle{font-size:13px}}
