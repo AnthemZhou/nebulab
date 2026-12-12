@@ -194,38 +194,47 @@ function currentSection(){
 window.addEventListener('scroll',currentSection,{passive:true})
 currentSection()
 
-// The single film and the downloadable stills have independent viewers.
+// Use the same muted loop in the page and its enlarged view.
 const reel=$('.reel')
 const film=$('#film')
 const motion=$('#motion')
+const resume=$('.resume')
 const screening=$('#screening')
-const cinema=$('#cinema')
 const still=$('#still')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let inFrame=false
 let autoplay=!reduced.matches && !navigator.connection?.saveData
+function filmVisible(){
+  return (inFrame || screening.open) && !document.hidden && !viewer.open
+}
+function playback(){
+  const paused=film.paused
+  resume.hidden=!paused || !filmVisible()
+  motion.setAttribute('aria-label',paused?'Play / 播放':'Pause / 暂停')
+}
 function syncFilm(){
-  if (!inFrame || !autoplay || document.hidden || viewer.open || screening.open || film.hidden) {
+  if (motion.hidden) return
+  if (!autoplay || !filmVisible()) {
     film.pause()
+    playback()
     return
   }
   if (!film.src) film.src=film.dataset.src
   film.muted=true
-  film.play().catch(err=>{if(err.name!=='AbortError') autoplay=false})
-}
-function playback(){
-  motion.classList.toggle('playing',!film.paused)
-  motion.setAttribute('aria-label',film.paused?'Play / 播放':'Pause / 暂停')
+  film.play().catch(err=>{
+    if (err.name==='AbortError') return
+    autoplay=false
+    playback()
+  })
 }
 motion.onclick=()=>{autoplay=film.paused;syncFilm()}
 film.onplay=film.onpause=playback
-film.onerror=()=>{film.hidden=true;motion.hidden=true}
+film.onerror=()=>{motion.hidden=true;still.hidden=false}
 document.addEventListener('visibilitychange',syncFilm)
 viewer.addEventListener('close',syncFilm)
 frame.addEventListener('click',syncFilm)
 reduced.addEventListener('change',()=>{
   autoplay=!reduced.matches && !navigator.connection?.saveData
-  if(reduced.matches) cinema.pause()
   syncFilm()
 })
 if ('IntersectionObserver' in window) {
@@ -237,25 +246,15 @@ if ('IntersectionObserver' in window) {
 
 $('#enlarge').onclick=()=>{
   if(!screening.showModal) {
-    window.open(film.hidden?film.poster:film.dataset.src,'_blank','noopener')
+    window.open(motion.hidden?film.poster:film.dataset.src,'_blank','noopener')
     return
   }
+  screening.append(motion)
   screening.showModal()
   syncFilm()
-  cinema.hidden=film.hidden || !!cinema.error
-  still.hidden=!cinema.hidden
-  if(cinema.hidden) return
-  if(!cinema.src) cinema.src=film.dataset.src
-  if(film.readyState>=1) cinema.currentTime=film.currentTime
-  if(autoplay) cinema.play().catch(()=>{})
 }
-cinema.onerror=()=>{cinema.hidden=true;still.hidden=false}
 screening.addEventListener('close',()=>{
-  if (!cinema.hidden && cinema.readyState>=2){
-    autoplay=!cinema.paused
-    if (film.readyState>=1) film.currentTime=cinema.currentTime
-  }
-  cinema.pause()
+  reel.append(motion)
   syncFilm()
 })
 
