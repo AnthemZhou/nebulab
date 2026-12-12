@@ -48,7 +48,7 @@ function play(index) {
   iframe.allow='autoplay; fullscreen; picture-in-picture'
   iframe.allowFullscreen=true
   iframe.referrerPolicy='strict-origin-when-cross-origin'
-  const params=new URLSearchParams({bvid:selected.dataset.bvid,page:1,autoplay:1,danmaku:0})
+  const params=new URLSearchParams({bvid:selected.dataset.bvid,p:1,autoplay:1,danmaku:0})
   iframe.src='https://player.bilibili.com/player.html?'+params
   player.replaceChildren(iframe)
   if(player.getBoundingClientRect().top<0)player.scrollIntoView({block:'start'})
