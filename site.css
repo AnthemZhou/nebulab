@@ -98,7 +98,7 @@ h3,.practice summary,.episodeTitle {font-size:var(--large);line-height:1.22;lett
 .gallery,.list {min-width:0}
 .intro,.all-files {font-size:var(--file-title);line-height:1.5;letter-spacing:-.02em}
 :root[lang=zh] :is(.intro,.all-files) {letter-spacing:0}
-.intro {margin-bottom:clamp(24px,2vw,50px);text-wrap:pretty}
+.intro {margin-bottom:clamp(24px,2vw,50px);text-wrap:balance}
 #frame,#play {display:block;width:100%;position:relative;aspect-ratio:16 / 9;overflow:hidden;border-radius:11px;background:#101010;color:white}
 #frame {cursor:zoom-in}
 #preview {scroll-margin-top:9px}
