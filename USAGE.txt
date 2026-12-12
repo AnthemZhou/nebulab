@@ -1,0 +1,74 @@
+NEBULAB  /  SABZERUZ FESTIVAL
+Usage and credits  ·  授权范围与署名
+Anthem Zhou (一周不剩)  ·  2026
+
+WHAT YOU CAN REUSE
+
+Anthem Zhou licenses the original node groups and original technical
+implementation in these Blender projects under the MIT License. This
+includes original geometry, shading, animation and compositing node logic.
+You may study, change, share and use this work in commercial projects.
+
+When you distribute copies or substantial portions of the MIT-covered
+work, including inside another .blend file, include the copyright and
+permission notices in LICENSE-MIT.txt. Keep this scope note with the
+license to help the next person distinguish the covered parts.
+
+For example, you can adapt a petal generator or a hatching node to make
+your own flowers for a paid project. Build your own visual design, and
+use assets you have the right to use. A social tag is welcome and optional.
+
+OTHER MATERIALS
+
+This is an unofficial educational fan study inspired by Genshin Impact.
+It is not affiliated with or endorsed by HoYoverse. The MIT grant covers
+only the original technical work described above. It grants no rights
+to Genshin Impact names, logos, characters, artwork, motifs or other
+third-party material. Nor does it clear the commercial use of a recreated
+scene or a close imitation of specific game imagery.
+
+Textures, reference artwork, preview images, videos, third-party node
+assets and Blender's bundled assets are outside this MIT grant. Their
+respective rights and terms apply. The three environment maps
+BackLight_4K_00.hdr, BackLight_4K_01.hdr and HMI.exr are supplied with
+the projects to preserve the lighting. Their inclusion does not grant
+a separate license to redistribute them as assets.
+
+Check permissions before publishing or selling work that retains protected
+material. Unauthorized use may infringe others' rights. For commercial
+work, replace game-specific designs and any assets without a clear license.
+If in doubt, obtain permission from the relevant rights holder.
+
+
+可以复用的部分
+
+Anthem Zhou（一周不剩）以 MIT 许可开放本人原创的节点组和工程技术实现，
+包括原创的几何、着色、动画及合成节点逻辑。你可以学习、修改、分享，
+也可以将这些技术用于商业项目。
+
+如果你分发受 MIT 许可的内容或其中的实质性部分，包括把节点放进另一个
+.blend 工程再分发，请保留 LICENSE-MIT.txt 中的版权声明和许可声明。
+建议同时附上本说明，让接收者了解授权范围。
+
+例如，你可以修改花瓣生成器或排线节点，用自己的设计和有权使用的素材，
+为客户制作原创花卉。欢迎发布作品时 @ 我，社交平台标记完全自愿。
+
+其他素材和商业使用
+
+这是以学习为目的的《原神》非官方同人研究，未获官方背书。上述 MIT 许可
+仅覆盖作者有权授权的原创技术部分，不授予《原神》的名称、标识、角色、
+原画、图案等第三方权益。作者也无法为复刻场景或高度还原游戏具体视觉
+表达的商业使用提供授权或保证。
+
+工程内的贴图、参考美术、预览图、教程视频、第三方节点资产及 Blender
+自带资产均不在本次 MIT 授权范围内，相关权利和原有条款由各自权利人保留。
+三张环境贴图 BackLight_4K_00.hdr、BackLight_4K_01.hdr 和 HMI.exr 随工程
+提供以保留光照效果，不因此获得将它们作为独立素材分发的许可。
+
+公开发布或销售保留他人受保护内容的作品前，请核实相应权限。未经许可
+使用可能产生侵权风险。商业项目建议自行设计造型与图案，替换授权不明的
+素材，必要时向相应权利人取得许可。
+
+Project / 项目  https://anthemzhou.github.io/nebulab/
+MIT              https://opensource.org/license/mit
+HoYoverse        https://genshin.hoyoverse.com/en-us/company/terms
