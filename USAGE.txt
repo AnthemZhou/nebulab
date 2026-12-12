@@ -9,6 +9,12 @@ implementation in these Blender projects under the MIT License. This
 includes original geometry, shading, animation and compositing node logic.
 You may study, change, share and use this work in commercial projects.
 
+NEBULAB Soft Key 01 (NEBULAB-Soft-Key-01.hdr) and its source generator
+(soft_key.py) are also released under the MIT License. This synthetic 6K
+light was generated with mathematical functions. You may use it in other
+scenes, modify it and redistribute it with the license notices below.
+Source  https://github.com/AnthemZhou/nebulab/tree/main/lighting
+
 When you distribute copies or substantial portions of the MIT-covered
 work, including inside another .blend file, include the copyright and
 permission notices in LICENSE-MIT.txt. Keep this scope note with the
@@ -22,17 +28,14 @@ OTHER MATERIALS
 
 This is an unofficial educational fan study inspired by Genshin Impact.
 It is not affiliated with or endorsed by HoYoverse. The MIT grant covers
-only the original technical work described above. It grants no rights
+only the original technical work, Soft Key 01 and its generator. It grants no rights
 to Genshin Impact names, logos, characters, artwork, motifs or other
 third-party material. Nor does it clear the commercial use of a recreated
 scene or a close imitation of specific game imagery.
 
-Textures, reference artwork, preview images, videos, third-party node
-assets and Blender's bundled assets are outside this MIT grant. Their
-respective rights and terms apply. The three environment maps
-BackLight_4K_00.hdr, BackLight_4K_01.hdr and HMI.exr are supplied with
-the projects to preserve the lighting. Their inclusion does not grant
-a separate license to redistribute them as assets.
+Other textures, reference artwork, preview images, videos, third-party
+node assets and Blender's bundled assets are outside this MIT grant.
+Their respective rights and terms apply.
 
 Check permissions before publishing or selling work that retains protected
 material. Unauthorized use may infringe others' rights. For commercial
@@ -46,6 +49,11 @@ Anthem Zhou（一周不剩）以 MIT 许可开放本人原创的节点组和工�
 包括原创的几何、着色、动画及合成节点逻辑。你可以学习、修改、分享，
 也可以将这些技术用于商业项目。
 
+NEBULAB Soft Key 01（NEBULAB-Soft-Key-01.hdr）和生成器 soft_key.py
+同样采用 MIT 许可。这是一张通过数学函数生成的 6K 棚拍环境光贴图。
+可以将它用于其他场景、修改或单独分发，分发时请遵守下方的许可声明要求。
+生成器源文件  https://github.com/AnthemZhou/nebulab/tree/main/lighting
+
 如果你分发受 MIT 许可的内容或其中的实质性部分，包括把节点放进另一个
 .blend 工程再分发，请保留 LICENSE-MIT.txt 中的版权声明和许可声明。
 建议同时附上本说明，让接收者了解授权范围。
@@ -56,14 +64,12 @@ Anthem Zhou（一周不剩）以 MIT 许可开放本人原创的节点组和工�
 其他素材和商业使用
 
 这是以学习为目的的《原神》非官方同人研究，未获官方背书。上述 MIT 许可
-仅覆盖作者有权授权的原创技术部分，不授予《原神》的名称、标识、角色、
+覆盖上述原创技术、Soft Key 01 及其生成器，不授予《原神》的名称、标识、角色、
 原画、图案等第三方权益。作者也无法为复刻场景或高度还原游戏具体视觉
 表达的商业使用提供授权或保证。
 
-工程内的贴图、参考美术、预览图、教程视频、第三方节点资产及 Blender
-自带资产均不在本次 MIT 授权范围内，相关权利和原有条款由各自权利人保留。
-三张环境贴图 BackLight_4K_00.hdr、BackLight_4K_01.hdr 和 HMI.exr 随工程
-提供以保留光照效果，不因此获得将它们作为独立素材分发的许可。
+其他贴图、参考美术、预览图、教程视频、第三方节点资产及 Blender 自带资产
+均不在本次 MIT 授权范围内，相关权利和原有条款由各自权利人保留。
 
 公开发布或销售保留他人受保护内容的作品前，请核实相应权限。未经许可
 使用可能产生侵权风险。商业项目建议自行设计造型与图案，替换授权不明的
