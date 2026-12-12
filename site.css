@@ -45,9 +45,12 @@ h1 {font-size:5.37vw;line-height:1.027;margin:4.1vw 0 4.85vw;letter-spacing:-.04
 [lang=zh] h1 {font-size:5vw;letter-spacing:-.036em;line-height:1.14;font-weight:400}
 .bloom {display:inline-block;white-space:nowrap}
 .bud {position:relative;display:inline-block;color:transparent;width:.692em}
-.bud:after {content:'';position:absolute;inset:0 .028em 0 .014em;background:center 72% / 100% auto no-repeat url(assets/mark.svg);transform-origin:50% 60%;transition:transform 1.1s var(--ease)}
-[data-theme=light] .bud:after {filter:invert(1)}
-.bloom:hover .bud:after {transform:rotate(135deg)}
+.bud svg {position:absolute;width:.65em;height:.65em;top:60%;left:50%;color:var(--text);transform:translate(-50%,-50%);transition:transform 1.1s var(--ease)}
+.bloom:hover .bud svg {transform:translate(-50%,-50%) rotate(135deg)}
+@media(forced-colors:active) {
+  .bud {color:inherit}
+  .bud svg {display:none}
+}
 /* The title and the controls travel together as the five panels slide. */
 .reel {--part:7.15%;--gap:1.44%;--size:calc(100% - 4 * (var(--part) + var(--gap)));--index:0;--inset:clamp(17px,1.95vw,38px);--time:.58s;position:relative;height:max(365px,35.55vw);color:white;isolation:isolate;touch-action:pan-y pinch-zoom}
 .strip {position:absolute;inset:0;display:flex;gap:var(--gap)}
