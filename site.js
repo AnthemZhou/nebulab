@@ -7,12 +7,14 @@ const tr = (en,zh) => chinese() ? zh : en
 const frame = $('#frame')
 const picture = $('#frame img')
 const gallery = [
-  ['sabzeruz','Original render','原始版渲染','White and lilac flowers with golden stems','金色花茎与白紫色花瓣'],
-  ['study','Study version','优化版渲染','The flowers in the reorganized scene','重新整理节点后的花丛'],
-  ['petals','Petal detail','花瓣图案','A symmetrical orange and green flower motif','橙色与绿色的对称花纹'],
+  ['sabzeruz','Original · Frame 100','原始版 · 第 100 帧','White and lilac flowers with golden stems','金色花茎与白紫色花瓣'],
+  ['study','Study version · Frame 116','优化版 · 第 116 帧','The flowers in the reorganized scene','重新整理节点后的花丛'],
+  ['petals','Flower pattern','小花的花纹','A symmetrical orange and green flower motif','橙色与绿色的对称花纹'],
   ['flowers','Procedural flowers','程序化小花','Shader nodes and a collection of generated flower patterns','材质节点和不同样式的程序化花纹'],
-  ['nodes','Inside Blender','节点示例','Hatching node setup in the Blender editor','Blender 中的排线节点示例']
+  ['nodes','Hatching nodes','排线节点','Hatching node setup in the Blender editor','Blender 中的排线节点示例']
 ]
+const viewer = $('#viewer')
+const large = $('#large')
 let slide = 0
 function show(i) {
   slide = (i + gallery.length) % gallery.length
@@ -22,18 +24,48 @@ function show(i) {
   picture.alt = tr(desc,descZh)
   $('#caption').textContent = tr(en,zh)
   $('#counter').textContent = '0' + (slide+1) + ' / 05'
+  if (viewer.open) {
+    large.src = picture.src
+    large.alt = picture.alt
+    $('#largeCaption').textContent = tr(en, zh)
+  }
 }
 $('#prev').onclick = () => show(slide-1)
 $('#next').onclick = () => show(slide+1)
-let start
-frame.addEventListener('touchstart',e=>{start=e.touches[0]}, {passive:true})
-frame.addEventListener('touchend',e=>{
-  if (!start) return
-  const {clientX,clientY}=e.changedTouches[0]
-  const dx=clientX-start.clientX
-  if (Math.abs(dx)>44 && Math.abs(dx)>Math.abs(clientY-start.clientY)) show(slide+(dx<0?1:-1))
-  start=null
-},{passive:true})
+$('.back').onclick = () => show(slide-1)
+$('.forward').onclick = () => show(slide+1)
+$('.close').onclick = () => viewer.close()
+viewer.onclick = e => { if (e.target===viewer) viewer.close() }
+viewer.onkeydown = e => {
+  if (e.key==='ArrowLeft') show(slide-1)
+  if (e.key==='ArrowRight') show(slide+1)
+}
+let swipedAt = -1000
+frame.onclick = e => {
+  if (e.detail && performance.now()-swipedAt < 400) return
+  if (!viewer.showModal) {
+    window.open(picture.src,'_blank','noopener')
+    return
+  }
+  viewer.showModal()
+  show(slide)
+}
+for (const image of [frame,large]) {
+  let start
+  image.addEventListener('touchstart',e=>{
+    start=e.touches.length===1 ? e.touches[0] : null
+  }, {passive:true})
+  image.addEventListener('touchend',e=>{
+    if (!start) return
+    const dx=e.changedTouches[0].clientX-start.clientX
+    const dy=e.changedTouches[0].clientY-start.clientY
+    start=null
+    if (Math.abs(dx)>44 && Math.abs(dx)>Math.abs(dy)) {
+      swipedAt=performance.now()
+      show(slide+(dx<0?1:-1))
+    }
+  }, {passive:true})
+}
 const episodes = [...document.querySelectorAll('.episode')]
 const player = $('#player')
 let lesson = 0
@@ -62,7 +94,7 @@ function play(index) {
 })
 function setLanguage(lang) {
   root.lang=lang
-  document.title=tr('NEBULAB — Free Blender Files & Tutorials · Sabzeruz Festival','NEBULAB · 花神诞祭 Blender 免费工程与视频教程')
+  document.title=tr('NEBULAB — Free Blender Files & Tutorials · Sabzeruz Festival','花神诞祭 · Blender 工程和教程 | NEBULAB')
   show(slide)
   if (player.querySelector('iframe')) player.querySelector('iframe').title=lessonTitle()
   $('.copyalt').hidden=true
@@ -86,7 +118,7 @@ copy.onclick = async ()=>{
   try {
     await navigator.clipboard.writeText(url)
     copy.disabled=true
-    $('#announce').textContent=label.textContent=tr('Link copied','已复制链接')
+    $('#announce').textContent=label.textContent=tr('Link copied','链接复制好了')
     setTimeout(()=>{label.textContent=normal;copy.disabled=false;$('#announce').textContent=''},2000)
   } catch {
     const input=$('.copyalt input')
