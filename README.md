@@ -10,6 +10,9 @@ A four-part Blender study by Anthem Zhou (一周不剩). Explore procedural mode
 petal patterns, animation and compositing in EEVEE. The lessons are in Mandarin.
 Both the project page and the download notes are available in English and Chinese.
 
+The eight-second loop on the website uses the flower models with new lighting
+and materials. For the scene shown above, open `Original.blend` at frame 100.
+
 [Download all four projects](https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival.zip) · [Individual downloads](https://anthemzhou.github.io/nebulab/#files) · [Tutorials](https://anthemzhou.github.io/nebulab/#tutorials)
 
 Extract the entire archive and leave the shared `Textures` folder beside the four
@@ -20,6 +23,9 @@ the closest match to the preview. Tested with Blender 5.1.2. The optional
 请完整解压，保留与工程同级的 `Textures` 文件夹。学习节点推荐先看
 `Study.blend`，对照成片请打开 `Original.blend`。本系列共四集中文教程，
 涵盖几何节点建模、程序化材质、动画与合成。
+
+首页的 8 秒短片是用同一套花的模型换了灯光和材质单独渲的。
+想看上图的效果，可以打开 `Original.blend`，把时间轴拖到第 100 帧。
 
 ## NEBULAB Soft Key 01 · 6K HDR
 

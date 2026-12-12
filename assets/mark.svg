@@ -1,10 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
- <defs>
-  <linearGradient id="sun" x1=".2" y1=".05" x2=".8" y2=".95"><stop stop-color="#fff3cb"/><stop offset="1" stop-color="#f5bd77"/></linearGradient>
-  <path id="petal" d="M23 21C12 17 15 7 24 .5 31 7 35 17 25 21L24 8Z"/>
- </defs>
- <g fill="url(#sun)">
-  <use href="#petal"/><use href="#petal" transform="rotate(90 24 24)"/><use href="#petal" transform="rotate(180 24 24)"/><use href="#petal" transform="rotate(270 24 24)"/>
-  <path d="m24 20 3 4-3 4-3-4ZM32 9c5-1 6-2 7-8 1 6 2 7 7 8-5 1-6 2-7 8-1-6-2-7-7-8ZM4 37c4-.5 4.5-1 5-5 .5 4 1 4.5 5 5-4 .5-4.5 1-5 5-.5-4-1-4.5-5-5Z"/>
- </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 48 48" fill="none" stroke="#f6f6f3" stroke-width="3.3">
+ <ellipse rx="8.6" ry="21.7" transform="rotate(22.5)"/>
+ <ellipse rx="8.6" ry="21.7" transform="rotate(67.5)"/>
+ <ellipse rx="8.6" ry="21.7" transform="rotate(112.5)"/>
+ <ellipse rx="8.6" ry="21.7" transform="rotate(157.5)"/>
 </svg>

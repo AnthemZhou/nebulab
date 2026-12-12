@@ -82,8 +82,11 @@ function play(index) {
   const {aid,bvid,cid}=selected.dataset
   const params=new URLSearchParams({isOutside:'true',aid,bvid,cid,p:1,autoplay:1,danmaku:0})
   iframe.src='https://player.bilibili.com/player.html?'+params
+  $('#source a').href=selected.href
+  $('#source span').textContent=lessonTitle()
+  $('#source').hidden=false
   player.replaceChildren(iframe)
-  if(player.getBoundingClientRect().top<0)player.scrollIntoView({block:'start'})
+  if(player.getBoundingClientRect().top<$('header').offsetHeight)player.scrollIntoView({block:'start'})
 }
 ;[$('#play'),...episodes].forEach((el,i)=>{
   el.addEventListener('click',e=>{
@@ -96,14 +99,18 @@ function setLanguage(lang) {
   root.lang=lang
   document.title=tr('NEBULAB — Free Blender Files & Tutorials · Sabzeruz Festival','花神诞祭 · Blender 工程和教程 | NEBULAB')
   show(slide)
-  if (player.querySelector('iframe')) player.querySelector('iframe').title=lessonTitle()
+  for(const img of document.querySelectorAll('.shot img')) img.alt=img.dataset[lang]
+  if (player.querySelector('iframe')) {
+    player.querySelector('iframe').title=lessonTitle()
+    $('#source span').textContent=lessonTitle()
+  }
   $('.copyalt').hidden=true
 }
 const initial = new URL(location.href).searchParams.get('lang')
 setLanguage(initial==='zh' ? 'zh' : 'en')
 $('#lang').onclick = ()=>{
   setLanguage(chinese()?'en':'zh')
-  if (location.protocol==='https:') {
+  if (/^https?:$/.test(location.protocol)) {
     const url=new URL(location.href)
     if (chinese()) url.searchParams.set('lang','zh')
     else url.searchParams.delete('lang')
@@ -129,3 +136,128 @@ copy.onclick = async ()=>{
     input.setSelectionRange(0,url.length)
   }
 }
+
+// Keep the page navigation usable on a small screen and with the keyboard.
+const nav = $('#nav')
+const menu = $('#menu')
+function toggleMenu(open) {
+  menu.setAttribute('aria-expanded',String(open))
+  nav.classList.toggle('visible',open)
+}
+menu.onclick = () => {
+  const open=menu.getAttribute('aria-expanded')!=='true'
+  toggleMenu(open)
+  if (open) nav.querySelector('a').focus({preventScroll:true})
+}
+document.addEventListener('click',e=>{
+  if(!menu.contains(e.target)) toggleMenu(false)
+})
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && nav.classList.contains('visible')){
+    toggleMenu(false)
+    menu.focus()
+  }
+})
+const theme=$('#theme')
+function switchTheme(light) {
+  root.dataset.theme=light?'light':'dark'
+  theme.setAttribute('aria-pressed',String(light))
+  $('meta[name=theme-color]').content=light?'#f5f5f2':'#1b1b1b'
+}
+switchTheme(root.dataset.theme==='light')
+theme.onclick=()=>{
+  switchTheme(root.dataset.theme!=='light')
+  try {localStorage.setItem('nebulab-theme',root.dataset.theme)} catch {}
+}
+const sections=[...nav.querySelectorAll('a[href^="#"]')]
+function currentSection(){
+  const cur=sections.filter(el=>$(el.hash).getBoundingClientRect().top<innerHeight*.35).pop()
+  sections.forEach(el=>{
+    el.classList.toggle('active',el===cur)
+    if (el===cur) el.setAttribute('aria-current','location')
+    else el.removeAttribute('aria-current')
+  })
+}
+window.addEventListener('scroll',currentSection,{passive:true})
+currentSection()
+
+const reel=$('.reel')
+const shots=[...reel.querySelectorAll('.shot')]
+const labels=[...document.querySelectorAll('.view-name')]
+const film=$('#film')
+const motion=$('#motion')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let scene=0
+let inFrame=false
+let autoplay=!reduced.matches && !navigator.connection?.saveData
+function syncFilm(){
+  if (!inFrame || !autoplay || scene!==0 || document.hidden || viewer.open){
+    film.pause()
+    return
+  }
+  if (!film.src) film.src=film.dataset.src
+  film.muted=true
+  film.play().catch(err=>{
+    if(err.name!=='AbortError') autoplay=false
+  })
+}
+function playback(){
+  motion.classList.toggle('playing',!film.paused)
+  motion.setAttribute('aria-label',film.paused?'Play / 播放':'Pause / 暂停')
+}
+motion.onclick=()=>{autoplay=film.paused;syncFilm()}
+film.onplay=film.onpause=playback
+film.onerror=()=>{film.hidden=true;motion.hidden=true}
+document.addEventListener('visibilitychange',syncFilm)
+viewer.addEventListener('close',syncFilm)
+frame.addEventListener('click',syncFilm)
+reduced.addEventListener('change',()=>{autoplay=!reduced.matches;syncFilm()})
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(entries=>{
+    inFrame=entries[0].isIntersecting
+    syncFilm()
+  }).observe(reel)
+} else {inFrame=true;syncFilm()}
+
+let expandTimer
+function expand(i){
+  clearTimeout(expandTimer)
+  scene=(i+shots.length)%shots.length
+  reel.style.setProperty('--index',scene)
+  shots.forEach((el,index)=>{
+    el.setAttribute('aria-pressed',String(index===scene))
+    labels[index].hidden=index!==scene
+  })
+  $('.shot-title').replaceChildren(...[...labels[scene].children].map(n=>n.cloneNode(true)))
+  $('#count').textContent='0'+(scene+1)+' / 05'
+  motion.hidden=scene!==0 || film.hidden
+  syncFilm()
+  reel.dispatchEvent(new Event('viewchange'))
+}
+shots.forEach((el,i)=>{
+  el.onclick=()=>expand(i)
+  el.addEventListener('pointerenter',e=>{
+    if(e.pointerType==='mouse' && i!==scene && !reduced.matches)
+      expandTimer=setTimeout(()=>expand(i),230)
+  })
+  el.addEventListener('pointerleave',()=>clearTimeout(expandTimer))
+})
+$('#before').onclick=()=>expand(scene-1)
+$('#after').onclick=()=>expand(scene+1)
+reel.onkeydown=e=>{
+  if(e.key!=='ArrowLeft' && e.key!=='ArrowRight') return
+  e.preventDefault()
+  expand(scene+(e.key==='ArrowLeft'?-1:1))
+  if(e.target.matches('.shot')) shots[scene].focus({preventScroll:true})
+}
+let origin
+reel.addEventListener('touchstart',e=>{
+  origin=e.touches.length===1 ? e.touches[0] : null
+},{passive:true})
+reel.addEventListener('touchend',e=>{
+  if (!origin) return
+  const x=e.changedTouches[0].clientX-origin.clientX
+  const y=e.changedTouches[0].clientY-origin.clientY
+  origin=null
+  if(Math.abs(x)>42 && Math.abs(x)>Math.abs(y)*1.35) expand(scene+(x<0?1:-1))
+},{passive:true})

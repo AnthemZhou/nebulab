@@ -4,26 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NEBULAB — Free Blender Files &amp; Tutorials · Sabzeruz Festival</title>
-<meta name="theme-color" content="#11132d">
+<meta name="theme-color" content="#1b1b1b">
 <meta name="description" content="I made the flowers from Genshin Impact’s Sabzeruz Festival in Blender. Download the files and follow my four tutorials on Geometry Nodes and shaders.">
-<link rel="preload" href="assets/moonflower.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="assets/nocturne.jpg" as="image" fetchpriority="high">
 <link rel="canonical" href="https://anthemzhou.github.io/nebulab/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NEBULAB">
 <meta property="og:title" content="Sabzeruz Festival · Free Blender files by NEBULAB">
 <meta property="og:description" content="Get my Blender scenes, node groups and studio light, and see how I made the flowers in four free tutorials.">
 <meta property="og:url" content="https://anthemzhou.github.io/nebulab/">
-<meta property="og:image" content="https://anthemzhou.github.io/nebulab/assets/moonflower.jpg">
-<meta property="og:image:width" content="1881">
-<meta property="og:image:height" content="836">
-<meta property="og:image:alt" content="An illustrated moonlit scene with a luminous flower floating over an outstretched hand.">
+<meta property="og:image" content="https://anthemzhou.github.io/nebulab/assets/nocturne.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="810">
+<meta property="og:image:alt" content="A lighting study of the Sabzeruz flowers, rendered in copper and blue for NEBULAB.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@Anthem_Zhou">
-<meta name="twitter:image" content="https://anthemzhou.github.io/nebulab/assets/moonflower.jpg">
-<link rel="icon" type="image/svg+xml" href="assets/mark.svg?v=2136ae070693">
-<link rel="stylesheet" href="site.css?v=c1fa06f4f5af">
-<script>if (new URLSearchParams(location.search).get('lang')==='zh') document.documentElement.lang='zh'</script>
-<script defer src="site.js?v=2f456005c1b9"></script>
+<meta name="twitter:image" content="https://anthemzhou.github.io/nebulab/assets/nocturne.jpg">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg?v=5bb759a0e8f2">
+<link rel="stylesheet" href="site.css?v=44dd768e458b">
+<script>if (new URLSearchParams(location.search).get('lang')==='zh') document.documentElement.lang='zh'
+try { if(localStorage.getItem('nebulab-theme')==='light') document.documentElement.dataset.theme='light' } catch {}</script>
+<script defer src="site.js?v=f94587d4698c"></script>
+<script defer src="lens.js?v=3995e835b8a0"></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
@@ -35,61 +37,88 @@
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M3 3h5l13 18h-5zM21 3l-7.4 8.4M3 21l7.5-8.5"/></symbol>
 <symbol id="i-link" viewBox="0 0 24 24"><path d="M9.5 14.5l5-5m-3.7-3L13 4.3a4.8 4.8 0 0 1 6.7 6.8l-3 3a4.8 4.8 0 0 1-5.2 1m1.7 2.4L11 19.7a4.8 4.8 0 0 1-6.7-6.8l3-3a4.8 4.8 0 0 1 5.2-1"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></symbol>
-<symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .4C13.35 9.1 14.9 10.6 23.6 12 14.9 13.4 13.35 14.9 12 23.6 10.65 14.9 9.1 13.4.4 12 9.1 10.6 10.65 9.1 12 .4Z"/></symbol>
 <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
-<symbol id="i-compass" viewBox="0 0 24 24"><path stroke-width="1" d="M12 1 15 9 23 12 15 15 12 23 9 15 1 12 9 9Z"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.6 15A9 9 0 0 1 9 4.4 8.4 8.4 0 1 0 19.6 15Z" fill="currentColor"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1v2M12 21v2M1 12h2M21 12h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path stroke-width="4" d="M4 12h.01M12 12h.01M20 12h.01"/></symbol>
 </svg>
 <header><div class="wrap head">
- <a class="brand" href="#top"><img src="assets/mark.svg?v=2136ae070693" width="37" height="37" alt="">NEBULAB</a>
- <nav aria-label="Contents / 目录">
-  <a href="#files"><span lang="en">Downloads</span><span lang="zh">工程下载</span></a><svg class="icon" width="8" height="8" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg>
-  <a href="#tutorials"><span lang="en">Tutorials</span><span lang="zh">视频教程</span></a><svg class="icon" width="8" height="8" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg>
-  <a href="#usage"><span lang="en">License</span><span lang="zh">使用说明</span></a>
+ <a class="brand" href="#top"><img src="assets/mark.svg?v=5bb759a0e8f2" width="42" height="36" alt="">NEBULAB</a>
+ <nav aria-label="Contents / 目录" id="nav">
+  <a class="pill active" href="#top"><span lang="en">Project</span><span lang="zh">作品</span></a>
+  <a class="pill" href="#files"><span lang="en">Downloads</span><span lang="zh">工程下载</span></a>
+  <a class="pill tutorials" href="#tutorials"><span lang="en">Tutorials</span><span lang="zh">视频教程</span><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></a>
+  <a class="pill" href="#usage"><span lang="en">Usage</span><span lang="zh">使用说明</span></a>
+  <a class="pill" href="https://www.instagram.com/anthemzhou/" target="_blank" rel="noopener noreferrer">Instagram<svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a>
  </nav>
  <div class="tools">
-  <a aria-label="Instagram @anthemzhou" href="https://www.instagram.com/anthemzhou/" target="_blank" rel="noopener"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-insta"/></svg></a>
-  <a aria-label="X @Anthem_Zhou" href="https://x.com/Anthem_Zhou" target="_blank" rel="noopener"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg></a>
-  <button class="lang" type="button" id="lang" aria-label="中文 / English"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg><span lang="en">中文</span><span lang="zh">EN</span></button>
+  <button class="pill" type="button" id="lang" aria-label="中文 / English"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg><span lang="en">中文</span><span lang="zh">EN</span></button>
+  <button class="pill" type="button" id="theme" aria-label="Light mode / 浅色模式" aria-pressed="false"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg></button>
+  <button class="pill" type="button" id="menu" aria-label="Menu / 菜单" aria-controls="nav" aria-expanded="false"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-more"/></svg><svg class="icon" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
  </div>
 </div></header>
 <main>
-<div class="hero">
- <div class="painting" aria-hidden="true"></div>
- <div class="wrap stage">
- <div class="intro">
-  <div class="kicker"><span class="ray"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg></span><span lang="en">Genshin Impact　·　Blender Fan Art</span><span lang="zh">原神二创　·　Blender 教程</span></div>
-  <h1><span lang="zh">花神诞祭</span><span lang="en">Sabzeruz <em>Festival</em></span></h1>
-  <div class="byline"><a href="https://www.instagram.com/anthemzhou/" target="_blank" rel="noopener"><span lang="en">Anthem Zhou</span><span lang="zh">一周不剩</span><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a><svg class="icon" width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg>Blender 5.1.2<i></i>EEVEE</div>
-  <p><span lang="en">I made four tutorials on these flowers, from modeling the petals and drawing their patterns to making them sway. Grab the Blender files and follow along.</span><span lang="zh">我把这几朵小花的做法录成了四期教程，从建模、画花纹，一直讲到怎么让花动起来。工程和节点都在下面，大家按需下载就好～</span></p>
-  <div class="actions">
-   <a class="download" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival.zip" download><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg><span lang="en">Free download</span><span lang="zh">免费下载工程</span><small>6.7 MB</small></a>
-   <a class="watch" href="#tutorials"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg><span lang="en">Watch tutorials</span><span lang="zh">看教程</span></a>
+<section class="wrap hero" aria-label="Sabzeruz Festival / 花神诞祭">
+ <h1><span lang="en">I made these <span class="bloom">fl<span class="bud">o</span>wers</span> in Blender.<br> Let me show you how.</span><span lang="zh">我用 Blender 做了几朵花，<br>教程和工程都在这儿。</span></h1>
+ <div class="reel" role="group" aria-label="Five views / 五个视角">
+  <div class="strip">
+   <button type="button" class="shot" aria-pressed="true" aria-label="Lighting study / 灯光测试">
+    <img src="assets/nocturne.jpg" alt="Flowers in blue and amber light" data-en="Flowers in blue and amber light" data-zh="蓝橙色光下的花丛" draggable="false" fetchpriority="high"><video id="film" muted playsinline loop preload="none" poster="assets/nocturne.jpg" data-src="assets/nocturne.mp4" aria-hidden="true"></video><span class="no" aria-hidden="true">01</span></button>
+   <button type="button" class="shot" aria-pressed="false" aria-label="Wireframe / 模型线框">
+    <img src="assets/topology.jpg" alt="Petal geometry in blue wireframe" data-en="Petal geometry in blue wireframe" data-zh="蓝色线框下的花瓣结构" draggable="false" fetchpriority="auto"><span class="no" aria-hidden="true">02</span></button>
+   <button type="button" class="shot" aria-pressed="false" aria-label="Original scene · Frame 100 / 原始版工程 · 第 100 帧">
+    <img src="assets/sabzeruz.webp" alt="The original scene with gold stems and pale lilac petals" data-en="The original scene with gold stems and pale lilac petals" data-zh="原始版工程的金色花枝与白紫花瓣" draggable="false" fetchpriority="auto"><span class="no" aria-hidden="true">03</span></button>
+   <button type="button" class="shot" aria-pressed="false" aria-label="Petal detail / 花瓣特写">
+    <img src="assets/amber.jpg" alt="Close-up of copper petals" data-en="Close-up of copper petals" data-zh="暖橙色的花瓣特写" draggable="false" fetchpriority="auto"><span class="no" aria-hidden="true">04</span></button>
+   <button type="button" class="shot" aria-pressed="false" aria-label="Material study / 银色材质测试">
+    <img src="assets/silver.jpg" alt="Light reflecting off a silver flower" data-en="Light reflecting off a silver flower" data-zh="银色花朵上的高光" draggable="false" fetchpriority="auto"><span class="no" aria-hidden="true">05</span></button>
   </div>
-  <button id="copy" type="button"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg><span lang="en">Copy link</span><span lang="zh">复制链接</span></button>
+  <div class="overlay">
+   <div class="legend"><span id="count">01 / 05</span><span class="shot-title"><span lang="en">Lighting study</span><span lang="zh">灯光测试</span></span></div>
+   <button class="glass" id="motion" type="button" aria-label="Play / 播放"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pause"/></svg></button>
+   <div class="hero-caption">
+    <h2><span lang="en">Sabzeruz Festival</span><span lang="zh">花神诞祭</span></h2>
+    <div class="actions">
+     <canvas id="lens" aria-hidden="true"></canvas>
+     <a class="glass download" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival.zip" download><span lang="en">Free download</span><span lang="zh">下载全部</span><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a>
+     <a class="glass watch" href="#tutorials"><span lang="en">Tutorials</span><span lang="zh">看教程</span><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></a>
+    </div>
+   </div>
+   <div class="steps">
+    <button id="before" class="glass" aria-label="Previous view / 上一幅"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></button>
+    <button id="after" class="glass" aria-label="Next view / 下一幅"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></button>
+   </div>
+  </div>
+ </div>
+ <div class="under-reel">
+  <div class="picker" aria-live="polite"><span class="view-name"><span lang="en">Lighting study</span><span lang="zh">灯光测试</span></span><span class="view-name" hidden><span lang="en">Wireframe</span><span lang="zh">模型线框</span></span><span class="view-name" hidden><span lang="en">Original scene · Frame 100</span><span lang="zh">原始版工程 · 第 100 帧</span></span><span class="view-name" hidden><span lang="en">Petal detail</span><span lang="zh">花瓣特写</span></span><span class="view-name" hidden><span lang="en">Material study</span><span lang="zh">银色材质测试</span></span></div>
+  <span class="project-note"><span lang="en">Genshin Impact fan art</span><span lang="zh">《原神》二创</span><span class="dot">·</span>Blender 5.1.2<span class="dot">·</span>EEVEE</span>
+  <button id="copy" type="button"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg><span lang="en">Copy link</span><span lang="zh">复制链接</span></button>
   <div class="copyalt" hidden><input readonly value="https://anthemzhou.github.io/nebulab/" aria-label="Page link / 网页链接"></div>
   <span id="announce" role="status"></span>
  </div>
- </div>
- <a href="#preview" class="see"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg><span lang="en">See Blender renders</span><span lang="zh">看渲染图</span></a>
- <div class="horizon" aria-hidden="true"><span></span><svg class="icon" width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-compass"/></svg><svg class="icon" width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><span></span></div>
-</div>
+</section>
 <div class="wrap content">
 <section id="files">
- <div class="sectiontitle"><h2><span lang="en">Project files</span><span lang="zh">工程和节点</span></h2><span class="rule"><svg class="icon" width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg></span><a class="smallLink" href="#usage"><span lang="en">Can I use these commercially?</span><span lang="zh">可以商用吗？</span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></a></div>
+ <div class="sectiontitle"><h2><span lang="en">Project files</span><span lang="zh">工程和节点</span></h2><a class="smallLink pill" href="#usage"><span lang="en">Commercial use</span><span lang="zh">可以商用吗？</span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></a></div>
  <div class="split">
  <div class="gallery">
+ <p class="intro"><span lang="en">I made these flowers after seeing them in Genshin Impact’s Sabzeruz Festival. If you’re following along, start with the study version. I tidied up the nodes so they’re easier to trace.</span><span lang="zh">这几朵花是我照着《原神》花神诞祭里的画面做的。想跟着做的朋友，可以先下优化版，边看教程边拆节点。</span></p>
  <figure id="preview" aria-label="Blender renders and nodes / 工程渲染与节点截图">
   <button type="button" id="frame" data-index="0" aria-label="Enlarge image / 查看大图" aria-haspopup="dialog"><img src="assets/sabzeruz.webp" width="1920" height="1080" alt="White and lilac flowers on gold stems"><span><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg></span></button>
   <figcaption><div class="caption" aria-live="polite"><span id="counter">01 / 05</span><span id="caption"><span lang="en">Original · Frame 100</span><span lang="zh">原始版 · 第 100 帧</span></span></div>
   <div class="arrows"><button type="button" id="prev" aria-label="Previous / 上一张"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></button><button type="button" id="next" aria-label="Next / 下一张"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></button></div></figcaption>
  </figure>
+ <p class="tip"><span lang="en">These are the files as you’ll see them in Blender. For the loop at the top, I used the same flower models with different materials and lighting.</span><span lang="zh">上面是工程里的实际效果。首页那段动画是我用同一套花的模型，换了材质和灯光单独渲的。</span></p>
  <p class="tip"><span lang="en">If you download everything, keep the Textures folder next to the .blend files when you unzip. I packed the textures into each individual scene, so those work on their own.</span><span lang="zh">下了完整包的朋友，解压后别把 Textures 文件夹挪走，不然工程会找不到贴图。单独下载的话，贴图已经打包进工程里了。</span></p>
  </div>
  <div class="list">
+ <a class="all-files" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival.zip" download><span><span lang="en">Download everything</span><span lang="zh">完整工程包</span></span><small>ZIP　6.7 MB</small><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a>
  <a class="file" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival-Study.zip" download>
   <img width="80" height="80" alt="" loading="lazy" src="assets/study.webp">
-  <div><h3><span lang="en">Study version</span><span lang="zh">优化版工程</span></h3><p><span lang="en">Start here if you’re following the tutorials. I rebuilt the scene so the nodes are easier to follow. It looks a little different from the original.</span><span lang="zh">想跟着教程学的话，建议下这个。我重新做了一遍，节点理顺了，效果跟原版稍微有点差别。</span></p></div>
+  <div><h3><span lang="en">Study version</span><span lang="zh">优化版工程</span></h3><p><span lang="en">I rebuilt the node tree for the tutorials. The render looks a little different from the original.</span><span lang="zh">我重新搭了一遍节点，方便大家看。渲出来跟原版会有点差别。</span></p></div>
   <span class="meta"><span>1.8 MB</span> <svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></span>
  </a>
  <a class="file" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival-Original.zip" download>
@@ -116,14 +145,15 @@
  </div>
 </section>
 <section id="tutorials">
- <div class="sectiontitle"><h2><span lang="en">Video tutorials</span><span lang="zh">视频教程</span></h2><span class="rule"><svg class="icon" width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg></span><span><span lang="en">4 videos · Mandarin</span><span lang="zh">共 4 期 · 中文讲解</span></span></div>
+ <div class="sectiontitle"><h2><span lang="en">Video tutorials</span><span lang="zh">视频教程</span></h2><span><span lang="en">4 videos · Mandarin</span><span lang="zh">共 4 期 · 中文讲解</span></span></div>
  <div class="classroom">
-  <div id="player">
+  <div id="playing"><div id="player">
    <a id="play" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1oHgC6VEVq/" aria-label="Play lesson 1 / 播放第一期">
     <img src="assets/lesson.webp" alt="" width="960" height="540" loading="lazy">
     <span><svg class="icon" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></span>
    </a>
   </div>
+  <div id="source" hidden><span></span><a class="under" href="https://www.bilibili.com/video/BV1oHgC6VEVq/" target="_blank" rel="noopener"><span lang="en">Open on Bilibili</span><span lang="zh">去 B 站看</span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a></div></div>
   <div class="playlist">
   <div class="episodes"><div class="lesson-row"><a class="episode" data-bvid="BV1oHgC6VEVq" data-aid="116962998951601" data-cid="40188576940" href="https://www.bilibili.com/video/BV1oHgC6VEVq/" target="_blank" rel="noopener" aria-current="true">
    <span class="index">01</span><span class="episodeTitle"><span lang="en">Modeling with Geometry Nodes</span><span lang="zh">用几何节点建模</span></span><span class="duration">1:03:50</span><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></a>
@@ -134,7 +164,7 @@
    <a class="external" href="https://www.bilibili.com/video/BV125gS6GEEh/" target="_blank" rel="noopener" aria-label="Open lesson 3 on Bilibili / 在 B 站打开第 3 期"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a></div><div class="lesson-row"><a class="episode" data-bvid="BV1T3gS6LE8f" data-aid="116968032116244" data-cid="40218398265" href="https://www.bilibili.com/video/BV1T3gS6LE8f/" target="_blank" rel="noopener" aria-current="false">
    <span class="index">04</span><span class="episodeTitle"><span lang="en">Animation &amp; compositing</span><span lang="zh">几何节点动画与合成</span></span><span class="duration">51:39</span><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></a>
    <a class="external" href="https://www.bilibili.com/video/BV1T3gS6LE8f/" target="_blank" rel="noopener" aria-label="Open lesson 4 on Bilibili / 在 B 站打开第 4 期"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a></div></div>
-  <p class="help"><span lang="en">Click a title to watch here. If it won’t play, use the ↗ next to it to watch on Bilibili.</span><span lang="zh">点标题就能看。要是播不了，点旁边的 ↗ 去 B 站看就好。</span></p>
+  <p class="help"><span lang="en">Click a title to watch here. If it won’t play, use the ↗ next to it to watch on Bilibili.</span><span lang="zh">点标题就能看。要是这里加载得慢，可以点旁边的 ↗ 去 B 站看。</span></p>
   </div>
  </div>
  <details class="practice">
@@ -150,7 +180,7 @@
  <p class="add-on"><span lang="en">If you get stuck, let me know which step you’re on in the comments under that video. I’ll reply when I see it.</span><span lang="zh">跟着教程做的时候，如果卡在哪一步了，可以在那期视频的评论区留言，我看到了会回复～</span></p>
 </section>
 <section id="usage">
- <div class="sectiontitle"><h2><span lang="en">Using my files</span><span lang="zh">关于商用和转载</span></h2><span class="rule"><svg class="icon" width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg></span></div>
+ <div class="sectiontitle"><h2><span lang="en">Using my files</span><span lang="zh">关于商用和转载</span></h2></div>
  <div class="terms">
   <div><h3><span lang="en">Can I use the nodes in my own work?</span><span lang="zh">节点可以用在自己的项目里吗？</span></h3>
    <p><span lang="en">Yes! For instance, you can use my nodes to make a flower you designed for a client.</span><span lang="zh">可以。比如你想用这套节点，给客户做一朵自己设计的花，完全没问题。</span></p>
@@ -169,7 +199,7 @@
  <p><span lang="en">If you post yours, tag me so I can see them!</span><span lang="zh">如果跟着做了，发作品的时候可以 @ 我，我也想看看～</span></p></div>
  <div class="networks"><a class="" href="https://www.instagram.com/anthemzhou/" target="_blank" rel="noopener noreferrer"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-insta"/></svg> @anthemzhou<svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a><a class="" href="https://x.com/Anthem_Zhou" target="_blank" rel="noopener noreferrer"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg> @Anthem_Zhou<svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a><a class="" href="https://github.com/AnthemZhou/nebulab" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a></div>
  </div>
- <div class="wrap credits"><span>NEBULAB　·　Anthem Zhou</span><span><span lang="en">The cover is AI-generated. See the gallery above for the actual Blender renders.</span><span lang="zh">页首为 AI 生成的插画，工程效果见上方渲染图。</span></span></div>
+ <div class="wrap credits"><span>NEBULAB　/　<span lang="en">Anthem Zhou</span><span lang="zh">一周不剩</span></span><a href="#top"><span lang="en">Back to top</span><span lang="zh">回到顶部</span><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></a></div>
 </footer>
 <dialog id="viewer" aria-label="Project gallery / 工程预览">
  <button class="close" aria-label="Close / 关闭"><svg class="icon" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
