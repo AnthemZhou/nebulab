@@ -16,8 +16,6 @@ const gallery = [
 ]
 const viewer = $('#viewer')
 const large = $('#large')
-const cinema = $('#cinema')
-let inReel = false
 let slide = 0
 function show(i) {
   slide = (i + gallery.length) % gallery.length
@@ -27,7 +25,7 @@ function show(i) {
   picture.alt = tr(desc,descZh)
   $('#caption').textContent = tr(en,zh)
   $('#counter').textContent = '0' + (slide+1) + ' / ' + String(gallery.length).padStart(2,'0')
-  if (viewer.open && !inReel) {
+  if (viewer.open) {
     large.src = picture.src
     large.alt = picture.alt
     $('#largeCaption').textContent = tr(en, zh)
@@ -45,15 +43,13 @@ for (const link of document.querySelectorAll('a[data-preview]')) {
 }
 $('#prev').onclick = () => show(slide-1)
 $('#next').onclick = () => show(slide+1)
-function browse(step) {
-  if(!inReel) return show(slide+step)
-  expand(scene+step)
-  showFull()
-}
+function browse(step) { show(slide+step) }
 $('.back').onclick = () => browse(-1)
 $('.forward').onclick = () => browse(1)
-$('.close').onclick = () => viewer.close()
-viewer.onclick = e => { if (e.target===viewer) viewer.close() }
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.querySelector('.close').onclick=()=>dialog.close()
+  dialog.onclick=e=>{if(e.target===dialog) dialog.close()}
+}
 viewer.onkeydown = e => {
   if (e.key==='ArrowLeft') browse(-1)
   if (e.key==='ArrowRight') browse(1)
@@ -65,9 +61,6 @@ frame.onclick = e => {
     window.open(picture.src,'_blank','noopener')
     return
   }
-  inReel=false
-  large.hidden=false
-  cinema.hidden=true
   viewer.showModal()
   show(slide)
 }
@@ -120,7 +113,6 @@ function setLanguage(lang) {
   root.lang=lang
   document.title=tr('Sabzeruz Festival — Blender Files & Tutorials | NEBULAB','花神诞祭 — Blender 教程与工程下载 | NEBULAB')
   show(slide)
-  for(const img of document.querySelectorAll('.shot img')) img.alt=img.dataset[lang]
   if (player.querySelector('iframe')) {
     player.querySelector('iframe').title=lessonTitle()
     $('#source span').textContent=lessonTitle()
@@ -202,25 +194,24 @@ function currentSection(){
 window.addEventListener('scroll',currentSection,{passive:true})
 currentSection()
 
+// The single film and the downloadable stills have independent viewers.
 const reel=$('.reel')
-const shots=[...reel.querySelectorAll('.shot')]
-const labels=[...document.querySelectorAll('.view-name')]
 const film=$('#film')
 const motion=$('#motion')
+const screening=$('#screening')
+const cinema=$('#cinema')
+const still=$('#still')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-let scene=0
 let inFrame=false
 let autoplay=!reduced.matches && !navigator.connection?.saveData
 function syncFilm(){
-  if (!inFrame || !autoplay || scene!==0 || document.hidden || viewer.open){
+  if (!inFrame || !autoplay || document.hidden || viewer.open || screening.open || film.hidden) {
     film.pause()
     return
   }
   if (!film.src) film.src=film.dataset.src
   film.muted=true
-  film.play().catch(err=>{
-    if(err.name!=='AbortError') autoplay=false
-  })
+  film.play().catch(err=>{if(err.name!=='AbortError') autoplay=false})
 }
 function playback(){
   motion.classList.toggle('playing',!film.paused)
@@ -230,98 +221,78 @@ motion.onclick=()=>{autoplay=film.paused;syncFilm()}
 film.onplay=film.onpause=playback
 film.onerror=()=>{film.hidden=true;motion.hidden=true}
 document.addEventListener('visibilitychange',syncFilm)
-viewer.addEventListener('close',()=>{
-  if (inReel && !cinema.hidden && cinema.readyState>=1 && film.readyState>=1) {
-    film.currentTime=cinema.currentTime
-  }
-  cinema.pause()
-  cinema.hidden=true
-  large.hidden=false
-  inReel=false
+viewer.addEventListener('close',syncFilm)
+frame.addEventListener('click',syncFilm)
+reduced.addEventListener('change',()=>{
+  autoplay=!reduced.matches && !navigator.connection?.saveData
+  if(reduced.matches) cinema.pause()
   syncFilm()
 })
-frame.addEventListener('click',syncFilm)
-reduced.addEventListener('change',()=>{autoplay=!reduced.matches;syncFilm()})
 if ('IntersectionObserver' in window) {
-  new IntersectionObserver(entries=>{
-    inFrame=entries[0].isIntersecting
+  new IntersectionObserver(([entry])=>{
+    inFrame=entry.isIntersecting
     syncFilm()
   }).observe(reel)
 } else {inFrame=true;syncFilm()}
 
-let expandTimer
-function expand(i){
-  clearTimeout(expandTimer)
-  scene=(i+shots.length)%shots.length
-  reel.style.setProperty('--index',scene)
-  shots.forEach((el,index)=>{
-    el.setAttribute('aria-pressed',String(index===scene))
-    el.setAttribute('aria-haspopup',index===scene?'dialog':'false')
-    labels[index].hidden=index!==scene
-  })
-  $('#count').textContent='0'+(scene+1)+' / 05'
-  motion.hidden=scene!==0 || film.hidden
-  syncFilm()
-}
-function showFull(){
-  const pic=shots[scene].querySelector('img')
-  const playFilm=scene===0 && !film.hidden
-  large.hidden=playFilm
-  cinema.hidden=!playFilm
-  $('#largeCaption').textContent=labels[scene].innerText
-  large.src=pic.src
-  large.alt=pic.alt
-  if(playFilm) {
-    cinema.poster=pic.src
-    if(!cinema.src) cinema.src=film.dataset.src
-    if (film.readyState>=1) cinema.currentTime=film.currentTime
-    if (autoplay) cinema.play().catch(()=>{})
-  } else cinema.pause()
-}
-function enlarge() {
-  if (!viewer.showModal) {
-    window.open(shots[scene].querySelector('img').src,'_blank','noopener')
+$('#enlarge').onclick=()=>{
+  if(!screening.showModal) {
+    window.open(film.hidden?film.poster:film.dataset.src,'_blank','noopener')
     return
   }
-  inReel=true
-  viewer.showModal()
+  screening.showModal()
   syncFilm()
-  showFull()
+  cinema.hidden=film.hidden || !!cinema.error
+  still.hidden=!cinema.hidden
+  if(cinema.hidden) return
+  if(!cinema.src) cinema.src=film.dataset.src
+  if(film.readyState>=1) cinema.currentTime=film.currentTime
+  if(autoplay) cinema.play().catch(()=>{})
 }
-expand(0)
-$('#enlarge').onclick=enlarge
-cinema.onerror=()=>{cinema.hidden=true;large.hidden=false}
-shots.forEach((el,i)=>{
-  el.onclick=e=>{
-    if(e.detail && performance.now()-swipedAt<400) return
-    if(i===scene) enlarge()
-    else expand(i)
+cinema.onerror=()=>{cinema.hidden=true;still.hidden=false}
+screening.addEventListener('close',()=>{
+  if (!cinema.hidden && cinema.readyState>=2){
+    autoplay=!cinema.paused
+    if (film.readyState>=1) film.currentTime=cinema.currentTime
   }
-  el.addEventListener('pointerenter',e=>{
-    if(e.pointerType==='mouse' && i!==scene && !reduced.matches)
-      expandTimer=setTimeout(()=>expand(i),230)
-  })
-  el.addEventListener('pointerleave',()=>clearTimeout(expandTimer))
+  cinema.pause()
+  syncFilm()
 })
-$('#before').onclick=()=>expand(scene-1)
-$('#after').onclick=()=>expand(scene+1)
-reel.onkeydown=e=>{
-  if(e.key!=='ArrowLeft' && e.key!=='ArrowRight') return
-  e.preventDefault()
-  expand(scene+(e.key==='ArrowLeft'?-1:1))
-  if(e.target.matches('.shot')) shots[scene].focus({preventScroll:true})
-}
-let origin
-reel.addEventListener('touchstart',e=>{
-  origin=e.touches.length===1 ? e.touches[0] : null
-},{passive:true})
-reel.addEventListener('touchend',e=>{
-  if (!origin) return
-  const x=e.changedTouches[0].clientX-origin.clientX
-  const y=e.changedTouches[0].clientY-origin.clientY
-  origin=null
-  if(Math.abs(x)>42 && Math.abs(x)>Math.abs(y)*1.35){
-    swipedAt=performance.now()
-    expand(scene+(x<0?1:-1))
+
+// Roll short labels in place. Their original text remains the accessible name.
+const buttons = 'nav .pill, #lang, .actions a, .smallLink, .networks a'
+for (const pill of document.querySelectorAll(buttons)) {
+  for (const label of pill.querySelectorAll(':scope > span')) {
+    const original=label.textContent
+    const letters=document.createElement('span')
+    letters.className='letters'
+    letters.setAttribute('aria-hidden','true')
+    let n=0
+    for (const char of original) {
+      const glyph=document.createElement('span')
+      glyph.dataset.glyph=char
+      glyph.style.setProperty('--order',String(n++))
+      letters.append(glyph)
+    }
+    const text=document.createElement('span')
+    text.className='plain'
+    text.textContent=original
+    label.classList.add('roll')
+    label.replaceChildren(text,letters)
   }
-},{passive:true})
+}
+
+// Position each reveal at the point of entry, without a global mousemove loop.
+for (const item of document.querySelectorAll(buttons+', .file, .all-files, .episode, .practice summary')) {
+  item.addEventListener('pointerenter',e=>{
+    if(e.pointerType!=='mouse' || reduced.matches) return
+    const box=item.getBoundingClientRect()
+    item.style.setProperty('--entry-x', (e.clientX-box.left)+'px')
+    item.style.setProperty('--entry-y', (e.clientY-box.top)+'px')
+  })
+  item.addEventListener('focus',()=>{
+    if(!item.matches(':focus-visible')) return
+    item.style.removeProperty('--entry-x')
+    item.style.removeProperty('--entry-y')
+  })
+}
