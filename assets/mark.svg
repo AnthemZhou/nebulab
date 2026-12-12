@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 48 48" fill="none" stroke="#f6f6f3" stroke-width="3.3">
- <ellipse rx="8.6" ry="21.7" transform="rotate(22.5)"/>
- <ellipse rx="8.6" ry="21.7" transform="rotate(67.5)"/>
- <ellipse rx="8.6" ry="21.7" transform="rotate(112.5)"/>
- <ellipse rx="8.6" ry="21.7" transform="rotate(157.5)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="136" height="108" viewBox="0 0 136 108" role="img" aria-label="NEBULAB symbol">
+<g fill="#ffffff" fill-rule="evenodd" transform="translate(0 0) scale(1)">
+<path d="M0 64C0 39.7 19.7 20 44 20V0L92 48V0C116.3 0 136 19.7 136 44C136 68.3 116.3 88 92 88V108L44 60V108C19.7 108 0 88.3 0 64Z"/>
+</g>
 </svg>

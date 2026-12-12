@@ -3,29 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NEBULAB — Free Blender Files &amp; Tutorials · Sabzeruz Festival</title>
-<meta name="theme-color" content="#1b1b1b">
-<meta name="description" content="I made the flowers from Genshin Impact’s Sabzeruz Festival in Blender. Download the files and follow my four tutorials on Geometry Nodes and shaders.">
-<link rel="preload" href="assets/nocturne.jpg" as="image" fetchpriority="high">
+<title>Sabzeruz Festival — Blender Files &amp; Tutorials | NEBULAB</title>
+<meta name="theme-color" content="#191919">
+<meta name="description" content="Download my Blender project for Genshin Impact’s Sabzeruz Festival. Four tutorials cover Geometry Nodes, procedural materials, animation and compositing in EEVEE.">
+<link rel="preload" href="assets/sabzeruz.webp" as="image" fetchpriority="high">
 <link rel="canonical" href="https://anthemzhou.github.io/nebulab/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NEBULAB">
-<meta property="og:title" content="Sabzeruz Festival · Free Blender files by NEBULAB">
-<meta property="og:description" content="Get my Blender scenes, node groups and studio light, and see how I made the flowers in four free tutorials.">
+<meta property="og:title" content="Sabzeruz Festival — Blender Files &amp; Tutorials | NEBULAB">
+<meta property="og:description" content="The EEVEE animation, free Blender files and four tutorials by Anthem Zhou.">
 <meta property="og:url" content="https://anthemzhou.github.io/nebulab/">
-<meta property="og:image" content="https://anthemzhou.github.io/nebulab/assets/nocturne.jpg">
-<meta property="og:image:width" content="1440">
-<meta property="og:image:height" content="810">
-<meta property="og:image:alt" content="A lighting study of the Sabzeruz flowers, rendered in copper and blue for NEBULAB.">
+<meta property="og:image" content="https://anthemzhou.github.io/nebulab/assets/cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Gold stems, pale violet petals and ripples in the Sabzeruz Festival animation.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@Anthem_Zhou">
-<meta name="twitter:image" content="https://anthemzhou.github.io/nebulab/assets/nocturne.jpg">
-<link rel="icon" type="image/svg+xml" href="assets/mark.svg?v=5bb759a0e8f2">
-<link rel="stylesheet" href="site.css?v=2e397afb6eb2">
+<meta name="twitter:image" content="https://anthemzhou.github.io/nebulab/assets/cover.jpg">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=6f2804b237d2">
+<link rel="stylesheet" href="site.css?v=7f40c8fd7afc">
 <script>if (new URLSearchParams(location.search).get('lang')==='zh') document.documentElement.lang='zh'
 try { if(localStorage.getItem('nebulab-theme')==='light') document.documentElement.dataset.theme='light' } catch {}</script>
-<script defer src="site.js?v=f94587d4698c"></script>
-<script defer src="lens.js?v=3995e835b8a0"></script>
+<script defer src="site.js?v=bcfab0ff54bd"></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
@@ -45,12 +44,15 @@ try { if(localStorage.getItem('nebulab-theme')==='light') document.documentEleme
 <symbol id="i-more" viewBox="0 0 24 24"><path stroke-width="4" d="M4 12h.01M12 12h.01M20 12h.01"/></symbol>
 </svg>
 <header><div class="wrap head">
- <a class="brand" href="#top"><img src="assets/mark.svg?v=5bb759a0e8f2" width="42" height="36" alt="">NEBULAB</a>
+ <a class="brand" href="#top" aria-label="NEBULAB">
+  <img src="assets/mark.svg?v=9f6fd69a6636" width="136" height="108" alt="">
+  <img src="assets/wordmark.svg?v=1949f31db5f1" width="243" height="34" alt="NEBULAB">
+ </a>
  <nav aria-label="Contents / 目录" id="nav">
   <a class="pill active" href="#top"><span lang="en">Project</span><span lang="zh">作品</span></a>
   <a class="pill" href="#files"><span lang="en">Downloads</span><span lang="zh">工程下载</span></a>
   <a class="pill tutorials" href="#tutorials"><span lang="en">Tutorials</span><span lang="zh">视频教程</span><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></a>
-  <a class="pill" href="#usage"><span lang="en">Usage</span><span lang="zh">使用说明</span></a>
+  <a class="pill" href="#usage"><span lang="en">License</span><span lang="zh">授权说明</span></a>
   <a class="pill" href="https://www.instagram.com/anthemzhou/" target="_blank" rel="noopener noreferrer">Instagram<svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a>
  </nav>
  <div class="tools">
@@ -61,94 +63,90 @@ try { if(localStorage.getItem('nebulab-theme')==='light') document.documentEleme
 </div></header>
 <main>
 <section class="wrap hero" aria-label="Sabzeruz Festival / 花神诞祭">
- <h1><span lang="en">I made these <span class="bloom">fl<span class="bud">o<svg aria-hidden="true" viewBox="-24 -24 48 48" fill="none" stroke="currentColor" stroke-width="3.3"><ellipse rx="8.6" ry="21.7" transform="rotate(22.5)"/>
- <ellipse rx="8.6" ry="21.7" transform="rotate(67.5)"/>
- <ellipse rx="8.6" ry="21.7" transform="rotate(112.5)"/>
- <ellipse rx="8.6" ry="21.7" transform="rotate(157.5)"/></svg></span>wers</span> in Blender.<br> Let me show you how.</span><span lang="zh">我用 Blender 做了几朵花，<br>教程和工程都在这儿。</span></h1>
- <div class="reel" role="group" aria-label="Five views / 五个视角">
+ <div class="mast">
+  <h1><span lang="en">Sabzeruz Festival</span><span lang="zh">花神诞祭</span></h1>
+  <p><span lang="en">Blender files and tutorials</span><span lang="zh">Blender 教程与工程下载</span></p>
+ </div>
+ <div class="actions">
+  <a class="download" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival.zip" download><span lang="en">Download files</span><span lang="zh">下载完整工程</span><small>6.7 MB</small><svg class="icon" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a>
+  <a class="watch" href="#tutorials"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg><span lang="en">Tutorials</span><span lang="zh">看教程</span></a>
+ </div>
+ <div class="reel" role="group" aria-label="Project gallery / 工程预览">
   <div class="strip">
-   <button type="button" class="shot" aria-pressed="true" aria-label="Lighting study / 灯光测试">
-    <img src="assets/nocturne.jpg" alt="Flowers in blue and amber light" data-en="Flowers in blue and amber light" data-zh="蓝橙色光下的花丛" draggable="false" fetchpriority="high"><video id="film" muted playsinline loop preload="none" poster="assets/nocturne.jpg" data-src="assets/nocturne.mp4" aria-hidden="true"></video><span class="no" aria-hidden="true">01</span></button>
-   <button type="button" class="shot" aria-pressed="false" aria-label="Wireframe / 模型线框">
-    <img src="assets/topology.jpg" alt="Petal geometry in blue wireframe" data-en="Petal geometry in blue wireframe" data-zh="蓝色线框下的花瓣结构" draggable="false" fetchpriority="auto"><span class="no" aria-hidden="true">02</span></button>
-   <button type="button" class="shot" aria-pressed="false" aria-label="Original scene · Frame 100 / 原始版工程 · 第 100 帧">
-    <img src="assets/sabzeruz.webp" alt="The original scene with gold stems and pale lilac petals" data-en="The original scene with gold stems and pale lilac petals" data-zh="原始版工程的金色花枝与白紫花瓣" draggable="false" fetchpriority="auto"><span class="no" aria-hidden="true">03</span></button>
-   <button type="button" class="shot" aria-pressed="false" aria-label="Petal detail / 花瓣特写">
-    <img src="assets/amber.jpg" alt="Close-up of copper petals" data-en="Close-up of copper petals" data-zh="暖橙色的花瓣特写" draggable="false" fetchpriority="auto"><span class="no" aria-hidden="true">04</span></button>
-   <button type="button" class="shot" aria-pressed="false" aria-label="Material study / 银色材质测试">
-    <img src="assets/silver.jpg" alt="Light reflecting off a silver flower" data-en="Light reflecting off a silver flower" data-zh="银色花朵上的高光" draggable="false" fetchpriority="auto"><span class="no" aria-hidden="true">05</span></button>
+   <button type="button" class="shot" aria-haspopup="dialog" aria-pressed="true" aria-label="Original animation / 原版动画">
+    <img src="assets/sabzeruz.webp" alt="Pale violet flowers above a pool of water in EEVEE" data-en="Pale violet flowers above a pool of water in EEVEE" data-zh="花神诞祭，EEVEE 渲染" draggable="false" fetchpriority="high"><video id="film" muted playsinline loop preload="none" poster="assets/sabzeruz.webp" data-src="assets/sabzeruz-eevee.mp4" aria-hidden="true"></video><span class="no" aria-hidden="true">01</span></button>
+   <button type="button" class="shot" aria-haspopup="dialog" aria-pressed="false" aria-label="Hatching nodes / 排线节点">
+    <img src="assets/nodes.webp" alt="Hatching on a cube and the shader nodes behind it" data-en="Hatching on a cube and the shader nodes behind it" data-zh="Blender 里的排线效果和对应的节点" draggable="false" fetchpriority="auto"><span class="no" aria-hidden="true">02</span></button>
+   <button type="button" class="shot" aria-haspopup="dialog" aria-pressed="false" aria-label="Petal pattern / 花纹">
+    <img src="assets/petals.webp" alt="Orange flower drawn with math nodes" data-en="Orange flower drawn with math nodes" data-zh="用数学节点画的橙色花纹" draggable="false" fetchpriority="auto"><span class="no" aria-hidden="true">03</span></button>
+   <button type="button" class="shot" aria-haspopup="dialog" aria-pressed="false" aria-label="Procedural shaders / 程序化材质">
+    <img src="assets/flowers.webp" alt="Shader Editor and a set of procedural flower patterns" data-en="Shader Editor and a set of procedural flower patterns" data-zh="着色器编辑器里的节点和不同的花纹" draggable="false" fetchpriority="auto"><span class="no" aria-hidden="true">04</span></button>
+   <button type="button" class="shot" aria-haspopup="dialog" aria-pressed="false" aria-label="Study version / 优化版工程">
+    <img src="assets/study.webp" alt="An EEVEE render from the study version" data-en="An EEVEE render from the study version" data-zh="优化版工程的渲染效果" draggable="false" fetchpriority="auto"><span class="no" aria-hidden="true">05</span></button>
   </div>
   <div class="overlay">
-   <div class="legend"><span id="count">01 / 05</span><span class="shot-title"><span lang="en">Lighting study</span><span lang="zh">灯光测试</span></span></div>
-   <button class="glass" id="motion" type="button" aria-label="Play / 播放"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pause"/></svg></button>
-   <div class="hero-caption">
-    <h2><span lang="en">Sabzeruz Festival</span><span lang="zh">花神诞祭</span></h2>
-    <div class="actions">
-     <canvas id="lens" aria-hidden="true"></canvas>
-     <a class="glass download" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival.zip" download><span lang="en">Free download</span><span lang="zh">下载全部</span><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a>
-     <a class="glass watch" href="#tutorials"><span lang="en">Tutorials</span><span lang="zh">看教程</span><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></a>
-    </div>
-   </div>
-   <div class="steps">
-    <button id="before" class="glass" aria-label="Previous view / 上一幅"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></button>
-    <button id="after" class="glass" aria-label="Next view / 下一幅"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></button>
-   </div>
+   <button id="motion" type="button" aria-label="Play / 播放"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pause"/></svg></button>
+   <button id="enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge / 放大预览"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg></button>
   </div>
  </div>
  <div class="under-reel">
-  <div class="picker" aria-live="polite"><span class="view-name"><span lang="en">Lighting study</span><span lang="zh">灯光测试</span></span><span class="view-name" hidden><span lang="en">Wireframe</span><span lang="zh">模型线框</span></span><span class="view-name" hidden><span lang="en">Original scene · Frame 100</span><span lang="zh">原始版工程 · 第 100 帧</span></span><span class="view-name" hidden><span lang="en">Petal detail</span><span lang="zh">花瓣特写</span></span><span class="view-name" hidden><span lang="en">Material study</span><span lang="zh">银色材质测试</span></span></div>
-  <span class="project-note"><span lang="en">Genshin Impact fan art</span><span lang="zh">《原神》二创</span><span class="dot">·</span>Blender 5.1.2<span class="dot">·</span>EEVEE</span>
-  <button id="copy" type="button"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg><span lang="en">Copy link</span><span lang="zh">复制链接</span></button>
+  <div class="picker" aria-live="polite"><span id="count">01 / 05</span><span class="view-name"><span lang="en">Original animation</span><span lang="zh">原版动画</span></span><span class="view-name" hidden><span lang="en">Hatching nodes</span><span lang="zh">排线节点</span></span><span class="view-name" hidden><span lang="en">Petal pattern</span><span lang="zh">花纹</span></span><span class="view-name" hidden><span lang="en">Procedural shaders</span><span lang="zh">程序化材质</span></span><span class="view-name" hidden><span lang="en">Study version</span><span lang="zh">优化版工程</span></span></div>
+  <span class="project-note">Blender 5.1.2<span class="dot">/</span>EEVEE<span class="dot">/</span><span lang="en">Genshin Impact fan art</span><span lang="zh">《原神》二创</span></span>
+  <div class="steps">
+   <button id="before" aria-label="Previous view / 上一张"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></button>
+   <button id="after" aria-label="Next view / 下一张"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></button>
+  </div>
+  <button id="copy" type="button" aria-label="Copy link / 复制链接"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg><span lang="en">Copy link</span><span lang="zh">复制链接</span></button>
   <div class="copyalt" hidden><input readonly value="https://anthemzhou.github.io/nebulab/" aria-label="Page link / 网页链接"></div>
   <span id="announce" role="status"></span>
  </div>
 </section>
 <div class="wrap content">
 <section id="files">
- <div class="sectiontitle"><h2><span lang="en">Project files</span><span lang="zh">工程和节点</span></h2><a class="smallLink pill" href="#usage"><span lang="en">Commercial use</span><span lang="zh">可以商用吗？</span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></a></div>
+ <div class="sectiontitle"><h2><span lang="en">Project files</span><span lang="zh">工程文件</span></h2><a class="smallLink pill" href="#usage"><span lang="en">Commercial use</span><span lang="zh">可以商用吗？</span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></a></div>
  <div class="split">
  <div class="gallery">
- <p class="intro"><span lang="en">I made these flowers after seeing them in Genshin Impact’s Sabzeruz Festival. If you’re following along, start with the study version. I tidied up the nodes so they’re easier to trace.</span><span lang="zh">这几朵花是我照着《原神》花神诞祭里的画面做的。想跟着做的朋友，可以先下优化版，边看教程边拆节点。</span></p>
+ <p class="intro"><span lang="en">I’ve included two versions. The node tree in the original scene got a bit messy, so I made a second version that’s easier to follow.</span><span lang="zh">我把当时做动画的工程也放上来了。原版的节点接得比较乱，为了方便大家对照着教程看，我又重新整理了一版。</span></p>
  <figure id="preview" aria-label="Blender renders and nodes / 工程渲染与节点截图">
-  <button type="button" id="frame" data-index="0" aria-label="Enlarge image / 查看大图" aria-haspopup="dialog"><img src="assets/sabzeruz.webp" width="1920" height="1080" alt="White and lilac flowers on gold stems"><span><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg></span></button>
-  <figcaption><div class="caption" aria-live="polite"><span id="counter">01 / 05</span><span id="caption"><span lang="en">Original · Frame 100</span><span lang="zh">原始版 · 第 100 帧</span></span></div>
+  <button type="button" id="frame" data-index="0" aria-label="Enlarge image / 查看大图" aria-haspopup="dialog"><img src="assets/scene.webp" width="1920" height="1080" alt="Sabzeruz Festival in the Blender viewport"><span><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg></span></button>
+  <figcaption><div class="caption" aria-live="polite"><span id="counter">01 / 06</span><span id="caption"><span lang="en">Blender viewport</span><span lang="zh">Blender 视窗</span></span></div>
   <div class="arrows"><button type="button" id="prev" aria-label="Previous / 上一张"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></button><button type="button" id="next" aria-label="Next / 下一张"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></button></div></figcaption>
  </figure>
- <p class="tip"><span lang="en">These are the files as you’ll see them in Blender. For the loop at the top, I used the same flower models with different materials and lighting.</span><span lang="zh">上面是工程里的实际效果。首页那段动画是我用同一套花的模型，换了材质和灯光单独渲的。</span></p>
- <p class="tip"><span lang="en">If you download everything, keep the Textures folder next to the .blend files when you unzip. I packed the textures into each individual scene, so those work on their own.</span><span lang="zh">下了完整包的朋友，解压后别把 Textures 文件夹挪走，不然工程会找不到贴图。单独下载的话，贴图已经打包进工程里了。</span></p>
+ <p class="tip"><span lang="en">If you download the full project, keep the Textures folder next to the .blend files when you unzip it. The individual scenes have their textures packed in.</span><span lang="zh">完整工程解压以后，记得把 Textures 文件夹和 .blend 文件放在一起。如果是单独下载的，贴图我已经打包进工程了。</span></p>
  </div>
  <div class="list">
  <a class="all-files" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival.zip" download><span><span lang="en">Download everything</span><span lang="zh">完整工程包</span></span><small>ZIP　6.7 MB</small><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a>
- <a class="file" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival-Study.zip" download>
+ <a class="file" data-preview="study" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival-Study.zip" download>
   <img width="80" height="80" alt="" loading="lazy" src="assets/study.webp">
-  <div><h3><span lang="en">Study version</span><span lang="zh">优化版工程</span></h3><p><span lang="en">I rebuilt the node tree for the tutorials. The render looks a little different from the original.</span><span lang="zh">我重新搭了一遍节点，方便大家看。渲出来跟原版会有点差别。</span></p></div>
+  <div><h3><span lang="en">Study version</span><span lang="zh">优化版工程</span></h3><p><span lang="en">Start here if you’re following the tutorials. The nodes are easier to trace, and the render differs slightly from the original.</span><span lang="zh">跟着教程做的话，我建议大家下这一版。节点好找一些，渲染效果跟原版有点区别。</span></p></div>
   <span class="meta"><span>1.8 MB</span> <svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></span>
  </a>
- <a class="file" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival-Original.zip" download>
+ <a class="file" data-preview="sabzeruz" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival-Original.zip" download>
   <img width="80" height="80" alt="" loading="lazy" src="assets/sabzeruz.webp">
-  <div><h3><span lang="en">Original scene</span><span lang="zh">原始版工程</span></h3><p><span lang="en">The nodes are a little messy, but this version comes closest to the finished shot. Download it to see my original setup.</span><span lang="zh">这一版的节点接得有点乱，不过效果最接近成片。想看原来的做法就下这个。</span></p></div>
+  <div><h3><span lang="en">Original scene</span><span lang="zh">原版工程</span></h3><p><span lang="en">This is the EEVEE scene I used for the animation above. Go to frame 100 to see the opening shot.</span><span lang="zh">上面这段动画就是用这个工程渲的。打开以后，可以从第 100 帧开始看。</span></p></div>
   <span class="meta"><span>4.7 MB</span> <svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></span>
  </a>
- <a class="file" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival-Procedural-Flowers.zip" download>
+ <a class="file" data-preview="petals" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival-Procedural-Flowers.zip" download>
   <img width="80" height="80" alt="" loading="lazy" src="assets/petals.webp">
-  <div><h3><span lang="en">Procedural flowers</span><span lang="zh">程序化小花</span></h3><p><span lang="en">I put the math nodes I used to draw the flowers in a separate file. Try changing a few values to get different shapes.</span><span lang="zh">我把用数学节点画小花的部分单独拿出来了。改几个参数，就能试出不同的花形。</span></p></div>
+  <div><h3><span lang="en">Procedural flowers</span><span lang="zh">程序化花纹</span></h3><p><span lang="en">I drew the little flowers drifting in the background with math nodes. This file contains just those patterns.</span><span lang="zh">背景里飘的那些小花，我是用数学节点画的。这部分单独放了一个工程。</span></p></div>
   <span class="meta"><span>612 KB</span> <svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></span>
  </a>
- <a class="file" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival-Nodes.zip" download>
+ <a class="file" data-preview="nodes" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival-Nodes.zip" download>
   <img width="80" height="80" alt="" loading="lazy" src="assets/nodes.webp">
-  <div><h3><span lang="en">Node groups</span><span lang="zh">教程里用到的节点组</span></h3><p><span lang="en">Just want the nodes? Here are all 12 groups, including outlines, hatching and swaying in the wind.</span><span lang="zh">只想要节点的朋友下这个就好。勾边、排线、飘动这些都在里面，一共 12 组。</span></p></div>
+  <div><h3><span lang="en">Node groups</span><span lang="zh">教程里用到的节点组</span></h3><p><span lang="en">All 12 node groups from the tutorials, including outlines, hatching and motion.</span><span lang="zh">勾边、排线、飘动这些节点我也单独整理了一份，一共 12 组。</span></p></div>
   <span class="meta"><span>314 KB</span> <svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></span>
  </a>
- <a class="file" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/NEBULAB-Soft-Key-01.zip" download>
+ <a class="file" data-preview="" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/NEBULAB-Soft-Key-01.zip" download>
   <span class="lamp" aria-hidden="true"></span>
-  <div><h3><span lang="en">Soft Key 01 · 6K HDR</span><span lang="zh">Soft Key 01 · 6K 环境光</span></h3><p><span lang="en">We made the studio light for this scene. I’ve included the generator so you can move the light around, too.</span><span lang="zh">工程里的环境贴图是我们自己做的。生成器也一起放进来了，想换个打光角度可以自己调。</span></p></div>
+  <div><h3><span lang="en">Soft Key 01 · 6K HDR</span><span lang="zh">Soft Key 01 · 6K HDR</span></h3><p><span lang="en">We made this HDR for the project. The download includes the script we used to generate it, so you can change the position of the light.</span><span lang="zh">这是我们自己做的环境贴图。生成贴图的脚本也放在里面了，大家可以自己调光源的位置。</span></p></div>
   <span class="meta"><span>350 KB</span> <svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></span>
  </a>
  </div>
  </div>
 </section>
 <section id="tutorials">
- <div class="sectiontitle"><h2><span lang="en">Video tutorials</span><span lang="zh">视频教程</span></h2><span><span lang="en">4 videos · Mandarin</span><span lang="zh">共 4 期 · 中文讲解</span></span></div>
+ <div class="sectiontitle"><h2><span lang="en">Video tutorials</span><span lang="zh">视频教程</span></h2><span><span lang="en">4 videos in Mandarin</span><span lang="zh">共 4 期</span></span></div>
+ <p class="lesson-intro"><span lang="en">I split the process into four videos. The first covers modeling with Geometry Nodes. I spent two episodes on the materials, then finished with animation and compositing.</span><span lang="zh">这次做花神诞祭，从花的建模到最后的动画合成，我一共录了四期。材质这部分讲得比较细，分了上下两期。</span></p>
  <div class="classroom">
   <div id="playing"><div id="player">
    <a id="play" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1oHgC6VEVq/" aria-label="Play lesson 1 / 播放第一期">
@@ -167,30 +165,30 @@ try { if(localStorage.getItem('nebulab-theme')==='light') document.documentEleme
    <a class="external" href="https://www.bilibili.com/video/BV125gS6GEEh/" target="_blank" rel="noopener" aria-label="Open lesson 3 on Bilibili / 在 B 站打开第 3 期"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a></div><div class="lesson-row"><a class="episode" data-bvid="BV1T3gS6LE8f" data-aid="116968032116244" data-cid="40218398265" href="https://www.bilibili.com/video/BV1T3gS6LE8f/" target="_blank" rel="noopener" aria-current="false">
    <span class="index">04</span><span class="episodeTitle"><span lang="en">Animation &amp; compositing</span><span lang="zh">几何节点动画与合成</span></span><span class="duration">51:39</span><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></a>
    <a class="external" href="https://www.bilibili.com/video/BV1T3gS6LE8f/" target="_blank" rel="noopener" aria-label="Open lesson 4 on Bilibili / 在 B 站打开第 4 期"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a></div></div>
-  <p class="help"><span lang="en">Click a title to watch here. If it won’t play, use the ↗ next to it to watch on Bilibili.</span><span lang="zh">点标题就能看。要是这里加载得慢，可以点旁边的 ↗ 去 B 站看。</span></p>
+  <p class="help"><span lang="en">Click a title to watch here. If it won’t play, use the ↗ next to it to watch on Bilibili.</span><span lang="zh">点标题可以直接看，右边的 ↗ 是对应的 B 站链接。</span></p>
   </div>
  </div>
  <details class="practice">
-  <summary><span lang="en">Where should I start in Blender?</span><span lang="zh">打开工程以后，先看哪儿？</span></summary>
+  <summary><span lang="en">Where can I find the nodes?</span><span lang="zh">教程里用到的节点在哪儿？</span></summary>
   <ol>
-    <li><span lang="en">Open Study.blend and select 花1 (Flower 1) in the Outliner. In the Geometry Nodes editor, find the 花 (Flower) group and work backwards from its output. Then select 花瓣 (Petal) and compare the two setups.</span><span lang="zh">先打开 Study.blend，在大纲里选中「花1」。进几何节点编辑器，找到「花」这个节点组，顺着输出端往回看。再选一下「花瓣」，对照着看会好理解些。</span></li>
-    <li><span lang="en">To draw a different flower, open Procedural-Flowers.blend. In the Shader Editor, find the 花瓣 (Petal) group. Change 花瓣数量 (petal count), then 花瓣宽度 (petal width). Watch the shape change at the Mask output.</span><span lang="zh">想试着画朵不一样的小花，可以打开 Procedural-Flowers.blend。在着色器编辑器里找到「花瓣」节点组，先改「花瓣数量」，再调「花瓣宽度」，看看 Mask 输出的形状怎么变。</span></li>
-    <li><span lang="en">For hatching, find GR TEX Lines 排线 in Nodes.blend. Adjust 密度 (density) to space the lines out and 旋转 (rotation) to change their angle.</span><span lang="zh">排线的做法放在 Nodes.blend 里了。找到「GR TEX Lines 排线」，调「密度」可以改线条的间距，调「旋转」可以改方向。</span></li>
-    <li><span lang="en">I rendered the original shot at frame 100 in Original.blend. Scrub the timeline to see how the flowers move, then switch to the Compositor to see how I put the shot together.</span><span lang="zh">原始版的那张图是 Original.blend 的第 100 帧。前后拖一下时间轴就能看到花是怎么动的。想看最后的画面是怎么合成的，再切到合成器就好。</span></li>
+   <li><span lang="en">In Study.blend, select 花1 (Flower 1). In the Geometry Nodes editor, look for the 花 (Flower) group. Select 花瓣 (Petal) to see how a single petal is built.</span><span lang="zh">花的建模在 Study.blend 里。选中「花1」，切到几何节点编辑器，找到「花」这个节点组。如果只想看一片花瓣是怎么做的，就选「花瓣」。</span></li>
+   <li><span lang="en">Open Procedural-Flowers.blend and find 花瓣 (Petal) in the Shader Editor. Adjust 花瓣数量 (petal count) and 花瓣宽度 (petal width) to see how the Mask output changes.</span><span lang="zh">画花纹用的是 Procedural-Flowers.blend。在着色器编辑器里找到「花瓣」节点组，调一下「花瓣数量」和「花瓣宽度」，看 Mask 输出的变化。</span></li>
+   <li><span lang="en">In Nodes.blend, open GR TEX Lines 排线. Use 密度 (density) for line spacing and 旋转 (rotation) for the direction of the hatching.</span><span lang="zh">排线在 Nodes.blend 里，节点组叫「GR TEX Lines 排线」。「密度」调的是线和线之间的距离，「旋转」调的是排线的方向。</span></li>
+   <li><span lang="en">Scrub the timeline in Original.blend to see how the flowers move. Switch to the Compositor to see how the final shot comes together.</span><span lang="zh">动画和合成可以对照 Original.blend 看。拖动时间轴能看到花的摆动，最后的画面效果可以在合成器里看。</span></li>
   </ol>
  </details>
- <p class="add-on"><span lang="en">When I recorded the tutorials, I used </span><span lang="zh">录教程的时候，我用 </span><a class="under" href="https://github.com/AnthemZhou/Node_Console" target="_blank" rel="noopener noreferrer">Node Console<svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a><span lang="en"> to find nodes a little faster. You can follow along without it, but feel free to give it a try.</span><span lang="zh"> 搜节点，能快一点。这个插件不是刚需，有需要的朋友可以下载试试～</span></p>
- <p class="add-on"><span lang="en">If you get stuck, let me know which step you’re on in the comments under that video. I’ll reply when I see it.</span><span lang="zh">跟着教程做的时候，如果卡在哪一步了，可以在那期视频的评论区留言，我看到了会回复～</span></p>
+ <p class="add-on"><span lang="en">The add-on I use to search for nodes is </span><span lang="zh">视频里我用来搜节点的插件叫 </span><a class="under" href="https://github.com/AnthemZhou/Node_Console" target="_blank" rel="noopener noreferrer">Node Console<svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a><span lang="en">. You can follow along without it.</span><span lang="zh">。不装也可以跟着做。</span></p>
+ <p class="add-on"><span lang="en">If anything’s unclear, leave a comment under the episode you’re watching.</span><span lang="zh">如果有哪个地方我没讲清楚，可以直接在那期视频下面留言。</span></p>
 </section>
 <section id="usage">
- <div class="sectiontitle"><h2><span lang="en">Using my files</span><span lang="zh">关于商用和转载</span></h2></div>
+ <div class="sectiontitle"><h2><span lang="en">License and commercial use</span><span lang="zh">关于开源和商用</span></h2></div>
  <div class="terms">
-  <div><h3><span lang="en">Can I use the nodes in my own work?</span><span lang="zh">节点可以用在自己的项目里吗？</span></h3>
-   <p><span lang="en">Yes! For instance, you can use my nodes to make a flower you designed for a client.</span><span lang="zh">可以。比如你想用这套节点，给客户做一朵自己设计的花，完全没问题。</span></p>
-   <p><span lang="en">My original node groups and technical work in the scenes, the Soft Key 01 HDR and its generator are all under the MIT license. You can change them and use them commercially. If you share copies or substantial portions, include the MIT copyright and permission notices.</span><span lang="zh">我自己做的节点组、工程里的原创技术部分，还有 Soft Key 01 环境贴图和生成器，都按 MIT 许可开源了。可以改，也可以商用。要是把这些文件或者其中的主要部分分享出去，记得带上 MIT 里的版权和许可声明。</span></p></div>
-  <div><h3><span lang="en">What about the Genshin Impact artwork?</span><span lang="zh">那《原神》里的画面呢？</span></h3>
-   <p><span lang="en">This is an unofficial fan project I made to share my Blender workflow. I’m not affiliated with HoYoverse. I can’t give you commercial rights to the game’s artwork, motifs or recreations of its scenes.</span><span lang="zh">这是我自己做的《原神》二创，主要是想跟大家分享做法，和官方没有关联。《原神》里的美术、图案，以及照着游戏还原的画面，我没法替版权方授权大家商用。</span></p>
-   <p><span lang="en">Other textures, previews, videos and third-party assets aren’t covered by the MIT license either. To avoid infringing on anyone’s rights, check permissions before you publish your work or use these assets for a client.</span><span lang="zh">其他贴图、预览图、教程视频和第三方素材也不在这份 MIT 许可里。大家在发布作品或者接商单之前，记得先确认一下素材能不能用，以免侵权。</span></p></div>
+  <div><h3><span lang="en">Can I use the nodes for paid work?</span><span lang="zh">节点可以商用吗？</span></h3>
+   <p><span lang="en">Yes. You can use my nodes for modeling, shading and animation in your own commercial projects.</span><span lang="zh">可以。比如你接了一个商单，想用这里的节点做自己的模型、材质或者动画，都是可以的。</span></p>
+   <p><span lang="en">The MIT license covers my original node groups and technical work in these scenes, along with our Soft Key 01 HDR and its generator. You can modify and share them. When distributing copies or substantial portions, include the copyright and permission notices.</span><span lang="zh">我自己做的节点组、工程里的原创技术部分，以及我们做的 Soft Key 01 环境贴图和生成脚本，都按 MIT 许可开源。你可以修改，也可以分享。分发这些文件或其中的主要部分时，记得保留版权声明和许可声明。</span></p></div>
+  <div><h3><span lang="en">What about the Genshin Impact artwork?</span><span lang="zh">那《原神》相关的素材呢？</span></h3>
+   <p><span lang="en">This is an unofficial Genshin Impact fan project I’m sharing so you can study the process. I’m not affiliated with HoYoverse and can’t grant commercial rights to the game’s artwork, motifs or recreated scenes.</span><span lang="zh">这次做的是《原神》的二创，跟官方没有关联。我把工程分享出来，主要是方便大家学习。《原神》里的美术、图案，以及照着游戏还原的画面，我没办法授权大家商用。</span></p>
+   <p><span lang="en">Other textures, previews, tutorial videos and third-party assets fall outside the MIT license. Check their permissions before publishing your work or using them commercially to avoid infringement.</span><span lang="zh">其他贴图、预览图、教程视频和第三方素材也不在这份 MIT 许可里。如果要发布作品或者拿去商用，请先确认素材的授权，以免侵权。</span></p></div>
  </div>
  <div class="doclinks"><a class="under" href="LICENSE-MIT.txt" target="_blank" rel="noopener noreferrer"><span lang="en">MIT license</span><span lang="zh">MIT 许可原文</span><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a><a class="under" href="USAGE.txt" target="_blank" rel="noopener noreferrer"><span lang="en">Full usage notes</span><span lang="zh">详细的授权说明</span><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a></div>
 </section>
@@ -198,15 +196,16 @@ try { if(localStorage.getItem('nebulab-theme')==='light') document.documentEleme
 </main>
 <footer>
  <div class="wrap foot">
- <div><h2><span lang="en">How did your flowers turn out?</span><span lang="zh">你们做的小花长什么样？</span></h2>
- <p><span lang="en">If you post yours, tag me so I can see them!</span><span lang="zh">如果跟着做了，发作品的时候可以 @ 我，我也想看看～</span></p></div>
+ <div><h2><span lang="en">Anthem Zhou</span><span lang="zh">一周不剩</span></h2>
+ <p><span lang="en">If you make something with these nodes, tag me when you post it. I’d love to see it.</span><span lang="zh">如果大家用这套节点做了其他作品，发布的时候也可以 @ 我，我想看看大家是怎么用的。</span></p></div>
  <div class="networks"><a class="" href="https://www.instagram.com/anthemzhou/" target="_blank" rel="noopener noreferrer"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-insta"/></svg> @anthemzhou<svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a><a class="" href="https://x.com/Anthem_Zhou" target="_blank" rel="noopener noreferrer"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg> @Anthem_Zhou<svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a><a class="" href="https://github.com/AnthemZhou/nebulab" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a></div>
  </div>
- <div class="wrap credits"><span>NEBULAB　/　<span lang="en">Anthem Zhou</span><span lang="zh">一周不剩</span></span><a href="#top"><span lang="en">Back to top</span><span lang="zh">回到顶部</span><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></a></div>
+ <div class="wrap credits"><img src="assets/wordmark.svg?v=1949f31db5f1" width="243" height="34" alt="NEBULAB"><a href="#top"><span lang="en">Back to top</span><span lang="zh">回到顶部</span><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></a></div>
 </footer>
 <dialog id="viewer" aria-label="Project gallery / 工程预览">
  <button class="close" aria-label="Close / 关闭"><svg class="icon" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
  <img id="large" alt="">
+ <video id="cinema" playsinline controls muted loop hidden preload="none" aria-label="Sabzeruz Festival / 花神诞祭"></video>
  <div class="view-controls"><button class="back" aria-label="Previous / 上一张"><svg class="icon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></button><span id="largeCaption" aria-live="polite"></span><button class="forward" aria-label="Next / 下一张"><svg class="icon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></button></div>
 </dialog>
 </body>

@@ -7,14 +7,17 @@ const tr = (en,zh) => chinese() ? zh : en
 const frame = $('#frame')
 const picture = $('#frame img')
 const gallery = [
-  ['sabzeruz','Original · Frame 100','原始版 · 第 100 帧','White and lilac flowers with golden stems','金色花茎与白紫色花瓣'],
+  ['scene','Blender viewport','Blender 视窗','Sabzeruz Festival in the Blender viewport','Blender 视窗里的花神诞祭'],
+  ['sabzeruz','Original · Frame 100','原版 · 第 100 帧','White and lilac flowers with golden stems','金色花茎与白紫色花瓣'],
   ['study','Study version · Frame 116','优化版 · 第 116 帧','The flowers in the reorganized scene','重新整理节点后的花丛'],
-  ['petals','Flower pattern','小花的花纹','A symmetrical orange and green flower motif','橙色与绿色的对称花纹'],
-  ['flowers','Procedural flowers','程序化小花','Shader nodes and a collection of generated flower patterns','材质节点和不同样式的程序化花纹'],
+  ['petals','Flower pattern','花纹','A symmetrical orange and green flower motif','橙色与绿色的对称花纹'],
+  ['flowers','Procedural flowers','程序化材质','Shader nodes and a collection of generated flower patterns','材质节点和不同样式的程序化花纹'],
   ['nodes','Hatching nodes','排线节点','Hatching node setup in the Blender editor','Blender 中的排线节点示例']
 ]
 const viewer = $('#viewer')
 const large = $('#large')
+const cinema = $('#cinema')
+let inReel = false
 let slide = 0
 function show(i) {
   slide = (i + gallery.length) % gallery.length
@@ -23,22 +26,37 @@ function show(i) {
   picture.src = 'assets/' + name + '.webp'
   picture.alt = tr(desc,descZh)
   $('#caption').textContent = tr(en,zh)
-  $('#counter').textContent = '0' + (slide+1) + ' / 05'
-  if (viewer.open) {
+  $('#counter').textContent = '0' + (slide+1) + ' / ' + String(gallery.length).padStart(2,'0')
+  if (viewer.open && !inReel) {
     large.src = picture.src
     large.alt = picture.alt
     $('#largeCaption').textContent = tr(en, zh)
   }
 }
+// Match the preview to the download on wide screens.
+for (const link of document.querySelectorAll('a[data-preview]')) {
+  const index=gallery.findIndex(entry=>entry[0]===link.dataset.preview)
+  if(index<0) continue
+  const preview = () => {
+    if (matchMedia('(min-width: 931px)').matches && !viewer.open) show(index)
+  }
+  link.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse') preview()})
+  link.addEventListener('focus',preview)
+}
 $('#prev').onclick = () => show(slide-1)
 $('#next').onclick = () => show(slide+1)
-$('.back').onclick = () => show(slide-1)
-$('.forward').onclick = () => show(slide+1)
+function browse(step) {
+  if(!inReel) return show(slide+step)
+  expand(scene+step)
+  showFull()
+}
+$('.back').onclick = () => browse(-1)
+$('.forward').onclick = () => browse(1)
 $('.close').onclick = () => viewer.close()
 viewer.onclick = e => { if (e.target===viewer) viewer.close() }
 viewer.onkeydown = e => {
-  if (e.key==='ArrowLeft') show(slide-1)
-  if (e.key==='ArrowRight') show(slide+1)
+  if (e.key==='ArrowLeft') browse(-1)
+  if (e.key==='ArrowRight') browse(1)
 }
 let swipedAt = -1000
 frame.onclick = e => {
@@ -47,6 +65,9 @@ frame.onclick = e => {
     window.open(picture.src,'_blank','noopener')
     return
   }
+  inReel=false
+  large.hidden=false
+  cinema.hidden=true
   viewer.showModal()
   show(slide)
 }
@@ -62,7 +83,7 @@ for (const image of [frame,large]) {
     start=null
     if (Math.abs(dx)>44 && Math.abs(dx)>Math.abs(dy)) {
       swipedAt=performance.now()
-      show(slide+(dx<0?1:-1))
+      browse(dx<0?1:-1)
     }
   }, {passive:true})
 }
@@ -97,7 +118,7 @@ function play(index) {
 })
 function setLanguage(lang) {
   root.lang=lang
-  document.title=tr('NEBULAB — Free Blender Files & Tutorials · Sabzeruz Festival','花神诞祭 · Blender 工程和教程 | NEBULAB')
+  document.title=tr('Sabzeruz Festival — Blender Files & Tutorials | NEBULAB','花神诞祭 — Blender 教程与工程下载 | NEBULAB')
   show(slide)
   for(const img of document.querySelectorAll('.shot img')) img.alt=img.dataset[lang]
   if (player.querySelector('iframe')) {
@@ -125,7 +146,7 @@ copy.onclick = async ()=>{
   try {
     await navigator.clipboard.writeText(url)
     copy.disabled=true
-    $('#announce').textContent=label.textContent=tr('Link copied','链接复制好了')
+    $('#announce').textContent=label.textContent=tr('Link copied','已复制')
     setTimeout(()=>{label.textContent=normal;copy.disabled=false;$('#announce').textContent=''},2000)
   } catch {
     const input=$('.copyalt input')
@@ -162,7 +183,7 @@ const theme=$('#theme')
 function switchTheme(light) {
   root.dataset.theme=light?'light':'dark'
   theme.setAttribute('aria-pressed',String(light))
-  $('meta[name=theme-color]').content=light?'#f5f5f2':'#1b1b1b'
+  $('meta[name=theme-color]').content=light?'#f5f5f2':'#191919'
 }
 switchTheme(root.dataset.theme==='light')
 theme.onclick=()=>{
@@ -209,7 +230,16 @@ motion.onclick=()=>{autoplay=film.paused;syncFilm()}
 film.onplay=film.onpause=playback
 film.onerror=()=>{film.hidden=true;motion.hidden=true}
 document.addEventListener('visibilitychange',syncFilm)
-viewer.addEventListener('close',syncFilm)
+viewer.addEventListener('close',()=>{
+  if (inReel && !cinema.hidden && cinema.readyState>=1 && film.readyState>=1) {
+    film.currentTime=cinema.currentTime
+  }
+  cinema.pause()
+  cinema.hidden=true
+  large.hidden=false
+  inReel=false
+  syncFilm()
+})
 frame.addEventListener('click',syncFilm)
 reduced.addEventListener('change',()=>{autoplay=!reduced.matches;syncFilm()})
 if ('IntersectionObserver' in window) {
@@ -226,16 +256,47 @@ function expand(i){
   reel.style.setProperty('--index',scene)
   shots.forEach((el,index)=>{
     el.setAttribute('aria-pressed',String(index===scene))
+    el.setAttribute('aria-haspopup',index===scene?'dialog':'false')
     labels[index].hidden=index!==scene
   })
-  $('.shot-title').replaceChildren(...[...labels[scene].children].map(n=>n.cloneNode(true)))
   $('#count').textContent='0'+(scene+1)+' / 05'
   motion.hidden=scene!==0 || film.hidden
   syncFilm()
-  reel.dispatchEvent(new Event('viewchange'))
 }
+function showFull(){
+  const pic=shots[scene].querySelector('img')
+  const playFilm=scene===0 && !film.hidden
+  large.hidden=playFilm
+  cinema.hidden=!playFilm
+  $('#largeCaption').textContent=labels[scene].innerText
+  large.src=pic.src
+  large.alt=pic.alt
+  if(playFilm) {
+    cinema.poster=pic.src
+    if(!cinema.src) cinema.src=film.dataset.src
+    if (film.readyState>=1) cinema.currentTime=film.currentTime
+    if (autoplay) cinema.play().catch(()=>{})
+  } else cinema.pause()
+}
+function enlarge() {
+  if (!viewer.showModal) {
+    window.open(shots[scene].querySelector('img').src,'_blank','noopener')
+    return
+  }
+  inReel=true
+  viewer.showModal()
+  syncFilm()
+  showFull()
+}
+expand(0)
+$('#enlarge').onclick=enlarge
+cinema.onerror=()=>{cinema.hidden=true;large.hidden=false}
 shots.forEach((el,i)=>{
-  el.onclick=()=>expand(i)
+  el.onclick=e=>{
+    if(e.detail && performance.now()-swipedAt<400) return
+    if(i===scene) enlarge()
+    else expand(i)
+  }
   el.addEventListener('pointerenter',e=>{
     if(e.pointerType==='mouse' && i!==scene && !reduced.matches)
       expandTimer=setTimeout(()=>expand(i),230)
@@ -259,5 +320,8 @@ reel.addEventListener('touchend',e=>{
   const x=e.changedTouches[0].clientX-origin.clientX
   const y=e.changedTouches[0].clientY-origin.clientY
   origin=null
-  if(Math.abs(x)>42 && Math.abs(x)>Math.abs(y)*1.35) expand(scene+(x<0?1:-1))
+  if(Math.abs(x)>42 && Math.abs(x)>Math.abs(y)*1.35){
+    swipedAt=performance.now()
+    expand(scene+(x<0?1:-1))
+  }
 },{passive:true})
