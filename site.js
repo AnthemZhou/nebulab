@@ -122,8 +122,8 @@ setLanguage(initial==='zh' ? 'zh' : 'en')
 $('#lang').onclick = ()=>{
   transition?.finish()
   const atContact = location.hash==='#contact' && atPageEnd()
-  const atPlugin = location.hash==='#node-console' &&
-    Math.abs($('#node-console').getBoundingClientRect().top-$('header').offsetHeight-18)<3
+  const demoBox=$('.sandbox').getBoundingClientRect()
+  const atPlugin=demoBox.top < innerHeight && demoBox.bottom > $('header').offsetHeight
   setLanguage(chinese()?'en':'zh')
   if (/^https?:$/.test(location.protocol)) {
     const url=new URL(location.href)
@@ -134,7 +134,7 @@ $('#lang').onclick = ()=>{
   // Wait for the translated demo and text to finish laying out before restoring the anchor.
   if (atContact || atPlugin) requestAnimationFrame(() => {
     if (atContact) window.scrollTo({top:root.scrollHeight,behavior:'instant'})
-    else $('#node-console').scrollIntoView({behavior:'instant'})
+    else window.scrollBy({top:$('.sandbox').getBoundingClientRect().top-demoBox.top,behavior:'instant'})
     currentSection()
   })
 }
@@ -355,7 +355,7 @@ summary.addEventListener('click', event => {
 })
 reduced.addEventListener('change', () => transition?.finish())
 
-// 112 distinct Shader Editor names from Blender 5.1.2 in Node Console 1.6.2.
+// 127 distinct shader and geometry node names from Blender 5.1.2 in Node Console 1.6.2.
 // English, Chinese, Japanese, Korean, Russian, Spanish, pinyin, initials.
 const nodeNames = [
   ["Noise Texture","噪波纹理","ノイズテクスチャ","노이즈 텍스처","Текстура шума","Ruido","zaobowenli","zbwl"],
@@ -469,7 +469,22 @@ const nodeNames = [
   ["Wave Texture","波浪纹理","波テクスチャ","웨이브 텍스처","Текстура волны","Ondas","bolangwenli","blwl"],
   ["Wavelength","波长","波長","파장","Длина волны","Longitud de onda","bozhang","bz"],
   ["Wireframe","线框","ワイヤーフレーム","와이어프레임","Каркас","Estructura","xiankuang","xk"],
-  ["World Output","世界输出","ワールド出力","월드 출력","Вывод окружающей среды","Entorno","shijieshuchu","sjsc"]
+  ["World Output","世界输出","ワールド出力","월드 출력","Вывод окружающей среды","Entorno","shijieshuchu","sjsc"],
+  ["Geometry to Instance","几何到实例","ジオメトリのインスタンス化","지오메트리에서 인스턴스로","Геометрию в экземпляр","Geometría a instancia","jihedaoshili","jhdsl"],
+  ["Split to Instances","拆分为实例","インスタンスに分離","인스턴스로 분할","Разделить на экземпляры","Dividir a instancias","chaifenweishili","cfwsl"],
+  ["Instance on Points","实例化于点上","ポイントにインスタンス作成","인스턴스 온 포인트","Экземпляр на точки","Instanciar en puntos","shilihuayudianshang","slhyds"],
+  ["Instances to Points","实例到点","インスタンスのポイント化","인스턴스에서 포인트로","Точки из экземпляров","Instancias a puntos","shilidaodian","sldd"],
+  ["Realize Instances","实现实例","インスタンス実体化","인스턴스 실현","Реализовать экземпляры","Convertir instancias en reales","shixianshili","sxsl"],
+  ["Rotate Instances","旋转实例","インスタンス回転","회전 인스턴스","Вращать экземпляры","Rotar instancias","xuanzhuanshili","xzsl"],
+  ["Scale Instances","缩放实例","インスタンス拡大縮小","스케일 인스턴스","Масштабировать экземпляры","Escalar instancias","suofangshili","sfsl"],
+  ["Set Instance Transform","设置实例变换","インスタンストランスフォーム設定","인스턴스 트랜스폼 설정","Установить трансформацию экземпляра","Definir transformación de instancias","shezhishilibianhuan","szslbh"],
+  ["Translate Instances","平移实例","インスタンス移動","인스턴스 번역","Переместить экземпляры","Trasladar instancias","pingyishili","pysl"],
+  ["Instance Bounds","实例边界","インスタンス境界","인스턴스 바운드","Границы экземпляра","Limites de instancia","shilibianjie","slbj"],
+  ["Instance Transform","实例的变换","インスタンストランスフォーム","인스턴스 트랜스폼","Трансформация экземпляра","Transformación de instancia","shilidebianhuan","sldbh"],
+  ["Instance Rotation","实例的旋转","インスタンスの回転","인스턴스 로테이션이나 회전","Вращение экземпляра","Rotación de instancia","shilidexuanzhuan","sldxz"],
+  ["Instance Scale","实例的缩放","インスタンスのスケール","인스턴스 스케일","Масштаб экземпляра","Escala de instancia","shilidesuofang","sldsf"],
+  ["Ico Sphere","棱角球","ICO球","아이코 스피어","Икосфера","Esfera geodésica","lengjiaoqiu","ljq"],
+  ["Mesh Line","网格直线","メッシュライン","메시지 선","Линия-меш","Línea (malla)","wanggezhixian","wgzx"]
 ]
 // Classification and search samples from the same release, limited to these names.
 // Each node has a translated menu path and its own Blender type color.
@@ -485,7 +500,11 @@ const nodePaths = [
   ["Utilities","实用工具","ユーティリティ","유틸리티","Утилиты","Utilitarios"],
   ["Utilities > Vector","实用工具 > 矢量","ユーティリティ > ベクトル","유틸리티 > 벡터","Утилиты > Вектор","Utilitarios > Vector"],
   ["Layout","布局","レイアウト","레이아웃","Разметка","Organizar"],
-  ["Converter","转换器","コンバーター","컨버터","Преобразователь","Convertir"]
+  ["Converter","转换器","コンバーター","컨버터","Преобразователь","Convertir"],
+  ["Geometry","几何数据","ジオメトリ","지오메트리","Геометрия","Geometría"],
+  ["Geometry > Operations","几何数据 > 操作","ジオメトリ > 処理","지오메트리 > 작업","Геометрия > Операции","Geometría > Operaciones"],
+  ["Instance","实例","インスタンス","인스턴스","Экземпляр","Instancia"],
+  ["Mesh > Primitives","网格 > 基本体","メッシュ > プリミティブ","메시 > 프리미티브","Меш > Примитивы","Malla > Primitivas"]
 ]
 const nodeStyles = [
   [0,"texture"],
@@ -599,12 +618,35 @@ const nodeStyles = [
   [0,"texture"],
   [4,"converter"],
   [3,"input"],
-  [1,"special_output"]
+  [1,"special_output"],
+  [12,"geometry"],
+  [13,"geometry"],
+  [14,"geometry"],
+  [14,"geometry"],
+  [14,"geometry"],
+  [14,"geometry"],
+  [14,"geometry"],
+  [14,"geometry"],
+  [14,"geometry"],
+  [14,"input"],
+  [14,"input"],
+  [14,"input"],
+  [14,"input"],
+  [15,"geometry"],
+  [15,"geometry"]
 ]
 // Captured order and IDs that qualify for a favorite boost, by input language.
 // Other terms use the local name matcher below.
 const searchSamples = [
   {
+    "ins":[[114,116,124,121,118,117,123,113,122,115,112,120,119,125,126],[114,116,124,121,118,117,123,113,122,115,112,120,119]],
+    "instance":[[114,116,124,121,118,117,123,113,122,115,112,120,119],[114,116,124,121,118,117,123,113,122,115,112,120,119]],
+    "mesh line":[[126],[126]],
+    "ico sphere":[[125],[125]],
+    "realize":[[116],[116]],
+    "instance on points":[[114],[114]],
+    "sphere":[[125],[125]],
+    "line":[[126],[126]],
     "m":[[60,57,96,55,54,62,64,58,100,59,53,56,14,29,19,21,33,11,25,99,4,12,34,105,110,30,26,70,103,104,106,27,45,20,22,63,102,61],[60,57,96,55,54,62,64,58,100,59,53,56,14,29,61]],
     "mi":[[60,62,26,21,4,33,11,25,64,99,12,34,96,56,59,104,27,45,53,20,28,47,14,29,54,57,58,81,22,55,63,73,83,98,100,101,102,61],[60,62,61]],
     "mix":[[60,62,21,4,26,20,22,61],[60,62,61]],
@@ -665,6 +707,14 @@ const searchSamples = [
     "add":[[3,84,24,26,35,36,42,59,62,68,70,76,87,89,93,94,103,104,106,37,73],[3]]
   },
   {
+    "ins":[[114,116,124,121,118,117,123,113,122,115,112,120,119,125,126],[114,116,124,121,118,117,123,113,122,115,112,120,119]],
+    "instance":[[114,116,124,121,118,117,123,113,122,115,112,120,119],[114,116,124,121,118,117,123,113,122,115,112,120,119]],
+    "mesh line":[[126],[126]],
+    "ico sphere":[[125],[125]],
+    "realize":[[116],[116]],
+    "instance on points":[[114],[114]],
+    "sphere":[[125],[125]],
+    "line":[[126],[126]],
     "z":[[97,22,83,88],[97]],
     "za":[[12,83,82,81],[]],
     "zao":[[0],[0]],
@@ -678,6 +728,14 @@ const searchSamples = [
     "ysjb":[[19],[19]]
   },
   {
+    "ins":[[114,116,124,121,118,117,123,113,122,115,112,120,119,125,126],[114,116,124,121,118,117,123,113,122,115,112,120,119]],
+    "instance":[[114,116,124,121,118,117,123,113,122,115,112,120,119],[114,116,124,121,118,117,123,113,122,115,112,120,119]],
+    "mesh line":[[126],[126]],
+    "ico sphere":[[125],[125]],
+    "realize":[[116],[116]],
+    "instance on points":[[114],[114]],
+    "sphere":[[125],[125]],
+    "line":[[126],[126]],
     "の":[[63,64,0,72,84,49,1,107,88],[63,64,0]],
     "のい":[[0,1,107,72,84,49,64,63,88],[0]],
     "のいず":[[0,1,107],[0]],
@@ -690,6 +748,14 @@ const searchSamples = [
     "ミックス":[[60,61,62],[60,61]]
   },
   {
+    "ins":[[114,116,124,121,118,117,123,113,122,115,112,120,119,125,126],[114,116,124,121,118,117,123,113,122,115,112,120,119]],
+    "instance":[[114,116,124,121,118,117,123,113,122,115,112,120,119],[114,116,124,121,118,117,123,113,122,115,112,120,119]],
+    "mesh line":[[126],[126]],
+    "ico sphere":[[125],[125]],
+    "realize":[[116],[116]],
+    "instance on points":[[114],[114]],
+    "sphere":[[125],[125]],
+    "line":[[126],[126]],
     "ㄴ":[[],[]],
     "ㄴㅇ":[[0,1],[0,1]],
     "ㄴㅇㅈ":[[0,1],[0,1]],
@@ -699,6 +765,14 @@ const searchSamples = [
     "노ㅇ":[[0,1,63,64],[0,1]]
   },
   {
+    "ins":[[114,116,124,121,118,117,123,113,122,115,112,120,119,125,126],[114,116,124,121,118,117,123,113,122,115,112,120,119]],
+    "instance":[[114,116,124,121,118,117,123,113,122,115,112,120,119],[114,116,124,121,118,117,123,113,122,115,112,120,119]],
+    "mesh line":[[126],[126]],
+    "ico sphere":[[125],[125]],
+    "realize":[[116],[116]],
+    "instance on points":[[114],[114]],
+    "sphere":[[125],[125]],
+    "line":[[126],[126]],
     "ш":[[84,0,3,62,1,35,36,24,26,104,59,87,103,89,76,68,70,94,93,106,42,60,61],[84,0,3,62,1,35,36,24,26,104,59,87,103,89,76,68,70,94,93,106,42]],
     "шу":[[0,1,42,60,84,35,36,24,26,104,59,87,103,89,76,68,70,94,93,106,3,62,61],[0,1]],
     "шум":[[0,1],[0,1]],
@@ -713,6 +787,14 @@ const searchSamples = [
     "объем":[[103,106,105,104,70,65,20],[103,106,105,104,70]]
   },
   {
+    "ins":[[114,116,124,121,118,117,123,113,122,115,112,120,119,125,126],[114,116,124,121,118,117,123,113,122,115,112,120,119]],
+    "instance":[[114,116,124,121,118,117,123,113,122,115,112,120,119],[114,116,124,121,118,117,123,113,122,115,112,120,119]],
+    "mesh line":[[126],[126]],
+    "ico sphere":[[125],[125]],
+    "realize":[[116],[116]],
+    "instance on points":[[114],[114]],
+    "sphere":[[125],[125]],
+    "line":[[126],[126]],
     "r":[[75,79,72,54,19,71,84,73,101,76,8,10,21,33,43,46,49,82,109,64,99,39,40,5,12,17,18,23,31,34,48,66,91,110,30,56,3,24,26,35,36,42,59,62,68,70,87,89,93,94,103,104,106,9,13,27,32,37,44,45,53,0,86,107,108,1,28,29,81,22,55,63,83,98,100,102,77,78,61,88,15,16,38,11,51,7,65,67,105,96,4,90,97,20,58,14,60,57,47],[75,79,72,54,19,71,84,73,101,76,36,0,1,77,78,11,51]],
     "ru":[[0,1,39,40,10,8,71,46,72,19,82,84,43,99,64,11,5,18,7,17,91,12,110,31,34,48,23,65,66,67,105,96,4,75,90,51,97,30,79,56,103,24,87,59,68,36,76,93,94,35,104,106,26,42,62,3,89,70,86,13,32,37,44,45,27,9,53,108,107,20,28,58,29,14,54,60,57,81,47,22,98,55,63,100,73,101,83,102,38,88,15,77,16,78],[0,1]],
     "rui":[[0,1,46,43,11,91,110,66,39,40,79,103,106,37,73,38,88],[0,1]],
@@ -769,8 +851,8 @@ const searchSamples = [
 // The demo uses local labels only. English is always available. A second
 // locale adds its own names and input forms without changing the site language.
 const modes = [
-  {id:'en', terms:['noise','color','mix','math','ramp']},
-  {id:'zh', terms:['zaobo','噪波','ysjb','noise','color']},
+  {id:'en', terms:['ins','noise','color','mix','math']},
+  {id:'zh', terms:['zaobo','噪波','ysjb','noise','ins']},
   {id:'ja', terms:['のいず','ノイズ','ミックス','noise']},
   {id:'ko', terms:['ㄴㅇㅈ','노이즈','노ㅇ','noise']},
   {id:'ru', terms:['шум','цвет','объем','noise']},
@@ -861,9 +943,11 @@ function demoLabels() {
   sample.classList.toggle('playing',playing)
   demoToggle.querySelector('span').textContent=playing ? tr('Pause demo','暂停演示') : tr('Play demo','播放演示')
   demoNote.setAttribute('aria-live',playing?'off':'polite')
+  $('.sn-caption').setAttribute('aria-live',playing?'off':'polite')
 }
 function takeOver() {
-  clearTimeout(timer)
+  stopClock()
+  tour=false
   restart=true
   if (playing) {
     playing=false
@@ -1066,6 +1150,12 @@ function typeExample(locale,word) {
   }
 }
 demoCues.push(()=>{
+  chooseLanguage(0)
+  searchFor('ins')
+  note(tr('The colored bars show node types.','左侧竖条的颜色代表节点类型。'))
+  return 3100
+})
+demoCues.push(()=>{
   chooseLanguage(chinese()?1:0)
   searchFor('color')
   note(tr('The colors show each node’s type.','节点前面的颜色代表它的类型。'))
@@ -1088,29 +1178,122 @@ demoCues.push(()=>{
   return 0
 })
 demoCues.push(()=>{applyAction('favorite',true);return 2700})
+const snippetCue=demoCues.length
 typeExample(0,'noise')
 typeExample(1,'zaobo')
 typeExample(2,'のいず')
 typeExample(3,'ㄴㅇㅈ')
 typeExample(4,'шум')
 typeExample(5,'ruido')
-function tick() {
-  if (!playing || !visible || document.hidden) return
-  const wait=demoCues[cue]()
-  cue=(cue+1)%demoCues.length
-  timer=setTimeout(tick,wait)
+// Two explicit views share one clock. The guided tour visits both until a
+// visitor chooses a view. Manual actions stay in that view.
+const nodeView=$('#demo-search')
+const snippetView=$('#demo-snippet')
+const searchButton=$('#show-search')
+const snippetButton=$('#show-snippet')
+const snippetScene=$('.sn-scene')
+const stepButtons=[...snippetView.querySelectorAll('[data-step]')]
+const macKeys=/Mac|iPhone|iPad/.test(navigator.platform)
+let tour=true, sceneIndex=0, nextAt=0, left=0
+const steps=[
+  ['select',0,2350,[], 'Select the four connected nodes.', '框选这 4 个节点。'],
+  ['save',1,3150,[macKeys?'Cmd':'Ctrl','Shift','G'], 'Name the snippet Beads and choose Geometry.', '把组合点命名为 Beads，类目选「几何」。'],
+  ['saved',1,2050,[], 'Beads is saved with its frame and internal links.', '保存好了。外框和里面的连线都在。'],
+  ['open',2,1850,['Shift','A'], 'Open search in the new project.', '换到另一个工程，打开节点搜索。'],
+  ['find',2,3450,['`'], 'Switch to Snippet Nodes and search for Beads.', '按 Tab 上方的反引号键，切到组合点，搜 Beads。'],
+  ['insert',3,3450,['Enter'], 'Insert all four nodes with all three links intact.', '按回车，4 个节点和 3 条连线就一起过来了。']
+]
+function renderStep(index) {
+  sceneIndex=index
+  const [name,step,,keys,en,zh]=steps[index]
+  snippetScene.dataset.scene=name
+  $('#sn-file').textContent=step<2?'Garden.blend':'Jewelry.blend'
+  $('#sn-guide').textContent=tr(en,zh)
+  const keyBox=$('#sn-keys')
+  keyBox.replaceChildren()
+  const shown=name==='find' ? ['Shift','A',...keys] : keys
+  shown.forEach((key,i)=>{
+    if (i) keyBox.append(i===2 && name==='find'?'→':'+')
+    const cap=document.createElement('kbd')
+    cap.textContent=key
+    keyBox.append(cap)
+  })
+  keyBox.hidden=!keys.length
+  stepButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(step===i)))
+}
+function setView(snippet) {
+  closeActions()
+  nodeView.toggleAttribute('inert',snippet)
+  snippetView.hidden=!snippet
+  searchButton.setAttribute('aria-pressed',String(!snippet))
+  snippetButton.setAttribute('aria-pressed',String(snippet))
+  if (snippet) renderStep(0)
+  else markMore()
+}
+function stopClock() {
+  if (timer) left=Math.max(10,nextAt-performance.now())
+  clearTimeout(timer)
+  timer=0
 }
 function syncDemo() {
-  clearTimeout(timer)
-  if (playing && visible && !document.hidden) timer=setTimeout(tick,cue?1100:300)
+  stopClock()
+  sample.classList.toggle('offscreen',!visible || document.hidden)
+  if (!playing || !visible || document.hidden) return
+  nextAt=performance.now()+left
+  timer=setTimeout(advanceDemo,left)
 }
+function advanceDemo() {
+  timer=0
+  if (!playing || !visible || document.hidden) return
+  if (!snippetView.hidden) {
+    if (sceneIndex===steps.length-1 && tour) {
+      setView(false)
+      left=demoCues[cue++]()
+    } else {
+      renderStep((sceneIndex+1)%steps.length)
+      left=steps[sceneIndex][2]
+    }
+  } else if (tour && cue===snippetCue) {
+    setView(true)
+    left=steps[0][2]
+  } else {
+    left=demoCues[cue]()
+    cue=(cue+1)%demoCues.length
+  }
+  syncDemo()
+}
+function startView(snippet) {
+  stopClock()
+  tour=restart=false
+  playing=!reduced.matches && !navigator.connection?.saveData
+  sample.classList.toggle('still',!playing)
+  setView(snippet)
+  cue=1
+  left=snippet?steps[0][2]:demoCues[0]()
+  demoLabels()
+  syncDemo()
+}
+searchButton.onclick=()=>startView(false)
+snippetButton.onclick=()=>startView(true)
+stepButtons.forEach(button=>button.onclick=()=>{
+  stopClock()
+  playing=tour=restart=false
+  sample.classList.add('still')
+  const index=[0,1,4,5][Number(button.dataset.step)]
+  renderStep(index)
+  left=steps[index][2]
+  demoLabels()
+})
 demoToggle.onclick=()=>{
+  stopClock()
   playing=!playing
   if (playing && restart) {
     closeActions()
     cue=0
+    left=0
     restart=false
   }
+  if (playing) sample.classList.remove('still')
   demoLabels()
   syncDemo()
 }
@@ -1259,20 +1442,27 @@ demoList.addEventListener('pointerup',event=>{
 })
 demoList.addEventListener('pointercancel',cancelDrag)
 demoList.addEventListener('lostpointercapture',cancelDrag)
-sample.addEventListener('focusin',event=>{if (event.target!==demoToggle) takeOver()})
+nodeView.addEventListener('focusin',takeOver)
 examples.addEventListener('pointerdown',takeOver)
 $('#lang').addEventListener('click',()=>{
   demoLabels()
+  if (!snippetView.hidden) renderStep(sceneIndex)
   chooseLanguage(mode)
   drawMatches()
-  if (playing) {cue=0;syncDemo()}
+  if (playing && snippetView.hidden) {stopClock();cue=0;left=0;syncDemo()}
 })
-reduced.addEventListener('change',()=>{if(reduced.matches)takeOver()})
+reduced.addEventListener('change',()=>{if(reduced.matches){stopClock();playing=false;demoLabels()}})
 document.addEventListener('visibilitychange',syncDemo)
 demoLabels()
-demoCues[0]()
+left=demoCues[0]()
+cue=1
 sample.hidden=false
 markMore()
+function loadSnippetLink() {
+  if (location.hash==='#snippet-nodes') startView(true)
+}
+loadSnippetLink()
+window.addEventListener('hashchange',loadSnippetLink)
 if ('ResizeObserver' in window) new ResizeObserver(markMore).observe(demoList)
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(([entry])=>{

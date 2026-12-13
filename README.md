@@ -37,16 +37,22 @@ see the scene in the preview. Tested with Blender 5.1.2. The optional
 
 Press Shift + A in a Blender node editor. Search in English alone or alongside
 Chinese, Japanese, Korean, Russian or Spanish. The interactive web demo uses
-112 example node names from Blender 5.1.2’s Shader Editor. Search for `color`
+127 node names from the Shader and Geometry Nodes editors in Blender 5.1.2. Search for `ins` or `color`
 to compare category colors. Right-click or tap Color Ramp and choose Add
 Favorite to see it move up. Choose Add Shortcut and clear the search to see
 your shortcuts. Demo changes last until the page reloads. The add-on has its own [GPL license](https://github.com/AnthemZhou/Node_Console/blob/main/LICENSE).
 
 我在教程里用的是自己做的 Node Console。装好后，在节点编辑器里按 Shift + A 就能搜。
-英文可以单独用，也可以搭配中文、日语、韩语、俄语或西班牙语。网页里选了 112 个节点，
-搜 `color` 就能看到不同的分类颜色。右键点「颜色渐变」，选「添加收藏」，看看顺序怎么变。
+英文可以单独用，也可以搭配中文、日语、韩语、俄语或西班牙语。网页里选了 127 个节点，
+搜 `ins` 或 `color` 就能看到不同的分类颜色。右键点「颜色渐变」，选「添加收藏」，看看顺序怎么变。
 手机上点一下就能打开菜单。选「添加快捷节点」后，清空搜索框就能找到它。
 网页里的操作刷新后会重置，不影响 Blender。不装插件也能跟着教程做。
+
+[Watch Snippet Nodes](https://anthemzhou.github.io/nebulab/#snippet-nodes) · [看组合点演示](https://anthemzhou.github.io/nebulab/?lang=zh#snippet-nodes)
+
+The Beads example shows how to save four geometry nodes and reuse their three links in another project. Select the nodes, press Ctrl + Shift + G (Cmd + Shift + G on Mac), then name the snippet and choose a category. In the new project, press Shift + A and then the backtick key above Tab. Search for Beads and press Enter.
+
+我把这 4 个几何节点存成了一个叫 Beads 的组合点。框选节点后，按 Ctrl + Shift + G（Mac 上按 Cmd + Shift + G），起个名字，选好类目。换个工程后，在几何节点编辑器里按 Shift + A，再按 Tab 上方的反引号键，搜 Beads，按回车就能把节点和里面的 3 条连线一起调出来。
 
 ## NEBULAB Soft Key 01 · 6K HDR
 
