@@ -119,7 +119,7 @@ h1 {font-size:6.25vw;line-height:1.08;margin-left:-.04em;white-space:nowrap}
 .lesson-intro {max-width:37em;line-height:1.44;letter-spacing:-.012em;font-size:var(--large);margin-bottom:1.55em;text-wrap:pretty}
 [lang=zh] .lesson-intro {line-height:1.63;letter-spacing:0}
 .content section {margin-top:var(--space)}
-.content section+section,footer {border-top:1px solid var(--line);padding-top:calc(var(--space)*.65)}
+.content section+section {border-top:1px solid var(--line);padding-top:calc(var(--space)*.65)}
 .sectiontitle {justify-content:space-between;gap:18px;margin-bottom:clamp(28px,3.3vw,78px)}
 .sectiontitle h2,.foot h2 {font-size:clamp(42px,4.45vw,130px)}
 .sectiontitle>span {color:var(--muted)}
@@ -165,10 +165,16 @@ figcaption {margin:10px 0 20px}
 #source:not([hidden]) {display:flex;align-items:baseline}
 #play>span {
   position:absolute;right:3.5%;bottom:6.22%;width:clamp(46px,11%,82px);height:auto;aspect-ratio:1;
-  background:var(--pink);color:var(--black);border-color:transparent;transition:transform .3s
+  background:var(--pink);color:var(--black);border-color:transparent;backdrop-filter:none;
+  box-shadow:0 0 0 0 var(--pink);transition:box-shadow .28s var(--ease)
 }
 #play>span svg {width:40%;height:40%}
-#play:is(:hover,:focus-visible)>span {transform:scale(1.12)}
+#play:focus-visible {outline:0}
+#play:focus-visible>span {outline:2px solid var(--black);outline-offset:3px}
+@media (hover:hover) {
+  #play:hover>span {box-shadow:0 0 0 4px var(--pink)}
+}
+#play:active>span {box-shadow:0 0 0 0 var(--pink)}
 .lesson-row {gap:.9em;border-bottom:1px solid var(--line)}
 .episodeTitle {text-wrap:balance;letter-spacing:-.01em;text-align:left}
 .episode {flex:1;gap:1em;padding:clamp(22px,2.55vw,52px) 0}
@@ -176,6 +182,21 @@ figcaption {margin:10px 0 20px}
 .episode .icon {opacity:.36}
 .episode[aria-current=true] .icon {color:var(--play);opacity:1}
 .help {margin-top:1.25em}
+/* Keep the four titles level with the poster, even after the player opens. */
+@media(min-width:931px) {
+  .classroom {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .episodes {display:flex;flex-direction:column;aspect-ratio:16/9}
+  .lesson-row {position:relative;flex:2 0 auto}
+  .lesson-row:first-child {flex-grow:1;align-items:flex-start}
+  .lesson-row:last-child {flex-grow:1;align-items:flex-end;border-bottom:0}
+  .episode {min-width:0;min-height:40px;padding:0}
+  .episodeTitle {min-width:0}
+  /* Keep the free space in each row clickable, except for its external link. */
+  .episode:after {content:"";position:absolute;inset:0}
+  .external {position:relative}
+  .episode:before {margin-right:calc(40px + .9em)}
+  .help {margin-top:16px;font-size:.95em}
+}
 .practice summary {list-style:none}
 .practice summary::-webkit-details-marker {display:none}
 .disclosure {
@@ -183,17 +204,21 @@ figcaption {margin:10px 0 20px}
   width:clamp(22px,1.8vw,36px);height:auto;aspect-ratio:1;
   transform-box:view-box;transform-origin:50% 50%;transition:transform .48s var(--ease),color .24s
 }
-.practice li+li,.terms p,.foot p {margin-top:.92em}
+.practice li+li,.terms p {margin-top:.92em}
 .add-on+.add-on{margin-top:.4em}
 .under {display:inline-flex;color:var(--text);gap:4px;align-items:baseline}
 .doclinks,.networks {gap:.85em;flex-wrap:wrap}
 .doclinks {margin-top:2em;gap:1.8em}
 footer {
   --text:white;--muted:white;--border:#ffffffab;--highlight:var(--green);
-  background:var(--violet);color:white;border-top:0;
-  margin-top:var(--space);padding-bottom:clamp(28px,3.3vw,72px)
+  background:var(--violet);color:white;
+  margin-top:var(--space);padding-block:clamp(26px,2.4vw,50px) clamp(18px,1.45vw,34px)
 }
-.credits {--logo:clamp(35px,5.2vw,110px);--bridge:var(--black);position:relative}
+.foot p {margin-top:.6em}
+.credits {
+  --logo:clamp(32px,3.35vw,72px);--bridge:var(--black);
+  position:relative;min-height:var(--logo);margin-top:clamp(22px,2.1vw,46px)
+}
 .credits:before {position:absolute;left:50%;translate:-50% 0}
 @media(max-width:480px) {
   .credits {--logo:26px}
@@ -201,7 +226,7 @@ footer {
 .foot {grid-template-columns:1fr auto;gap:2em}
 .foot h2 {font-size:clamp(31px,3vw,66px)}
 .networks a {gap:.53em;border:1px solid var(--border);padding:.75em 1.1em;border-radius:44px}
-.credits {justify-content:space-between;color:var(--muted);font-size:.92em;margin-top:var(--space)}
+.credits {justify-content:space-between;color:var(--muted);font-size:.92em}
 .credits a {gap:.43em}
 .credits .icon {transform:rotate(-90deg)}
 body:has(dialog[open]) {overflow:hidden}
@@ -242,6 +267,8 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
   .networks {justify-content:start}
   .episodeTitle {font-size:20px}
   .episode,.lesson-row {gap:1.1em}
+  .episode {position:relative}
+  .foot {gap:18px}
   .actions small {display:none}
   .actions a {padding-inline:1.1em;font-size:15px}
   .project-note {gap:.56em}
@@ -284,7 +311,7 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
   .smallLink {font-size:12px;gap:4px;padding-inline:12px}
   .smallLink svg {width:14px}
   .sectiontitle>span {font-size:13px;text-align:right;max-width:28%}
-  .split,.classroom,.terms,.foot {gap:26px}
+  .split,.classroom,.terms {gap:26px}
   .classroom {gap:8px}
   #files .sectiontitle {margin-bottom:28px}
   .intro {margin-bottom:18px}
@@ -746,7 +773,7 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
 nav .active,.watch,.tutorials,.networks a {--ink:var(--pink);--reverse:var(--black)}
 nav [href="#files"],.networks a[href^="https://github.com/"] {--ink:var(--green);--reverse:var(--black)}
 .networks a[href^="https://x.com/"] {--ink:var(--black);--reverse:white}
-:is(.file,.all-files,.episode,.practice summary,.under,.credits a,#copy,#enlarge) {position:relative}
+:is(.file,.all-files,.practice summary,.under,.credits a,#copy,#enlarge) {position:relative}
 .under {box-shadow:inset 0 -1px var(--border)}
 :is(.resume,#enlarge svg,#frame>span,.arrows button,.external,.view-controls button,.close,#theme svg,#menu .icon,.file img,.file h3,.all-files>span,.episodeTitle,.episode svg,.watch svg,#copy svg,.credits svg,.smallLink svg) {
   transition:transform .46s var(--ease),color .24s,background .24s,border-color .24s,opacity .24s
@@ -793,7 +820,7 @@ nav [href="#files"],.networks a[href^="https://github.com/"] {--ink:var(--green)
     100% {transform:translate(0);opacity:1}
   }
   :is(.download,.get-console,.all-files,.file):is(:hover,:focus-visible) svg {animation:download .62s var(--ease)}
-  a[target=_blank]:is(:hover,:focus-visible) svg:last-child {animation:outbound .6s var(--ease)}
+  :is(.external,.under,.networks a):is(:hover,:focus-visible) svg:last-child {animation:outbound .6s var(--ease)}
   :is(.file,.episode):is(:hover,:focus-visible) :is(h3,.episodeTitle),.all-files:is(:hover,:focus-visible)>span {transform:translateX(5px)}
   .file:is(:hover,:focus-visible) img {transform:scale(1.07)}
   :is(.watch,.episode):is(:hover,:focus-visible) svg {transform:translateX(2px) scale(1.18)}
