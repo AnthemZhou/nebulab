@@ -17,7 +17,7 @@
   --paper:#191919; --text:#f3f3f1; --muted:#acacaa; --line:#414140; --border:#595957;
   --pad:clamp(22px,2.85vw,85px); --head:clamp(76px,6vw,102px);
   --space:clamp(70px,7.2vw,165px); --ease:cubic-bezier(.25,.76,.23,1);
-  --small:clamp(14px,1.19vw,20px); --large:clamp(20px,1.8vw,36px);
+  --copy-size:1rem; --small:clamp(14px,1.19vw,20px); --large:clamp(20px,1.8vw,36px);
   --body:"Noto Sans","Noto Sans SC","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
   --display:"Syne",var(--body);
   font-family:var(--body);
@@ -43,7 +43,7 @@ img,video {display:block;max-width:100%}
 .defs {position:absolute}
 .wrap {width:calc(100% - var(--pad) * 2);margin-inline:auto}
 header {position:sticky;top:0;background:var(--paper);z-index:8}
-.head,nav,.tools,.brand,.pill,.networks,.networks a,.credits,.credits a,.under-reel,#copy,.sectiontitle,.arrows,.doclinks,.under,.all-files,.actions,.project-note {display:flex;align-items:center}
+.head,nav,.tools,.brand,.pill,.networks,.networks a,.credits,.back-top,.under-reel,#copy,.sectiontitle,.arrows,.doclinks,.under,.all-files,.actions,.project-note {display:flex;align-items:center}
 .head {height:var(--head);gap:clamp(8px,.8vw,18px)}
 .brand {gap:clamp(10px,1vw,20px);margin-right:auto;flex:none;--logo:clamp(27px,2.22vw,48px)}
 .brand img {display:block;height:auto}
@@ -115,31 +115,36 @@ h1 {font-size:6.25vw;line-height:1.08;margin-left:-.04em;white-space:nowrap}
 .copyalt {position:absolute;right:0;top:100%;z-index:1}
 .copyalt input {width:min(325px,86vw);padding:9px;outline-offset:3px}
 #announce {position:absolute;clip-path:inset(100%)}
-.credits img {height:auto;width:clamp(110px,10vw,220px)}
-.lesson-intro {max-width:37em;line-height:1.44;letter-spacing:-.012em;font-size:var(--large);margin-bottom:1.55em;text-wrap:pretty}
-[lang=zh] .lesson-intro {line-height:1.63;letter-spacing:0}
+/* Shared reading size for project descriptions, instructions and notes. */
+.content p:not(.label,[role=status]),.practice ol,.foot p,#source {
+  font-size:var(--copy-size);line-height:1.62;text-wrap:pretty
+}
+.lesson-intro {max-width:46em;margin-bottom:clamp(24px,2vw,40px)}
 .content section {margin-top:var(--space)}
 .content section+section {border-top:1px solid var(--line);padding-top:calc(var(--space)*.65)}
 .sectiontitle {justify-content:space-between;gap:18px;margin-bottom:clamp(28px,3.3vw,78px)}
-.sectiontitle h2,.foot h2 {font-size:clamp(42px,4.45vw,130px)}
+.sectiontitle h2 {font-size:clamp(42px,4.45vw,130px)}
 .sectiontitle>span {color:var(--muted)}
 .smallLink {font-size:1em}
-.split,.classroom,.terms,.foot {display:grid;grid-template-columns:1fr 1fr;gap:5.8vw;align-items:start}
+.split,.classroom,.terms {display:grid;grid-template-columns:1fr 1fr;gap:5.8vw;align-items:start}
 h3,.practice summary,.episodeTitle {font-size:var(--large);line-height:1.24;letter-spacing:-.02em}
 #files {--file-title:clamp(18px,1.52vw,30px);--file-note:clamp(14px,1.03vw,18px)}
 #files .sectiontitle {margin-bottom:clamp(44px,4.1vw,88px)}
 .split {grid-template-columns:1.04fr 1fr;gap:7.2vw}
 .gallery,.list {min-width:0}
-.intro,.all-files {font-size:var(--file-title);line-height:1.5;letter-spacing:-.01em}
+.all-files {font-size:var(--file-title);line-height:1.5;letter-spacing:-.01em}
 :root[lang=zh] :is(.intro,.all-files) {letter-spacing:0}
-.intro {margin-bottom:clamp(24px,2vw,50px);text-wrap:balance}
+.intro {margin-bottom:clamp(24px,2vw,50px)}
+@media(min-width:931px) {
+  .intro {min-height:calc(var(--file-title)*1.5);align-content:center}
+}
 #frame,#play {display:block;width:100%;position:relative;aspect-ratio:16 / 9;overflow:hidden;border-radius:11px;background:#101010;color:white}
 #frame {cursor:zoom-in}
 #preview {scroll-margin-top:9px}
 #frame img,#play img,#large {min-height:0;min-width:0;width:100%;height:100%;object-fit:contain}
 #frame>span,#play>span,.close,.view-controls button {display:grid;place-items:center;border:1px solid #fff7;border-radius:50%;height:42px;width:42px;color:white;background:#10101055;backdrop-filter:blur(14px)}
 #frame>span {position:absolute;right:14px;bottom:14px}
-figcaption,.caption,.file,.meta,.lesson-row,.episode,.external,.practice summary,.foot {align-items:center}
+figcaption,.caption,.file,.meta,.lesson-row,.episode,.external,.practice summary {align-items:center}
 figcaption,.caption,.file,.meta,.lesson-row,.episode,.external,.practice summary {display:flex}
 figcaption,.practice summary {justify-content:space-between}
 figcaption {margin:10px 0 20px}
@@ -147,19 +152,19 @@ figcaption {margin:10px 0 20px}
 #counter,.index,.duration,.meta,.all-files small {font-size:.91em;color:var(--muted);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
 .arrows {gap:8px}
 .arrows button,.external {height:40px;width:40px;display:grid;place-items:center;border:1px solid var(--border);border-radius:50%;flex:none}
-.tip,.help,.add-on,.terms p,.practice ol,.file p,.foot p {color:var(--muted);line-height:1.52;text-wrap:pretty}
-.tip {font-size:var(--file-note);max-width:39em;text-wrap:balance}
+.tip,.help,.add-on,.terms p,.practice ol,.file p,.foot p {color:var(--muted)}
+.tip {max-width:42em}
 .all-files {gap:.9em;padding-bottom:clamp(24px,2vw,50px)}
 .all-files small,.meta {font-size:var(--file-note);margin-left:auto}
 .file {gap:clamp(16px,1.65vw,36px);padding:clamp(24px,2.15vw,50px) 0;border-top:1px solid var(--line)}
 .file img {border-radius:6px;object-fit:cover;width:clamp(54px,4.2vw,88px);height:auto;aspect-ratio:1;flex:none}
 .file h3 {font-size:var(--file-title)}
-.file p {margin-top:.42em;font-size:var(--file-note)}
+.file p {margin-top:.42em}
 .meta {gap:1.28em}
 .meta svg,.all-files svg {color:var(--text);transition:transform .3s var(--ease)}
 #player,#player iframe {width:100%;height:auto;aspect-ratio:16 / 9;border:none;display:block}
 #playing {min-width:0}
-#source {gap:.45em;justify-content:space-between;margin-top:16px;color:var(--muted);font-size:.95em}
+#source {gap:.45em;justify-content:space-between;margin-top:16px;color:var(--muted)}
 #source a {white-space:nowrap}
 #player {background:#0d0d0d;border-radius:11px;overflow:hidden}
 #source:not([hidden]) {display:flex;align-items:baseline}
@@ -182,20 +187,26 @@ figcaption {margin:10px 0 20px}
 .episode .icon {opacity:.36}
 .episode[aria-current=true] .icon {color:var(--play);opacity:1}
 .help {margin-top:1.25em}
-/* Keep the four titles level with the poster, even after the player opens. */
+/* The titles and viewing tip share the same 16:9 space as the player. */
 @media(min-width:931px) {
   .classroom {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .episodes {display:flex;flex-direction:column;aspect-ratio:16/9}
+  .playlist {--link-size:40px;display:flex;flex-direction:column;aspect-ratio:16/9;gap:clamp(10px,1.1vw,20px)}
+  .episodes {display:flex;flex-direction:column;flex:1 0 auto}
   .lesson-row {position:relative;flex:2 0 auto}
   .lesson-row:first-child {flex-grow:1;align-items:flex-start}
   .lesson-row:last-child {flex-grow:1;align-items:flex-end;border-bottom:0}
-  .episode {min-width:0;min-height:40px;padding:0}
+  .episode {min-width:0;min-height:var(--link-size);padding:0}
   .episodeTitle {min-width:0}
   /* Keep the free space in each row clickable, except for its external link. */
   .episode:after {content:"";position:absolute;inset:0}
-  .external {position:relative}
-  .episode:before {margin-right:calc(40px + .9em)}
-  .help {margin-top:16px;font-size:.95em}
+  .external {position:relative;width:var(--link-size);height:var(--link-size)}
+  .episode:before {margin-right:calc(var(--link-size) + .9em)}
+  .help {margin:0}
+}
+@media(min-width:931px) and (max-width:1080px) {
+  .playlist {--link-size:34px}
+  .external:before {content:"";position:absolute;inset:-3px}
+  .episode:before {margin-right:calc(var(--link-size) + .6em)}
 }
 .practice summary {list-style:none}
 .practice summary::-webkit-details-marker {display:none}
@@ -207,28 +218,51 @@ figcaption {margin:10px 0 20px}
 .practice li+li,.terms p {margin-top:.92em}
 .add-on+.add-on{margin-top:.4em}
 .under {display:inline-flex;color:var(--text);gap:4px;align-items:baseline}
-.doclinks,.networks {gap:.85em;flex-wrap:wrap}
+.doclinks {gap:.85em;flex-wrap:wrap}
 .doclinks {margin-top:2em;gap:1.8em}
 footer {
   --text:white;--muted:white;--border:#ffffffab;--highlight:var(--green);
   background:var(--violet);color:white;
-  margin-top:var(--space);padding-block:clamp(26px,2.4vw,50px) clamp(18px,1.45vw,34px)
+  margin-top:var(--space);padding-block:clamp(26px,2.4vw,50px) clamp(20px,1.8vw,38px)
 }
-.foot p {margin-top:.6em}
+.foot {
+  display:grid;align-items:center;grid-template-columns:auto 1fr auto;
+  grid-template-areas:"name name top" "note note note" "logo links links";
+  gap:.6em 1em
+}
+.foot h2 {grid-area:name;font-size:clamp(29px,3vw,66px)}
+.foot p {grid-area:note;max-width:70ch}
+.back-top {grid-area:top;justify-self:end;gap:.43em;min-height:40px;font-size:var(--copy-size);white-space:nowrap}
+.back-top .icon {transform:rotate(-90deg)}
+.credits,.networks {margin-top:clamp(10px,1.3vw,28px)}
 .credits {
-  --logo:clamp(32px,3.35vw,72px);--bridge:var(--black);
-  position:relative;min-height:var(--logo);margin-top:clamp(22px,2.1vw,46px)
+  grid-area:logo;--bridge:var(--black);--logo:clamp(25px,2.22vw,48px);
+  gap:calc(var(--logo)*.42)
 }
-.credits:before {position:absolute;left:50%;translate:-50% 0}
-@media(max-width:480px) {
-  .credits {--logo:26px}
+.credits img {width:calc(var(--logo)*4.5);height:auto}
+.networks {grid-area:links;justify-self:end;justify-content:end;gap:clamp(8px,.9vw,18px)}
+.networks a {
+  gap:.53em;border:1px solid var(--border);padding:.72em 1em;border-radius:44px;
+  font-size:clamp(14px,1.08vw,19px);white-space:nowrap
 }
-.foot {grid-template-columns:1fr auto;gap:2em}
-.foot h2 {font-size:clamp(31px,3vw,66px)}
-.networks a {gap:.53em;border:1px solid var(--border);padding:.75em 1.1em;border-radius:44px}
-.credits {justify-content:space-between;color:var(--muted);font-size:.92em}
-.credits a {gap:.43em}
-.credits .icon {transform:rotate(-90deg)}
+@media(max-width:760px) {
+  .credits {--logo:22px}
+  .networks a {gap:.4em;padding:10px 12px;font-size:13px}
+}
+@media(max-width:660px) {
+  .foot {column-gap:8px}
+  .networks {gap:6px}
+  .networks a {min-height:40px}
+  .networks a[aria-label] {justify-content:center;padding:0;width:40px}
+  .networks a[aria-label] :is(span,svg:last-child) {display:none}
+}
+@media(max-width:380px) {
+  .foot h2 {font-size:26px}
+  .credits {--logo:19px}
+  .networks a {padding-inline:9px}
+  .networks a:last-child svg {display:none}
+  .back-top {font-size:14px}
+}
 body:has(dialog[open]) {overflow:hidden}
 dialog {padding:0;border:none;width:100%;max-width:none;height:100%;max-height:none;background:#0c0c0c;color:#fff;overflow:hidden}
 dialog::backdrop {background:#0c0c0c}
@@ -236,7 +270,7 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
 .close {position:absolute;right:20px;top:14px}
 .view-controls {display:flex;align-items:center;justify-content:center;gap:1.4em;padding-top:12px}
 #largeCaption {text-align:center;min-width:12em}
-:root[lang=zh] :is(.tip,.help,.add-on,.terms p,.practice ol,.file p,.foot p) {line-height:1.7;letter-spacing:.015em}
+:root[lang=zh] :is(.content p:not(.label,[role=status]),.practice ol,.foot p) {line-height:1.7;letter-spacing:.015em}
 :root[lang=zh] :is(h1,h2,h3,.episodeTitle,summary,.pill,.actions a) {font-weight:400;letter-spacing:.015em}
 @media(min-width:1051px) and (max-width:1210px) {
   .head {gap:7px}
@@ -248,8 +282,6 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
   .meta {flex-direction:column-reverse;gap:.7em;align-items:end}
   .lesson-row,.episode {gap:.6em}
   .episodeTitle {font-size:18px}
-  .networks {justify-content:end}
-  .foot {grid-template-columns:1fr 1fr}
 }
 @media(max-width:1050px) {
   #menu {display:flex;width:40px;padding:0}
@@ -260,15 +292,13 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
 }
 @media(max-width:930px) {
   #files .sectiontitle {margin-bottom:32px}
-  .split,.classroom,.terms,.foot {grid-template-columns:1fr;gap:30px}
+  .split,.classroom,.terms {grid-template-columns:1fr;gap:30px}
   .tip {max-width:none}
   .file {align-items:center}
   .meta {flex-direction:row;align-items:center}
-  .networks {justify-content:start}
   .episodeTitle {font-size:20px}
   .episode,.lesson-row {gap:1.1em}
   .episode {position:relative}
-  .foot {gap:18px}
   .actions small {display:none}
   .actions a {padding-inline:1.1em;font-size:15px}
   .project-note {gap:.56em}
@@ -278,7 +308,7 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
   .terms p {max-width:62em}
 }
 @media(max-width:700px) {
-  :root {--pad:4.35vw;--head:69px;--space:64px;--small:15px}
+  :root {--pad:4.35vw;--head:69px;--space:64px;--small:15px;--copy-size:.9375rem}
   .brand {--logo:23px;gap:9px}
   .tools {gap:7px}
   #theme {padding-inline:7px;gap:7px}
@@ -305,7 +335,6 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
   .actions a {height:49px;padding-inline:9px;gap:.42em;font-size:16px}
   .actions small {display:inline;font-size:12px}
   .actions .download svg {width:17px;margin:0}
-  .lesson-intro {font-size:18px}
   .sectiontitle {margin-bottom:24px;gap:8px}
   .sectiontitle h2 {font-size:clamp(30px,8.3vw,48px)}
   .smallLink {font-size:12px;gap:4px;padding-inline:12px}
@@ -317,15 +346,13 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
   .intro {margin-bottom:18px}
   .all-files {padding-bottom:20px;gap:.6em}
   .all-files small {font-size:13px}
-  .tip {font-size:13px}
   .tip br {display:none}
   .file {display:grid;grid-template-columns:53px 1fr auto;gap:9px 13px}
   .file div {display:contents}
   .file h3 {line-height:1.24}
   .file img {width:53px}
-  .file p {grid-column:1 / -1;grid-row:2;margin-top:0;font-size:14px}
+  .file p {grid-column:1 / -1;grid-row:2;margin-top:0}
   .meta {font-size:12px}
-  .help,.add-on,.terms p,.practice ol,.foot p {font-size:14px}
   .caption {gap:.6em;font-size:13px}
   .episode,.lesson-row {gap:.68em}
   .episode {padding-block:23px}
@@ -333,9 +360,6 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
   .episodeTitle {font-size:17px}
   .help {margin:20px 0}
   .practice summary {font-size:18px}
-  .networks a {font-size:13px;gap:.4em;padding:10px 12px}
-  .networks {gap:6px}
-  .credits {font-size:13px}
   #largeCaption {min-width:0}
   .view-controls button {flex:none}
 }
@@ -442,7 +466,7 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
 .practice:is([open],:focus-within,:hover) {border-color:var(--highlight)}
 .practice summary:is(:hover,:focus-visible) .guide-label {background:var(--pink);color:var(--black)}
 #node-guide {overflow:hidden}
-.practice ol {margin:0 clamp(18px,2.1vw,44px);padding:0 0 1.85em 1.6em;max-width:77ch;line-height:1.7}
+.practice ol {margin:0 clamp(18px,2.1vw,44px);padding:0 0 1.85em 1.6em;max-width:77ch}
 .practice li::marker {color:var(--highlight);font-variant-numeric:tabular-nums}
 .practice li {padding-left:.6em}
 .practice b {font-weight:500;color:var(--text)}
@@ -463,12 +487,11 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
 .console-info .label {color:var(--highlight);margin-bottom:1.1em;font-size:clamp(13px,1.05vw,19px);letter-spacing:.012em}
 .label .under {color:inherit}
 .label span:not([lang]) {margin-inline:.3em}
-.pitch {font-size:clamp(18px,1.53vw,29px);line-height:1.53;max-width:43ch;text-wrap:pretty}
-.use,.install {margin-top:1.1em;max-width:57ch;text-wrap:pretty;color:var(--muted);line-height:1.65}
+.pitch,.use,.install {max-width:68ch}
+.use,.install {margin-top:1.1em;color:var(--muted)}
 kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;border:1px solid var(--border);border-bottom-width:2px;border-radius:5px}
 .console-links {display:flex;gap:clamp(22px,2.2vw,44px);align-items:center;margin-top:clamp(24px,2.3vw,54px)}
 .get-console {font-weight:500;height:clamp(48px,3.95vw,70px);padding-inline:1.35em;gap:1em}
-.install {font-size:clamp(13px,1vw,18px)}
 .install>span[aria-hidden] {opacity:.5;padding-inline:.3em}
 /* Node Console is a search popup, separate from the node canvas. */
 .snippet {margin-top:.55em}
@@ -759,7 +782,6 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
   .practice li {padding-left:.25em}
   .console-info .label {margin-bottom:.8em}
   .sandbox {padding:24px 5%}
-  .use {font-size:14px}
 }
 @media(max-width:380px) {
   .get-console {font-size:15px}
@@ -773,12 +795,12 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
 nav .active,.watch,.tutorials,.networks a {--ink:var(--pink);--reverse:var(--black)}
 nav [href="#files"],.networks a[href^="https://github.com/"] {--ink:var(--green);--reverse:var(--black)}
 .networks a[href^="https://x.com/"] {--ink:var(--black);--reverse:white}
-:is(.file,.all-files,.practice summary,.under,.credits a,#copy,#enlarge) {position:relative}
+:is(.file,.all-files,.practice summary,.under,.back-top,#copy,#enlarge) {position:relative}
 .under {box-shadow:inset 0 -1px var(--border)}
-:is(.resume,#enlarge svg,#frame>span,.arrows button,.external,.view-controls button,.close,#theme svg,#menu .icon,.file img,.file h3,.all-files>span,.episodeTitle,.episode svg,.watch svg,#copy svg,.credits svg,.smallLink svg) {
+:is(.resume,#enlarge svg,#frame>span,.arrows button,.external,.view-controls button,.close,#theme svg,#menu .icon,.file img,.file h3,.all-files>span,.episodeTitle,.episode svg,.watch svg,#copy svg,.back-top svg,.smallLink svg) {
   transition:transform .46s var(--ease),color .24s,background .24s,border-color .24s,opacity .24s
 }
-:is(.under,#copy,#enlarge,.credits a,.tutorials .icon) {transition:color .28s}
+:is(.under,#copy,#enlarge,.back-top,.tutorials .icon) {transition:color .28s}
 :is(.pill,.actions a,.networks a,.view-controls button,.close):focus-visible {outline-color:var(--highlight)}
 #motion:focus-visible {outline-color:var(--text)}
 
@@ -825,7 +847,7 @@ nav [href="#files"],.networks a[href^="https://github.com/"] {--ink:var(--green)
   .file:is(:hover,:focus-visible) img {transform:scale(1.07)}
   :is(.watch,.episode):is(:hover,:focus-visible) svg {transform:translateX(2px) scale(1.18)}
   #copy:is(:hover,:focus-visible) svg {transform:rotate(-35deg) scale(1.15)}
-  .credits a:is(:hover,:focus-visible) svg {transform:translateY(-4px) rotate(-90deg)}
+  .back-top:is(:hover,:focus-visible) svg {transform:translateY(-4px) rotate(-90deg)}
   .smallLink:is(:hover,:focus-visible) svg {transform:translateX(4px)}
   #theme:is(:hover,:focus-visible) svg:first-child {transform:rotate(90deg)}
   #theme:is(:hover,:focus-visible) svg:last-child {transform:rotate(-24deg)}
@@ -841,14 +863,14 @@ nav [href="#files"],.networks a[href^="https://github.com/"] {--ink:var(--green)
   #frame:is(:hover,:focus-visible)>span,:is(.close,.view-controls button):is(:hover,:focus-visible) {color:#161616;background:white}
   .episode {--highlight:var(--play)}
   :is(.episode,.file,.all-files):is(:hover,:focus-visible) svg,.under:is(:hover,:focus-visible) {color:var(--highlight);opacity:1}
-  :is(#copy,#enlarge,.credits a):is(:hover,:focus-visible) {color:var(--text)}
-  :is(.file,.all-files,.episode,.under,.credits a,#copy,#enlarge):before {
+  :is(#copy,#enlarge,.back-top):is(:hover,:focus-visible) {color:var(--text)}
+  :is(.file,.all-files,.episode,.under,.back-top,#copy,#enlarge):before {
     content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;
     background:var(--highlight);transform-origin:var(--entry-x,0) center;transform:scaleX(0);
     transition:transform .55s var(--ease);pointer-events:none
   }
-  :is(.file,.all-files,.episode,.under,.credits a,#copy,#enlarge):is(:hover,:focus-visible):before {transform:scaleX(1)}
-  .credits a:before,.under:before {height:1px}
+  :is(.file,.all-files,.episode,.under,.back-top,#copy,#enlarge):is(:hover,:focus-visible):before {transform:scaleX(1)}
+  .back-top:before,.under:before {height:1px}
   #copy:before,#enlarge:before {bottom:2px;height:1px}
 }
 @media (max-width:700px) {#copy:before,#enlarge:before {display:none}}
@@ -862,7 +884,7 @@ nav [href="#files"],.networks a[href^="https://github.com/"] {--ink:var(--green)
     :is(.pill,.actions a,.networks a,.external,.arrows button,#copy,#enlarge) {transition:transform .18s var(--ease)}
     :is(.pill,.actions a,.networks a,.external,.arrows button,#copy,#enlarge):active {transform:scale(.96)}
   }
-  :is(.file,.all-files,.episode,.under,.credits a,.practice summary):active {color:var(--highlight)}
+  :is(.file,.all-files,.episode,.under,.back-top,.practice summary):active {color:var(--highlight)}
 }
 
 @media(prefers-reduced-motion:reduce) {
