@@ -10,8 +10,10 @@ A four-part Blender study by Anthem Zhou (一周不剩). Explore procedural mode
 petal patterns, animation and compositing in EEVEE. The lessons are in Mandarin.
 Both the project page and the download notes are available in English and Chinese.
 
-The five-second EEVEE preview is rendered from frames 100–249 of `Original.blend`
-at 30 fps using the original camera, materials, lighting and compositor.
+The four-second loop starts on frame 160 of `Original.blend`. It uses EEVEE
+renders of frames 100–249 at 30 fps with the original camera, materials,
+lighting and compositor. A one-second overlap matches the flowers’ motion
+while the particles keep drifting forward.
 The site serves the 2560 × 1440 render on larger displays and a 1920 × 1080
 encode of the same frames on small screens.
 
@@ -27,7 +29,7 @@ see the scene in the preview. Tested with Blender 5.1.2. The optional
 涵盖几何节点建模、程序化材质、动画与合成。
 
 首页这段动画是我用 `Original.blend` 里的 EEVEE 场景渲的。
-打开工程，把时间轴拖到第 100 帧，就可以对照着看了。
+首页每 4 秒循环一次。想对照第一帧看，可以把工程的时间轴拖到第 160 帧。
 
 ## Node Console · 节点搜索插件
 

@@ -4,7 +4,7 @@
 }
 @font-face {
   font-family:"Noto Sans SC";font-style:normal;font-weight:400;font-display:swap;
-  src:url("assets/fonts/NotoSansSC.woff2?v=30b241b6fafe") format("woff2")
+  src:url("assets/fonts/NotoSansSC.woff2?v=fa4c2bcabe00") format("woff2")
 }
 @font-face {
   font-family:"Noto Sans";font-style:normal;font-weight:400 600;font-display:swap;
@@ -22,7 +22,7 @@
   scroll-behavior:smooth; scroll-padding-top:calc(var(--head) + 18px);
   background:var(--paper);color:var(--text); -webkit-font-smoothing:antialiased
 }
-:root[data-theme="light"] {color-scheme:light;--paper:#f5f5f2;--gold:#946206;--text:#191919;--muted:#5d5d59;--line:#cececa;--border:#b4b4af}
+:root[data-theme="light"] {color-scheme:light;--paper:#f5f5f2;--gold:var(--text);--pressed:#414141;--on-pressed:var(--paper);--text:#191919;--muted:#5d5d59;--line:#cececa;--border:#b4b4af}
 * {box-sizing:border-box}
 body,figure,p,h1,h2,h3 {margin:0}
 body {font-size:var(--small);letter-spacing:0}
@@ -319,11 +319,11 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
     max-width:calc((100svh - var(--head) - var(--top-gap) - 62px) * 2.63);
     grid-template-areas:"intro reel" "actions reel" ". meta";
     grid-template-columns:minmax(0,1fr) var(--movie-width);
-    grid-template-rows:auto auto auto;column-gap:3.5%;align-items:center
+    grid-template-rows:max-content 1fr auto;column-gap:3.5%;align-items:start
   }
-  .mast {align-self:end}
-  .hero h1 {font-size:min(5.45vw,8.1svh);line-height:.99;white-space:normal}
-  :root[lang=zh] .hero h1 {font-size:min(5.24vw,7.9svh);line-height:1.16}
+  /* Align the first visible strokes with the film, allowing for each font’s ascenders. */
+  .hero h1 {font-size:min(5.45vw,8.1svh);line-height:.99;margin-top:-.12em;white-space:normal}
+  :root[lang=zh] .hero h1 {font-size:min(5.24vw,7.9svh);line-height:1.16;margin-top:-.065em}
   .mast p {font-size:clamp(16px,1.32vw,27px);line-height:1.4;margin-top:1.05em;text-wrap:balance}
   .reel {margin-top:0}
   .actions {align-self:start;display:grid;grid-template-columns:1fr;width:min(100%,18em);gap:10px;margin-top:clamp(20px,4.4svh,60px)}
@@ -383,6 +383,8 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
 .practice[open]:not(.closing) .hide-label {display:block}
 .practice:is([open],:focus-within,:hover) {border-color:var(--gold)}
 .practice summary:is(:hover,:focus-visible) .guide-label {background:var(--text)}
+:root[data-theme=light] .practice:is([open],:focus-within,:hover) {border-color:var(--border)}
+:root[data-theme=light] .practice summary:is(:hover,:focus-visible) .guide-label {background:#414141}
 #node-guide {overflow:hidden}
 .practice ol {margin:0 clamp(18px,2.1vw,44px);padding:0 0 1.85em 1.6em;max-width:77ch;line-height:1.7}
 .practice li::marker {color:var(--gold);font-variant-numeric:tabular-nums}
@@ -477,7 +479,7 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
 :where(nav .pill,#lang,.actions a,.smallLink,.networks a,.get-console) {
   position:relative;isolation:isolate;overflow:hidden;--ink:var(--text);--reverse:var(--paper);
 }
-:is(nav .active,.actions .download,.get-console) {--ink:#ffe285;--reverse:#151515}
+:is(nav .active,.actions .download,.get-console) {--ink:var(--pressed,#ffe285);--reverse:var(--on-pressed,#151515)}
 :is(.file,.all-files,.episode,.practice summary,.under,.credits a,#copy,#enlarge) {position:relative}
 .under {box-shadow:inset 0 -1px var(--border)}
 :is(.resume,#enlarge svg,#frame>span,.arrows button,.external,.view-controls button,.close,#theme svg,#menu .icon,.file img,.file h3,.all-files>span,.episodeTitle,.episode svg,.watch svg,#copy svg,.credits svg,.smallLink svg) {
@@ -559,7 +561,7 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
   :is(nav .pill,#lang,.actions a,.smallLink,.networks a,.get-console):is(:hover,:focus-visible) {background:var(--ink)}
 }
 @media (hover:none) {
-  :is(.pill,.actions a,.networks a,.external,.arrows button,#copy,#enlarge):active {background:#ffe285;color:#151515;border-color:#ffe285}
+  :is(.pill,.actions a,.networks a,.external,.arrows button,#copy,#enlarge):active {background:var(--pressed,#ffe285);color:var(--on-pressed,#151515);border-color:var(--pressed,#ffe285)}
   @media (prefers-reduced-motion:no-preference) {
     :is(.pill,.actions a,.networks a,.external,.arrows button,#copy,#enlarge) {transition:transform .18s var(--ease)}
     :is(.pill,.actions a,.networks a,.external,.arrows button,#copy,#enlarge):active {transform:scale(.96)}
