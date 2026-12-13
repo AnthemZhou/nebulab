@@ -355,80 +355,300 @@ summary.addEventListener('click', event => {
 })
 reduced.addEventListener('change', () => transition?.finish())
 
-// A small bilingual search exercise, separate from the Blender implementation.
-const examples = [
-  ['Noise Texture','噪波纹理','zao bo wen li','texture'],
-  ['White Noise Texture','白噪波纹理','bai zao bo wen li','texture'],
-  ['Color Ramp','颜色渐变','yan se jian bian','color'],
-  ['Mix','混合','hun he','math'],
-  ['Mix Color','混合颜色','hun he yan se','color'],
-  ['Wave Texture','波浪纹理','bo lang wen li','texture'],
-  ['Gradient Texture','渐变纹理','jian bian wen li','texture'],
-  ['Image Texture','图像纹理','tu xiang wen li','texture'],
-  ['Texture Coordinate','纹理坐标','wen li zuo biao','input'],
-  ['Mapping','映射','ying she','vector'],
-  ['Map Range','映射范围','ying she fan wei','vector'],
-  ['Math','运算','yun suan','math'],
-  ['Vector Math','矢量运算','shi liang yun suan','vector'],
-  ['Separate XYZ','分离 XYZ','fen li xyz','vector'],
-  ['Combine XYZ','合并 XYZ','he bing xyz','vector'],
-  ['Object Info','物体信息','wu ti xin xi','input'],
-  ['Layer Weight','层权重','ceng quan zhong','input'],
-  ['Principled BSDF','原理化 BSDF','yuan li hua bsdf','shader'],
-  ['Bump','凹凸','ao tu','vector'],
-  ['Normal Map','法线贴图','fa xian tie tu','vector']
+// 112 distinct Shader Editor names from Blender 5.1.2 in Node Console 1.6.2.
+// English, Chinese, Japanese, Korean, Russian, Spanish, pinyin, initials.
+const nodeNames = [
+  ["Noise Texture","噪波纹理","ノイズテクスチャ","노이즈 텍스처","Текстура шума","Ruido","zaobowenli","zbwl"],
+  ["White Noise Texture","白噪波纹理","ホワイトノイズテクスチャ","화이트 노이즈 텍스처","Текстура белого шума","Ruido blanco","baizaobowenli","bzbwl"],
+  ["AOV Output","AOV 输出","AOV出力","AOV 출력","Вывод AOV","Salida a AOV","aovshuchu","asc"],
+  ["Add Shader","相加着色器","シェーダー加算","추가 셰이더","Сложить шейдеры","Sumar sombreadores","xiangjiazhuoseqi","xjzsq"],
+  ["Ambient Occlusion","环境光遮蔽 (AO)","アンビエントオクルージョン","주변 폐색 (AO)","Окружающая окклюзия","Oclusión ambiental","huanjingguangzhebiao","hjgzba"],
+  ["Attribute","属性","属性","속성","Атрибут","Atributo","shuxing","sx"],
+  ["Background","背景","背景","배경","Фон","Fondo","beijing","bj"],
+  ["Bevel","倒角","ベベル","베벨","Фаска","Biselar","daojiao","dj"],
+  ["Blackbody","黑体","黒体","블렉보디","Тепловое излучение","Cuerpo negro","heiti","ht"],
+  ["Brick Texture","砖墙纹理","レンガテクスチャ","벽돌 텍스처","Текстура кирпича","Ladrillos","zhuanqiangwenli","zqwl"],
+  ["Brightness/Contrast","亮度/对比度","輝度/コントラスト","밝기/대비","Яркость/контраст","Brillo / Contraste","liangduduibidu","lddbd"],
+  ["Bump","凹凸","バンプ","범프","Карта неровностей","Relieve","aotu","at"],
+  ["Camera Data","摄像机数据","カメラデータ","카메라 데이터","Данные камеры","Datos de cámara","shexiangjishuju","sxjsj"],
+  ["Checker Texture","棋盘格纹理","チェッカーテクスチャ","체커 텍스처","Клетчатая текстура","Damero","qipangewenli","qpgwl"],
+  ["Clamp","钳制","範囲制限","클램프","Ограничение","Limitar","qianzhi","qz"],
+  ["Closure Input","闭包输入","クロージャ入力","클로저 입력","Ввод замыкания","Entrada de clausura","bibaoshuru","bbsr"],
+  ["Closure Output","闭包输出","クロージャ出力","클로저 출력","Вывод замыкания","Salida de clausura","bibaoshuchu","bbsc"],
+  ["Color","颜色","カラー","색상","Цвет","Color","yanse","ys"],
+  ["Color Attribute","颜色属性","カラー属性","색상 속성","Атрибут цвета","Atributo de color","yanseshuxing","yssx"],
+  ["Color Ramp","颜色渐变","カラーランプ","색상 램프","Градиентная карта","Rampa de color","yansejianbian","ysjb"],
+  ["Combine Bundle","合并捆包","バンドル合成","번들 결합","Объединить в связку","Combinar paquete","hebingkunbao","hbkb"],
+  ["Combine Color","合并颜色","カラー合成","색상 결합","Комбинировать цвет","Combinar color","hebingyanse","hbys"],
+  ["Combine XYZ","合并 XYZ","XYZ合成","결합 XYZ","Комбинировать XYZ","Combinar XYZ","hebingxyz","hbx"],
+  ["Curves Info","曲线信息","カーブ情報","커브 정보","Информация о кривых","Información de curvas","quxianxinxi","qxxx"],
+  ["Diffuse BSDF","漫射 BSDF","ディフューズBSDF","확산 BSDF","Диффузный BSDF","BSDF Difuso","manshebsdf","msb"],
+  ["Displacement","置换","ディスプレイスメント","변위","Смещение","Desplazamiento","zhihuan","zh"],
+  ["Emission","自发光","放射","방출","Излучение","Emisión","zifaguang","zfg"],
+  ["Environment Texture","环境纹理","環境テクスチャ","환경 텍스처","Текстура окр. среды","Imagen de entorno","huanjingwenli","hjwl"],
+  ["Evaluate Closure","解算闭包","クロージャ評価","클로저 평가","Вычислить замыкание","Evaluar clausura","jiesuanbibao","jsbb"],
+  ["Float Curve","浮点曲线","Floatカーブ","실수 곡선","Плавающая кривая","Curvar valor","fudianquxian","fdqx"],
+  ["Frame","框","フレーム","프레임","Рамка","Marco","kuang","k"],
+  ["Fresnel","菲涅尔","フレネル","프레넬","Френель","Fresnel","feinieer","fne"],
+  ["Gabor Texture","Gabor 纹理","Gaborテクスチャ","가버 텍스처","Текстура Габора","Gabor","gaborwenli","gwl"],
+  ["Gamma","伽玛","ガンマ","감마","Гамма","Gama","jiama","jm"],
+  ["Geometry","几何数据","ジオメトリ","지오메트리","Геометрия","Geometría","jiheshuju","jhsj"],
+  ["Glass BSDF","玻璃 BSDF","グラスBSDF","유리 BSDF","BSDF Стекла","BSDF Vidrio","bolibsdf","blb"],
+  ["Glossy BSDF","光泽 BSDF","光沢BSDF","광택 BSDF","Глянцевый BSDF","BSDF Reflectivo","guangzebsdf","gzb"],
+  ["Gradient Texture","渐变纹理","グラデーションテクスチャ","그라디언트 텍스처","Текстура градиента","Gradiente","jianbianwenli","jbwl"],
+  ["Group","群组","グループ","그룹","Группа","Grupo","qunzu","qz"],
+  ["Group Input","组输入","グループ入力","그룹 입력","Входы группы","Entradas de grupo","zushuru","zsr"],
+  ["Group Output","组输出","グループ出力","그룹 출력","Выходы группы","Salidas de grupo","zushuchu","zsc"],
+  ["Hair BSDF","毛发 BSDF","ヘアーBSDF","헤어 BSDF","BSDF волос","BSDF Pelo","maofabsdf","mfb"],
+  ["Holdout","阻隔","ホールドアウト","홀드아웃","Удержание","Hueco","zuge","zg"],
+  ["Hue/Saturation/Value","色相/饱和度/明度","HSV(色相/彩度/明度)","색조/채도/값","Тон/насыщенность/яркость","Tono Saturación Valor","sexiangbaohedumingdu","sxbhdmd"],
+  ["IES Texture","IES 纹理","IESテクスチャ","IES 텍스처","IES-текстура","IES","ieswenli","iwl"],
+  ["Image Texture","图像纹理","画像テクスチャ","이미지 텍스처","Текстура изображения","Imagen","tuxiangwenli","txwl"],
+  ["Invert Color","反色","カラー反転","색상 반전","Инвертировать цвет","Invertir color","fanse","fs"],
+  ["Join Bundle","加入捆包","バンドル統合","가입 번들","Соединить связки","Unir paquetes","jiarukunbao","jrkb"],
+  ["Layer Weight","层权重","レイヤーウェイト","레이어 웨이트","Вес слоя","Influencia de capa","cengquanzhong","cqz"],
+  ["Light Falloff","光线衰减","光の減衰","라이트 감소","Спад света","Decaimiento de luz","guangxianshuaijian","gxsj"],
+  ["Light Output","灯光输出","ライト出力","라이트 출력","Вывод источника света","Luz","dengguangshuchu","dgsc"],
+  ["Light Path","光程","ライトパス","라이트 경로","Путь света","Trayectoria de rayo","guangcheng","gc"],
+  ["Line Style Output","线条样式输出","ラインスタイル出力","라인 스타일 출력","Вывод стиля линий","Estilo de línea","xiantiaoyangshishuchu","xtyssc"],
+  ["Magic Texture","迷幻纹理","マジックテクスチャ","매직 텍스처","Магическая текстура","Mágica","mihuanwenli","mhwl"],
+  ["Map Range","映射范围","範囲マッピング","맵 범위","Отобразить диапазон","Mapear rango","yingshefanwei","ysfw"],
+  ["Mapping","映射","マッピング","맵핑","Отображение","Mapeo","yingshe","ys"],
+  ["Material Output","材质输出","マテリアル出力","머티리얼 출력","Вывод материала","Material","caizhishuchu","czsc"],
+  ["Math","运算","数式","수학","Математика","Operar","yunsuan","ys"],
+  ["Menu Switch","菜单切换","メニュースイッチ","메뉴 전환","Переключатель меню","Intercambiar (menú)","caidanqiehuan","cdqh"],
+  ["Metallic BSDF","金属 BSDF","メタリックBSDF","메탈릭 BSDF","Металлик BSDF","BSDF Metálico","jinshubsdf","jsb"],
+  ["Mix","混合","ミックス","조합","Смешать","Mezclar","hunhe","hh"],
+  ["Mix (Legacy)","混合 (旧版)","ミックス (旧)","믹스 (레거시)","Смешать (устарело)","Mezclar (antiguo)","hunhejiuban","hhjb"],
+  ["Mix Shader","混合着色器","シェーダーミックス","조합 셰이더","Смешивающий шейдер","Mezclar sombreadores","hunhezhuoseqi","hhzsq"],
+  ["Normal","法向","ノーマル","노멀","Нормаль","Normal","faxiang","fx"],
+  ["Normal Map","法线贴图","ノーマルマップ","노멀 맵","Карта нормалей","Mapa de normales","faxiantietu","fxtt"],
+  ["Object Info","物体信息","オブジェクト情報","오브젝트 정보","Информация об объекте","Información de objeto","wutixinxi","wtxx"],
+  ["Particle Info","粒子信息","パーティクル情報","파티클 정보","Информация о частице","Información de partículas","lizixinxi","lzxx"],
+  ["Point Info","点信息","ポイント情報","포인트 정보","Информация о точке","Información de puntos","dianxinxi","dxx"],
+  ["Principled BSDF","原理化 BSDF","プリンシプルBSDF","프린시플드 BSDF","Принципиальный BSDF","BSDF Principista","yuanlihuabsdf","ylhb"],
+  ["Principled Hair BSDF","原理化毛发 BSDF","プリンシプルヘアーBSDF","프린시플드 헤어 BSDF","Принципиальный BSDF волос","BSDF Pelo Principista","yuanlihuamaofabsdf","ylhmfb"],
+  ["Principled Volume","原理化体积","プリンシプルボリューム","프린시플 볼륨","Принципиальный объём","Volumen Principista","yuanlihuatiji","ylhtj"],
+  ["RGB Curves","RGB 曲线","RGBカーブ","RGB 커브","RGB-кривые","Curvas RVA","rgbquxian","rqx"],
+  ["RGB to BW","去色","RGBのBW化","RGB를 BW로 변환","RGB в оттенки серого","RVA a grises","quse","qs"],
+  ["Radial Tiling","径向平铺","放射タイリング","방사형 타일링","Радиальный тайлинг","Repetición radial","jingxiangpingpu","jxpp"],
+  ["Ray Portal BSDF","光线传送 BSDF","レイポータルBSDF","레이 포털 BSDF","Лучевой портал BSDF","BSDF Portal de rayos","guangxianchuansongbsdf","gxcsb"],
+  ["Raycast","光线投射","レイキャスト","레이캐스트","Пуск лучей","Proyectar rayos","guangxiantoushe","gxts"],
+  ["Refraction BSDF","折射 BSDF","屈折BSDF","굴절 BSDF","Преломляющий BSDF","BSDF Refractivo","zheshebsdf","zsb"],
+  ["Repeat Input","重复输入","リピート入力","입력 반복","Вход повторения","Entrada de repetición","chongfushuru","cfsr"],
+  ["Repeat Output","重复输出","リピート出力","반복 출력","Выход повторения","Salida de repetición","chongfushuchu","cfsc"],
+  ["Reroute","转接点","リルート","경로 변경","Перенаправление","Redirigir","zhuanjiedian","zjd"],
+  ["Script","脚本","スクリプト","스크립트","Скрипт","Script","jiaoben","jb"],
+  ["Separate Bundle","分离捆包","バンドル分離","별도 번들","Разделить связку","Separar paquete","fenlikunbao","flkb"],
+  ["Separate Color","分离颜色","カラー分離","별도의 색상","Разделить цвет","Separar en colores","fenliyanse","flys"],
+  ["Separate XYZ","分离 XYZ","XYZ分離","분리 XYZ","Разделить XYZ","Separar en XYZ","fenlixyz","flx"],
+  ["Shader to RGB","着色器 转 RGB","シェーダーのRGB化","셰이더를 RGB로 변환","Шейдер в RGB","Sombreador a RVA","zhuoseqizhuanrgb","zsqzr"],
+  ["Sheen BSDF","边缘光泽 BSDF","シーンBSDF","쉰 BSDF","Лоск BSDF","BSDF Brillo tangencial","bianyuanguangzebsdf","bygzb"],
+  ["Sky Texture","天空纹理","大気テクスチャ","하늘 텍스처","Текстура неба","Cielo","tiankongwenli","tkwl"],
+  ["Specular BSDF","高光 BSDF","スペキュラーBSDF","스펙큘러 BSF","Отражающий BSDF","BSDF Especular","gaoguangbsdf","ggb"],
+  ["Squeeze Value (Legacy)","挤压值 (旧版)","値の絞り込み (旧)","스퀴즈 값 (레거시)","Сжать значение (устарело)","Comprimir valor (antiguo)","jiyazhijiuban","jyzjb"],
+  ["Subsurface Scattering","次表面散射 (SSS)","SSS","서브 표면 산란 (SSS)","Подповерхностное рассеивание","Transluminiscencia","cibiaomiansanshesss","cbmsss"],
+  ["Tangent","切向(正切)","タンジェント","탄젠트","Тангенс","Tangente","qiexiangzhengqie","qxzq"],
+  ["Texture Coordinate","纹理坐标","テクスチャ座標","텍스처 좌표","Текстурные координаты","Coordenadas de texturizado","wenlizuobiao","wlzb"],
+  ["Toon BSDF","卡通 BSDF","トーンBSDF","툰 BSDF","Мультяшный BSDF","BSDF Dibujo animado","katongbsdf","ktb"],
+  ["Translucent BSDF","半透 BSDF","半透明BSDF","반투명 BSDF","Просвечивающий BSDF","BSDF Translúcido","bantoubsdf","btb"],
+  ["Transparent BSDF","透明 BSDF","透過BSDF","투명 BSDF","Прозрачный BSDF","BSDF Transparente","toumingbsdf","tmb"],
+  ["UV Along Stroke","沿笔画的UV","UVストローク追従","스트로크를 따라 UV","UV вдоль штриха","UV a lo largo del trazo","yanbihuadeuv","ybhdu"],
+  ["UV Map","UV 贴图","UVマップ","UV 맵","UV-Карта","Mapa UV","uvtietu","utt"],
+  ["Value","值","値","값","Значение","Valor","zhi","z"],
+  ["Vector Curves","矢量曲线","ベクトルカーブ","벡터 커브","Векторные кривые","Curvas vector","shiliangquxian","slqx"],
+  ["Vector Displacement","矢量置换","ベクトルディスプレイスメント","벡터 변위","Векторное смещение","Desplazamiento vectorial","shiliangzhihuan","slzh"],
+  ["Vector Math","矢量运算","ベクトル演算","벡터 수학","Векторная математика","Operar (vectores)","shiliangyunsuan","slys"],
+  ["Vector Rotate","矢量旋转","ベクトル回転","벡터 회전","Вращать вектор","Rotar vector","shiliangxuanzhuan","slxz"],
+  ["Vector Transform","矢量变换","ベクトル変換","벡터 변환","Преобразовать вектор","Transformación vectorial","shiliangbianhuan","slbh"],
+  ["Volume Absorption","体积吸收","ボリューム吸収","볼륨 흡수","Поглощение объёма","Absorción volumétrica","tijixishou","tjxs"],
+  ["Volume Coefficients","体积系数","ボリューム係数","볼륨 계수","Коэффициенты объёма","Coeficientes volumétricos","tijixishu","tjxs"],
+  ["Volume Info","体积信息","ボリューム情報","볼륨 정보","Информация об объёме","Información de volumen","tijixinxi","tjxx"],
+  ["Volume Scatter","体积散射","ボリューム散乱","볼륨 산란","Рассеивание объёма","Dispersión volumétrica","tijisanshe","tjss"],
+  ["Voronoi Texture","沃罗诺伊纹理","ボロノイテクスチャ","보로노이 텍스처","Текстура Вороного","Voronoi","woluonuoyiwenli","wlnywl"],
+  ["Wave Texture","波浪纹理","波テクスチャ","웨이브 텍스처","Текстура волны","Ondas","bolangwenli","blwl"],
+  ["Wavelength","波长","波長","파장","Длина волны","Longitud de onda","bozhang","bz"],
+  ["Wireframe","线框","ワイヤーフレーム","와이어프레임","Каркас","Estructura","xiankuang","xk"],
+  ["World Output","世界输出","ワールド出力","월드 출력","Вывод окружающей среды","Entorno","shijieshuchu","sjsc"]
 ]
+
+// The demo uses local labels only. English is always available. A second
+// locale adds its own names and input forms without changing the site language.
+const modes = [
+  {id:'en', terms:['noise','mix','math','ramp']},
+  {id:'zh', terms:['zaobo','噪波','ysjb','noise']},
+  {id:'ja', terms:['のいず','ノイズ','ミックス','noise']},
+  {id:'ko', terms:['ㄴㅇㅈ','노이즈','노ㅇ','noise']},
+  {id:'ru', terms:['шум','цвет','объем','noise']},
+  {id:'es', terms:['ruido','mezclar','color','noise']}
+]
+const sample = $('.sandbox')
 const demoInput = $('#example-search')
 const demoList = $('#demo-list')
 const clearSearch = $('#clear-search')
-const shortcuts = document.querySelectorAll('.examples button')
-function drawMatches() {
-  const query = demoInput.value.toLowerCase().replace(/\s+/g,'')
-  const matches = examples.filter(([en, zh, py]) =>
-    [en, zh, py, py.split(' ').map(word => word[0]).join('')].some(term =>
-      term.toLowerCase().replace(/\s+/g,'').includes(query)))
-  const rows = []
-  for (const [english, chineseName, , group] of matches) {
-    const row = document.createElement('li')
-    const translation = document.createElement('span')
-    row.dataset.group = group
-    row.textContent = english
-    translation.textContent = chineseName
-    row.append(translation)
-    rows.push(row)
+const demoToggle = $('#demo-toggle')
+const choices = [...sample.querySelectorAll('[data-locale]')]
+const shortcuts = $('.examples')
+const trace = document.createElement('span')
+trace.className = 'typing'
+trace.setAttribute('aria-hidden','true')
+demoInput.after(trace)
+
+function normalizeTerm(value,language) {
+  let key = value.normalize('NFKC').toLowerCase().replace(/[\s()/.-]/g,'')
+  if (language==='ja') key=key.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))
+  if (language==='es') key=key.replace(/[áéíóúü]/g,c=>c.normalize('NFD')[0])
+  if (language==='ru') key=key.replace(/ё/g,'е')
+  return key
+}
+function searchForms(names,mode) {
+  const local=normalizeTerm(names[mode],modes[mode].id)
+  const forms=[normalizeTerm(names[0],'en'),local]
+  if (mode===1) forms.push(names[6],names[7])
+  if (mode===3) {
+    forms.push(local.normalize('NFD'),local.replace(/[가-힣]/g,c=>
+      String.fromCharCode(0x1100 + Math.floor((c.charCodeAt(0)-0xac00)/588))))
   }
-  if (!matches.length) {
-    const empty = document.createElement('li')
-    empty.className = 'empty'
-    empty.textContent = tr('No match in this sample. Try “noise” or “mix”.','这 20 个示例里没找到，试试「噪波」或「混合」。')
+  return forms
+}
+const indexByMode = modes.map((_,i)=>nodeNames.map(row=>searchForms(row,i)))
+let mode=1
+let playing=!reduced.matches && !navigator.connection?.saveData
+let visible=false, timer=0, step=0
+function drawMatches() {
+  const value=demoInput.value
+  const language=modes[mode].id
+  const query=normalizeTerm(value,language)
+  const needles=language==='ko' ? [query,query.normalize('NFD')] : [query]
+  const matches=[]
+  indexByMode[mode].forEach((forms,index)=>{
+    let rank=Infinity
+    for (const term of forms) for (const q of needles) {
+      if (!q) rank=0
+      else if (term===q) rank=0
+      else if (term.startsWith(q)) rank=Math.min(rank,1)
+      else if (term.includes(q)) rank=Math.min(rank,2)
+    }
+    if (rank!==Infinity) matches.push({index,rank})
+  })
+  matches.sort((a,b)=>a.rank-b.rank)
+  const rows=matches.map(({index})=>{
+    const row=document.createElement('li')
+    const names=nodeNames[index]
+    const english=document.createElement('span')
+    english.lang='en-US'
+    english.textContent=names[0]
+    row.append(english)
+    if (mode && names[mode]!==names[0]) {
+      const local=document.createElement('span')
+      local.lang=choices[mode].lang
+      local.textContent=names[mode]
+      row.append(local)
+    }
+    return row
+  })
+  if (!rows.length) {
+    const empty=document.createElement('li')
+    empty.className='empty'
+    empty.textContent=tr('No match in this sample. Try “noise”.','这组示例里没找到，试试「noise」。')
     rows.push(empty)
   }
   demoList.replaceChildren(...rows)
-  demoList.scrollTop = 0
-  clearSearch.hidden = !demoInput.value
-  for (const key of shortcuts) key.setAttribute('aria-pressed',String(query === key.textContent))
+  demoList.scrollTop=0
+  trace.textContent=value
+  clearSearch.hidden=!value
+  for (const key of shortcuts.children) key.setAttribute('aria-pressed',String(key.textContent===value))
 }
-for (const key of shortcuts) {
-  key.addEventListener('click', () => {
-    demoInput.value = key.textContent
-    drawMatches()
-  })
+function toggleLabels() {
+  sample.classList.toggle('playing',playing)
+  demoToggle.querySelector('span').textContent=playing ? tr('Pause demo','暂停演示') : tr('Play demo','播放演示')
+  demoList.setAttribute('aria-live',playing?'off':'polite')
 }
-clearSearch.onclick = () => {
-  demoInput.value = ''
+function takeOver() {
+  clearTimeout(timer)
+  if (!playing) return
+  playing=false
+  toggleLabels()
+}
+function chooseLanguage(i) {
+  mode=i
+  choices.forEach((item,n)=>item.setAttribute('aria-pressed',String(n===mode)))
+  shortcuts.replaceChildren(...modes[mode].terms.map(word=>{
+    const button=document.createElement('button')
+    button.type='button'
+    button.textContent=word
+    button.onclick=()=>{
+      takeOver()
+      demoInput.value=word
+      drawMatches()
+    }
+    return button
+  }))
+  demoInput.placeholder=mode===1 ? tr('Node name or pinyin','输入节点名称或拼音') : tr('Type a node name','输入节点名称')
+}
+function tick() {
+  if (!playing || !visible || document.hidden) return
+  let word=modes[mode].terms[0]
+  if (step===word.length) {
+    chooseLanguage((mode+1)%modes.length)
+    word=modes[mode].terms[0]
+    step=0
+  }
+  demoInput.value=word.slice(0,++step)
+  drawMatches()
+  timer=setTimeout(tick,step===word.length?2850:185)
+}
+function syncDemo() {
+  clearTimeout(timer)
+  if (playing && visible && !document.hidden) timer=setTimeout(tick,step?900:350)
+}
+demoToggle.onclick=()=>{
+  if (playing) return takeOver()
+  playing=true
+  step=0
+  toggleLabels()
+  syncDemo()
+}
+choices.forEach((item,i)=>item.onclick=()=>{
+  takeOver()
+  chooseLanguage(i)
+  demoInput.value=modes[i].terms[0]
+  drawMatches()
+})
+demoInput.addEventListener('focus',()=>{ takeOver();demoInput.select() })
+demoInput.addEventListener('input',event=>{takeOver();if(!event.isComposing)drawMatches()})
+demoInput.addEventListener('compositionend',drawMatches)
+demoInput.addEventListener('keydown',event=>{
+  if (event.key==='Escape' && !event.isComposing) clearSearch.click()
+})
+clearSearch.onclick=()=>{
+  takeOver()
+  demoInput.value=''
   drawMatches()
   demoInput.focus({preventScroll:true})
 }
-demoInput.addEventListener('focus', () => demoInput.select())
-demoInput.addEventListener('input', event => { if (!event.isComposing) drawMatches() })
-demoInput.addEventListener('compositionend', drawMatches)
-demoInput.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !event.isComposing) clearSearch.click()
+shortcuts.addEventListener('pointerdown',takeOver)
+demoList.addEventListener('pointerdown',takeOver)
+demoList.addEventListener('wheel',takeOver,{passive:true})
+sample.addEventListener('focusin',event=>{
+  if (event.target!==demoToggle) takeOver()
 })
-function localizeDemo() {
-  demoInput.placeholder = tr('Search by name or pinyin', '输入节点名称或拼音')
+$('#lang').addEventListener('click',()=>{
+  toggleLabels()
+  chooseLanguage(mode)
   drawMatches()
-}
-$('#lang').addEventListener('click', localizeDemo)
-localizeDemo()
-$('.sandbox').hidden = false
+})
+reduced.addEventListener('change',()=>{if(reduced.matches)takeOver()})
+document.addEventListener('visibilitychange',syncDemo)
+chooseLanguage(mode)
+demoInput.value=modes[mode].terms[0]
+step=demoInput.value.length
+toggleLabels()
+drawMatches()
+sample.hidden=false
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting && entry.intersectionRatio>=.2
+    syncDemo()
+  },{threshold:.2}).observe(sample)
+} else {visible=true;syncDemo()}

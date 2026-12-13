@@ -33,13 +33,16 @@ see the scene in the preview. Tested with Blender 5.1.2. The optional
 
 ## Node Console · 节点搜索插件
 
-[Try 20 sample nodes](https://anthemzhou.github.io/nebulab/#node-console) · [试试双语搜索](https://anthemzhou.github.io/nebulab/?lang=zh#node-console) · [Latest release / 最新版](https://github.com/AnthemZhou/Node_Console/releases/latest)
+[Try the six-language demo](https://anthemzhou.github.io/nebulab/#node-console) · [试试多语言搜索](https://anthemzhou.github.io/nebulab/?lang=zh#node-console) · [Latest release / 最新版](https://github.com/AnthemZhou/Node_Console/releases/latest)
 
-In Chinese + English mode, press Shift + A and type `noise`, `噪波` or `zaobo`
-to find Noise Texture. The add-on has its own [GPL license](https://github.com/AnthemZhou/Node_Console/blob/main/LICENSE).
+Press Shift + A in a Blender node editor. Search in English alone or alongside
+Chinese, Japanese, Korean, Russian or Spanish. The interactive web demo uses
+112 example node names from Blender 5.1.2’s Shader Editor. You can select a
+language or type to take over the demo. The add-on has its own [GPL license](https://github.com/AnthemZhou/Node_Console/blob/main/LICENSE).
 
-视频里用的是我自己做的 Node Console。装好后，在节点编辑器里按 Shift + A 就能搜。
-不装也可以跟着教程做。插件按 GPL 单独授权。
+我在教程里用的是自己做的 Node Console。装好后，在节点编辑器里按 Shift + A 就能搜。
+英文可以单独用，也可以搭配中文、日语、韩语、俄语或西班牙语。网页里选了 112 个节点，
+点一下语言或者直接打字就能试。不装插件也能跟着教程做。
 
 ## NEBULAB Soft Key 01 · 6K HDR
 

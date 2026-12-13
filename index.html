@@ -23,11 +23,11 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=6f2804b237d2">
 <link rel="preload" href="assets/fonts/Syne.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/NotoSans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/NotoSansSC.woff2?v=728496914569" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=f79b7e41b9b7">
+<link rel="preload" href="assets/fonts/NotoSansSC.woff2?v=139d58354552" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=25869ac78c5c">
 <script>if (new URLSearchParams(location.search).get('lang')==='zh') document.documentElement.lang='zh'
 try { if(localStorage.getItem('nebulab-theme')==='light') document.documentElement.dataset.theme='light' } catch {}</script>
-<script defer src="site.js?v=030993a6a8da"></script>
+<script defer src="site.js?v=cc2f1480b649"></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
@@ -173,30 +173,41 @@ try { if(localStorage.getItem('nebulab-theme')==='light') document.documentEleme
  <div class="console-info">
   <p class="label"><span lang="en">Free Blender add-on</span><span lang="zh">免费 Blender 插件</span> <span>·</span> <a class="under" target="_blank" rel="noopener" href="https://github.com/AnthemZhou/Node_Console/blob/main/LICENSE">GPL-3.0</a></p>
   <h2 id="plugin-title">Node Console</h2>
-  <p class="pitch"><span lang="en">I built Node Console to search in two languages at once. With Chinese and English enabled, noise, 噪波 and zaobo all find Noise Texture.</span><span lang="zh">我在视频里搜节点，用的就是自己做的这个插件。比如你用的是中文版 Blender，跟着英文教程做，直接搜 noise 就能找到「噪波纹理」。</span></p>
-  <p class="use"><span lang="en">Press <kbd>Shift</kbd> + <kbd>A</kbd> to search in English alongside Chinese, Japanese, Korean, Spanish or Russian. Save a whole set of nodes and reuse it with the connections intact.</span><span lang="zh">在节点编辑器里按 <kbd>Shift</kbd> + <kbd>A</kbd> 就能打开。中文、英文、拼音都可以搜。常用的那一串节点，也可以连着线一起存下来。</span></p>
+  <p class="pitch"><span lang="en">I made Node Console so you can follow tutorials without switching Blender’s language. Press <kbd>Shift</kbd> + <kbd>A</kbd> and type the node name you see on screen.</span><span lang="zh">我做了个搜节点的插件。用中文版 Blender 跟着英文教程做的时候，按 <kbd>Shift</kbd> + <kbd>A</kbd>，直接搜 noise 就能找到「噪波纹理」。</span></p>
+  <p class="use"><span lang="en">Search in six languages. Use English alone or pair it with Chinese, Japanese, Korean, Russian or Spanish. With Chinese enabled, noise, 噪波 and zaobo all find Noise Texture.</span><span lang="zh">支持 6 种语言。可以只用英文，也可以搭配中文、日语、韩语、俄语或西班牙语。选了中文，输拼音或首字母也能搜。</span></p>
+  <p class="use snippet"><span lang="en">Save connected nodes together and reuse them in other projects.</span><span lang="zh">常用的那一串节点，也可以连着线一起存下来，下次直接用。</span></p>
   <div class="console-links">
    <a class="pill get-console" href="https://github.com/AnthemZhou/Node_Console/releases/download/v1.6.2/Node_Console_1.6.2.zip"><span lang="en">Download add-on</span><span lang="zh">下载插件</span> <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a>
    <a class="under" href="https://github.com/AnthemZhou/Node_Console" target="_blank" rel="noopener noreferrer"><span>GitHub</span><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a>
   </div>
   <p class="install">v1.6.2 · ZIP <span aria-hidden="true">/</span> <span lang="en">In Blender, go to Preferences → Add-ons → Install from Disk and select the ZIP.</span><span lang="zh">不用解压，在 Blender 的偏好设置里选「插件」→「从磁盘安装」。</span></p>
  </div>
- <div class="sandbox" hidden>
-  <svg aria-hidden="true" class="wires" viewBox="0 0 640 360" preserveAspectRatio="none" fill="none">
-   <path d="M-42 59C115 59 53 260 250 260M348 142C527 142 492 315 695 315"/>
-   <path d="M-60 304C85 304 39 167 192 167M392 230C539 230 509 38 704 38"/>
-  </svg>
+ <div class="sandbox" hidden role="group" aria-label="Node Console demo / 节点搜索演示">
   <div class="sample">
-   <label for="example-search"><span lang="en">Try bilingual search</span><span lang="zh">试试双语搜索</span><span><span lang="en">20 sample nodes</span><span lang="zh">20 个示例节点</span></span></label>
+   <div class="demo-head">
+    <label for="example-search"><span lang="en">Try node search</span><span lang="zh">试试多语言搜索</span></label>
+    <button type="button" id="demo-toggle" aria-controls="example-search demo-list">
+     <svg class="demo-pause" aria-hidden="true" width="12" height="14" viewBox="0 0 12 14" fill="currentColor"><rect x="1" y="1" width="3" height="12" rx="1"/><rect x="8" y="1" width="3" height="12" rx="1"/></svg>
+     <svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg><span></span>
+    </button>
+   </div>
+   <div class="node-languages" role="group" aria-label="Node language / 节点语言">
+    <button type="button" lang="en-US" data-locale="en">English</button>
+    <button type="button" lang="zh-Hans" data-locale="zh">中文</button>
+    <button type="button" lang="ja" data-locale="ja">日本語</button>
+    <button type="button" lang="ko" data-locale="ko">한국어</button>
+    <button type="button" lang="ru" data-locale="ru">Русский</button>
+    <button type="button" lang="es" data-locale="es">Español</button>
+   </div>
    <div class="finder">
     <div class="field">
-     <svg width="18" height="18" class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.4" cy="10.4" r="6.6"/><path d="M16 16l5 5"/></svg>
-     <input id="example-search" type="text" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="none" maxlength="64" aria-controls="demo-list" value="noise">
-     <button id="clear-search" type="button" aria-label="Clear search / 清空搜索"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+     <svg width="21" height="21" class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.4" cy="10.4" r="6.6"/><path d="M16 16l5 5"/></svg>
+     <input id="example-search" type="text" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="none" maxlength="64" aria-controls="demo-list" aria-describedby="demo-hint" value="noise">
+     <button id="clear-search" type="button" aria-label="Clear search / 清空搜索"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
-    <ul id="demo-list" aria-live="polite" aria-atomic="true"></ul>
+    <ul id="demo-list" aria-label="Results / 搜索结果" tabindex="0"></ul>
    </div>
-   <div class="examples"><button type="button">noise</button><button type="button">噪波</button><button type="button">zaobo</button><button type="button">ysjb</button><button type="button">mix</button></div>
+   <div class="demo-foot"><div class="examples" role="group" aria-label="Example searches / 示例关键词"></div><span id="demo-hint"><span lang="en">112 sample nodes</span><span lang="zh">112 个示例节点</span></span></div>
   </div>
  </div>
 </section>
