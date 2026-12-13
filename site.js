@@ -8,9 +8,7 @@ const frame = $('#frame')
 const picture = $('#frame img')
 const gallery = [
   ['scene','Blender viewport','Blender 视窗','Sabzeruz Festival in the Blender viewport','Blender 视窗里的花神诞祭'],
-  ['sabzeruz','Original · Frame 100','原版 · 第 100 帧','White and lilac flowers with golden stems','金色花茎与白紫色花瓣'],
-  ['study','Study version · Frame 116','优化版 · 第 116 帧','The flowers in the reorganized scene','重新整理节点后的花丛'],
-  ['petals','Flower pattern','花纹','A symmetrical orange and green flower motif','橙色与绿色的对称花纹'],
+  ['pattern','Flower pattern','花纹','A yellow and green flower motif surrounded by arcs of light','光点环绕的黄绿色花纹'],
   ['flowers','Procedural flowers','程序化材质','Shader nodes and a collection of generated flower patterns','材质节点和不同样式的程序化花纹'],
   ['nodes','Hatching nodes','排线节点','Hatching node setup in the Blender editor','Blender 中的排线节点示例']
 ]
@@ -21,7 +19,7 @@ function show(i) {
   slide = (i + gallery.length) % gallery.length
   const [name, en, zh, desc, descZh] = gallery[slide]
   frame.dataset.index = slide
-  picture.src = 'assets/' + name + '.webp'
+  picture.src = 'assets/' + name + '-wide.svg'
   picture.alt = tr(desc,descZh)
   $('#caption').textContent = tr(en,zh)
   $('#counter').textContent = '0' + (slide+1) + ' / ' + String(gallery.length).padStart(2,'0')
@@ -123,16 +121,22 @@ const initial = new URL(location.href).searchParams.get('lang')
 setLanguage(initial==='zh' ? 'zh' : 'en')
 $('#lang').onclick = ()=>{
   transition?.finish()
-  const feature = $('#node-console')
-  const anchored = location.hash==='#node-console' && Math.abs(feature.getBoundingClientRect().top-$('header').offsetHeight-18)<3
+  const atContact = location.hash==='#contact' && atPageEnd()
+  const atPlugin = location.hash==='#node-console' &&
+    Math.abs($('#node-console').getBoundingClientRect().top-$('header').offsetHeight-18)<3
   setLanguage(chinese()?'en':'zh')
-  if (anchored) feature.scrollIntoView({behavior:'instant'})
   if (/^https?:$/.test(location.protocol)) {
     const url=new URL(location.href)
     if (chinese()) url.searchParams.set('lang','zh')
     else url.searchParams.delete('lang')
     history.replaceState(null,'',url)
   }
+  // Wait for the translated demo and text to finish laying out before restoring the anchor.
+  if (atContact || atPlugin) requestAnimationFrame(() => {
+    if (atContact) window.scrollTo({top:root.scrollHeight,behavior:'instant'})
+    else $('#node-console').scrollIntoView({behavior:'instant'})
+    currentSection()
+  })
 }
 const copy=$('#copy')
 copy.onclick = async ()=>{
@@ -187,8 +191,14 @@ theme.onclick=()=>{
   try {localStorage.setItem('nebulab-theme',root.dataset.theme)} catch {}
 }
 const sections=[...nav.querySelectorAll('a[href^="#"]')]
+function atPageEnd(){
+  return window.scrollY+innerHeight>=root.scrollHeight-2
+}
 function currentSection(){
-  const cur=sections.filter(el=>$(el.hash).getBoundingClientRect().top<innerHeight*.35).pop()
+  const mark=innerHeight*.35
+  let cur=sections.filter(el=>$(el.hash).getBoundingClientRect().top<mark).pop()
+  if (atPageEnd()) cur=nav.querySelector('[href="#contact"]')
+  else if (cur?.hash==='#node-console' && $('#usage').getBoundingClientRect().top<mark) cur=null
   sections.forEach(el=>{
     el.classList.toggle('active',el===cur)
     if (el===cur) el.setAttribute('aria-current','location')
@@ -196,6 +206,7 @@ function currentSection(){
   })
 }
 window.addEventListener('scroll',currentSection,{passive:true})
+window.addEventListener('resize',currentSection)
 currentSection()
 
 // Use the same muted loop in the page and its enlarged view.
