@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="168" height="168" viewBox="0 0 168 168" role="img" aria-label="NEBULAB">
-<rect width="168" height="168" rx="35" fill="#181818"/><g fill="#ffffff" fill-rule="evenodd" transform="translate(16 30) scale(1)">
-<path d="M0 64C0 39.7 19.7 20 44 20V0L92 48V0C116.3 0 136 19.7 136 44C136 68.3 116.3 88 92 88V108L44 60V108C19.7 108 0 88.3 0 64Z"/>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="288" viewBox="432 119.5 288 288" role="img" aria-label="NEBULAB">
+  <rect x="432" y="119.5" width="288" height="288" rx="58" fill="#191919"/>
+  <g fill="#ffffff">
+    <path d="M678.5 150.5H542C495.2 150.5 474 171 474 216.4V310.6C474 356 495.2 376.5 542 376.5H678.5V336.5H553C530 336.5 520.75 327 520.75 306.2V220.8C520.75 200 530 190.5 553 190.5H678.5Z"/>
+    <path fill="#ff5cc5" d="M550.25 224.5L602.25 263.5L550.25 302.5ZM615.25 224.5L667.5 263.5L615.25 302.5Z"/>
+  </g>
 </svg>
