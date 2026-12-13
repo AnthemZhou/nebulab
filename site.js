@@ -122,7 +122,11 @@ function setLanguage(lang) {
 const initial = new URL(location.href).searchParams.get('lang')
 setLanguage(initial==='zh' ? 'zh' : 'en')
 $('#lang').onclick = ()=>{
+  transition?.finish()
+  const feature = $('#node-console')
+  const anchored = location.hash==='#node-console' && Math.abs(feature.getBoundingClientRect().top-$('header').offsetHeight-18)<3
   setLanguage(chinese()?'en':'zh')
+  if (anchored) feature.scrollIntoView({behavior:'instant'})
   if (/^https?:$/.test(location.protocol)) {
     const url=new URL(location.href)
     if (chinese()) url.searchParams.set('lang','zh')
@@ -219,7 +223,7 @@ function syncFilm(){
     playback()
     return
   }
-  if (!film.src) film.src=film.dataset.src
+  if (!film.src) film.src=matchMedia('(max-width:700px)').matches ? film.dataset.mobile : film.dataset.src
   film.muted=true
   film.play().catch(err=>{
     if (err.name==='AbortError') return
@@ -229,7 +233,15 @@ function syncFilm(){
 }
 motion.onclick=()=>{autoplay=film.paused;syncFilm()}
 film.onplay=film.onpause=playback
-film.onerror=()=>{motion.hidden=true;still.hidden=false}
+film.onerror=()=>{
+  if (film.dataset.mobile && !film.src.endsWith(film.dataset.mobile)) {
+    film.src=film.dataset.mobile
+    syncFilm()
+    return
+  }
+  motion.hidden=true
+  still.hidden=false
+}
 document.addEventListener('visibilitychange',syncFilm)
 viewer.addEventListener('close',syncFilm)
 frame.addEventListener('click',syncFilm)
@@ -259,7 +271,7 @@ screening.addEventListener('close',()=>{
 })
 
 // Roll short labels in place. Their original text remains the accessible name.
-const buttons = 'nav .pill, #lang, .actions a, .smallLink, .networks a'
+const buttons = 'nav .pill, #lang, .actions a, .smallLink, .networks a, .get-console'
 for (const pill of document.querySelectorAll(buttons)) {
   for (const label of pill.querySelectorAll(':scope > span')) {
     const original=label.textContent
@@ -295,3 +307,117 @@ for (const item of document.querySelectorAll(buttons+', .file, .all-files, .epis
     item.style.removeProperty('--entry-y')
   })
 }
+
+// Keep the native disclosure for keyboard users and for visitors without JS.
+// The full panel stays in the document until the closing animation finishes.
+const guide = $('.practice')
+const summary = guide.querySelector('summary')
+const guidePanel = $('#node-guide')
+let transition = null
+let desired = guide.open
+function revealGuide(open) {
+  desired = open
+  const before = guide.open ? guidePanel.getBoundingClientRect().height : 0
+  transition?.cancel()
+  transition = null
+  guide.classList.toggle('closing', !open)
+  summary.setAttribute('aria-expanded', String(open))
+  if (open) guide.open = true
+  const finish = () => {
+    guide.open = open
+    guide.classList.remove('closing')
+    summary.removeAttribute('aria-expanded')
+    transition = null
+  }
+  if (reduced.matches || !guidePanel.animate) return finish()
+  const after = open ? guidePanel.scrollHeight : 0
+  const tween = guidePanel.animate([
+    {height:before+'px', opacity:before ? 1 : 0},
+    {height:after+'px', opacity:open ? 1 : 0}
+  ], {duration:open ? 440 : 300, easing:'cubic-bezier(.24,.75,.22,1)'})
+  transition = tween
+  tween.onfinish = () => { if (transition === tween) finish() }
+}
+summary.addEventListener('click', event => {
+  event.preventDefault()
+  revealGuide(transition ? !desired : !guide.open)
+})
+reduced.addEventListener('change', () => transition?.finish())
+
+// A small bilingual search exercise, separate from the Blender implementation.
+const examples = [
+  ['Noise Texture','噪波纹理','zao bo wen li','texture'],
+  ['White Noise Texture','白噪波纹理','bai zao bo wen li','texture'],
+  ['Color Ramp','颜色渐变','yan se jian bian','color'],
+  ['Mix','混合','hun he','math'],
+  ['Mix Color','混合颜色','hun he yan se','color'],
+  ['Wave Texture','波浪纹理','bo lang wen li','texture'],
+  ['Gradient Texture','渐变纹理','jian bian wen li','texture'],
+  ['Image Texture','图像纹理','tu xiang wen li','texture'],
+  ['Texture Coordinate','纹理坐标','wen li zuo biao','input'],
+  ['Mapping','映射','ying she','vector'],
+  ['Map Range','映射范围','ying she fan wei','vector'],
+  ['Math','运算','yun suan','math'],
+  ['Vector Math','矢量运算','shi liang yun suan','vector'],
+  ['Separate XYZ','分离 XYZ','fen li xyz','vector'],
+  ['Combine XYZ','合并 XYZ','he bing xyz','vector'],
+  ['Object Info','物体信息','wu ti xin xi','input'],
+  ['Layer Weight','层权重','ceng quan zhong','input'],
+  ['Principled BSDF','原理化 BSDF','yuan li hua bsdf','shader'],
+  ['Bump','凹凸','ao tu','vector'],
+  ['Normal Map','法线贴图','fa xian tie tu','vector']
+]
+const demoInput = $('#example-search')
+const demoList = $('#demo-list')
+const clearSearch = $('#clear-search')
+const shortcuts = document.querySelectorAll('.examples button')
+function drawMatches() {
+  const query = demoInput.value.toLowerCase().replace(/\s+/g,'')
+  const matches = examples.filter(([en, zh, py]) =>
+    [en, zh, py, py.split(' ').map(word => word[0]).join('')].some(term =>
+      term.toLowerCase().replace(/\s+/g,'').includes(query)))
+  const rows = []
+  for (const [english, chineseName, , group] of matches) {
+    const row = document.createElement('li')
+    const translation = document.createElement('span')
+    row.dataset.group = group
+    row.textContent = english
+    translation.textContent = chineseName
+    row.append(translation)
+    rows.push(row)
+  }
+  if (!matches.length) {
+    const empty = document.createElement('li')
+    empty.className = 'empty'
+    empty.textContent = tr('No match in this sample. Try “noise” or “mix”.','这 20 个示例里没找到，试试「噪波」或「混合」。')
+    rows.push(empty)
+  }
+  demoList.replaceChildren(...rows)
+  demoList.scrollTop = 0
+  clearSearch.hidden = !demoInput.value
+  for (const key of shortcuts) key.setAttribute('aria-pressed',String(query === key.textContent))
+}
+for (const key of shortcuts) {
+  key.addEventListener('click', () => {
+    demoInput.value = key.textContent
+    drawMatches()
+  })
+}
+clearSearch.onclick = () => {
+  demoInput.value = ''
+  drawMatches()
+  demoInput.focus({preventScroll:true})
+}
+demoInput.addEventListener('focus', () => demoInput.select())
+demoInput.addEventListener('input', event => { if (!event.isComposing) drawMatches() })
+demoInput.addEventListener('compositionend', drawMatches)
+demoInput.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !event.isComposing) clearSearch.click()
+})
+function localizeDemo() {
+  demoInput.placeholder = tr('Search by name or pinyin', '输入节点名称或拼音')
+  drawMatches()
+}
+$('#lang').addEventListener('click', localizeDemo)
+localizeDemo()
+$('.sandbox').hidden = false

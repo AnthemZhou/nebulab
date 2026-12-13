@@ -12,6 +12,8 @@ Both the project page and the download notes are available in English and Chines
 
 The five-second EEVEE preview is rendered from frames 100–249 of `Original.blend`
 at 30 fps using the original camera, materials, lighting and compositor.
+The site serves the 2560 × 1440 render on larger displays and a 1920 × 1080
+encode of the same frames on small screens.
 
 [Download all four projects](https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival.zip) · [Individual downloads](https://anthemzhou.github.io/nebulab/#files) · [Tutorials](https://anthemzhou.github.io/nebulab/#tutorials)
 
@@ -26,6 +28,16 @@ see the scene in the preview. Tested with Blender 5.1.2. The optional
 
 首页这段动画是我用 `Original.blend` 里的 EEVEE 场景渲的。
 打开工程，把时间轴拖到第 100 帧，就可以对照着看了。
+
+## Node Console · 节点搜索插件
+
+[Try 20 sample nodes](https://anthemzhou.github.io/nebulab/#node-console) · [试试双语搜索](https://anthemzhou.github.io/nebulab/?lang=zh#node-console) · [Latest release / 最新版](https://github.com/AnthemZhou/Node_Console/releases/latest)
+
+In Chinese + English mode, press Shift + A and type `noise`, `噪波` or `zaobo`
+to find Noise Texture. The add-on has its own [GPL license](https://github.com/AnthemZhou/Node_Console/blob/main/LICENSE).
+
+视频里用的是我自己做的 Node Console。装好后，在节点编辑器里按 Shift + A 就能搜。
+不装也可以跟着教程做。插件按 GPL 单独授权。
 
 ## NEBULAB Soft Key 01 · 6K HDR
 
