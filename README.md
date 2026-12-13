@@ -37,12 +37,16 @@ see the scene in the preview. Tested with Blender 5.1.2. The optional
 
 Press Shift + A in a Blender node editor. Search in English alone or alongside
 Chinese, Japanese, Korean, Russian or Spanish. The interactive web demo uses
-112 example node names from Blender 5.1.2’s Shader Editor. You can select a
-language or type to take over the demo. The add-on has its own [GPL license](https://github.com/AnthemZhou/Node_Console/blob/main/LICENSE).
+112 example node names from Blender 5.1.2’s Shader Editor. Search for `color`
+to compare category colors. Right-click or tap Color Ramp and choose Add
+Favorite to see it move up. Choose Add Shortcut and clear the search to see
+your shortcuts. Demo changes last until the page reloads. The add-on has its own [GPL license](https://github.com/AnthemZhou/Node_Console/blob/main/LICENSE).
 
 我在教程里用的是自己做的 Node Console。装好后，在节点编辑器里按 Shift + A 就能搜。
 英文可以单独用，也可以搭配中文、日语、韩语、俄语或西班牙语。网页里选了 112 个节点，
-点一下语言或者直接打字就能试。不装插件也能跟着教程做。
+搜 `color` 就能看到不同的分类颜色。右键点「颜色渐变」，选「添加收藏」，看看顺序怎么变。
+手机上点一下就能打开菜单。选「添加快捷节点」后，清空搜索框就能找到它。
+网页里的操作刷新后会重置，不影响 Blender。不装插件也能跟着教程做。
 
 ## NEBULAB Soft Key 01 · 6K HDR
 

@@ -471,12 +471,306 @@ const nodeNames = [
   ["Wireframe","线框","ワイヤーフレーム","와이어프레임","Каркас","Estructura","xiankuang","xk"],
   ["World Output","世界输出","ワールド出力","월드 출력","Вывод окружающей среды","Entorno","shijieshuchu","sjsc"]
 ]
+// Classification and search samples from the same release, limited to these names.
+// Each node has a translated menu path and its own Blender type color.
+const nodePaths = [
+  ["Texture","纹理","テクスチャ","텍스처","Текстура","Textura"],
+  ["Output","输出","出力","출력","Вывод","Salida"],
+  ["Shader","着色器","シェーダー","셰이더","Шейдер","Sombreador"],
+  ["Input","输入","入力","입력","Ввод","Entrada"],
+  ["Color","颜色","カラー","색상","Цвет","Color"],
+  ["Displacement","置换","ディスプレイスメント","변위","Смещение","Desplazamiento"],
+  ["Utilities > Math","实用工具 > 运算","ユーティリティ > 数式","유틸리티 > 수학","Утилиты > Математика","Utilitarios > Operar"],
+  ["Node","节点","ノード","노드","Нода","Nodo"],
+  ["Utilities","实用工具","ユーティリティ","유틸리티","Утилиты","Utilitarios"],
+  ["Utilities > Vector","实用工具 > 矢量","ユーティリティ > ベクトル","유틸리티 > 벡터","Утилиты > Вектор","Utilitarios > Vector"],
+  ["Layout","布局","レイアウト","레이아웃","Разметка","Organizar"],
+  ["Converter","转换器","コンバーター","컨버터","Преобразователь","Convertir"]
+]
+const nodeStyles = [
+  [0,"texture"],
+  [0,"texture"],
+  [1,"special_output"],
+  [2,"shader"],
+  [3,"input"],
+  [3,"input"],
+  [2,"shader"],
+  [3,"input"],
+  [4,"converter"],
+  [0,"texture"],
+  [4,"color"],
+  [5,"vector"],
+  [3,"input"],
+  [0,"texture"],
+  [6,"converter"],
+  [7,"closure"],
+  [7,"closure"],
+  [3,"input"],
+  [3,"input"],
+  [4,"converter"],
+  [8,"converter"],
+  [4,"converter"],
+  [9,"converter"],
+  [3,"input"],
+  [2,"shader"],
+  [5,"vector"],
+  [2,"shader"],
+  [0,"texture"],
+  [8,"converter"],
+  [6,"converter"],
+  [10,"none"],
+  [3,"input"],
+  [0,"texture"],
+  [4,"color"],
+  [3,"input"],
+  [2,"shader"],
+  [2,"shader"],
+  [0,"texture"],
+  [7,"none"],
+  [7,"output"],
+  [7,"output"],
+  [2,"shader"],
+  [2,"shader"],
+  [4,"color"],
+  [0,"texture"],
+  [0,"texture"],
+  [4,"color"],
+  [8,"converter"],
+  [3,"input"],
+  [4,"color"],
+  [1,"special_output"],
+  [3,"input"],
+  [1,"special_output"],
+  [0,"texture"],
+  [9,"converter"],
+  [9,"vector"],
+  [1,"special_output"],
+  [6,"converter"],
+  [8,"converter"],
+  [2,"shader"],
+  [6,"converter"],
+  [4,"color"],
+  [2,"shader"],
+  [9,"vector"],
+  [5,"vector"],
+  [3,"input"],
+  [3,"input"],
+  [3,"input"],
+  [2,"shader"],
+  [2,"shader"],
+  [2,"shader"],
+  [4,"color"],
+  [4,"converter"],
+  [9,"vector"],
+  [2,"shader"],
+  [3,"input"],
+  [2,"shader"],
+  [7,"none"],
+  [7,"none"],
+  [10,"none"],
+  [8,"script"],
+  [8,"converter"],
+  [4,"converter"],
+  [9,"converter"],
+  [4,"converter"],
+  [2,"shader"],
+  [0,"texture"],
+  [2,"shader"],
+  [11,"converter"],
+  [2,"shader"],
+  [3,"input"],
+  [3,"input"],
+  [2,"shader"],
+  [2,"shader"],
+  [2,"shader"],
+  [3,"input"],
+  [3,"input"],
+  [3,"input"],
+  [9,"vector"],
+  [5,"vector"],
+  [9,"vector"],
+  [9,"vector"],
+  [9,"vector"],
+  [2,"shader"],
+  [2,"shader"],
+  [3,"input"],
+  [2,"shader"],
+  [0,"texture"],
+  [0,"texture"],
+  [4,"converter"],
+  [3,"input"],
+  [1,"special_output"]
+]
+// Captured order and IDs that qualify for a favorite boost, by input language.
+// Other terms use the local name matcher below.
+const searchSamples = [
+  {
+    "m":[[60,57,96,55,54,62,64,58,100,59,53,56,14,29,19,21,33,11,25,99,4,12,34,105,110,30,26,70,103,104,106,27,45,20,22,63,102,61],[60,57,96,55,54,62,64,58,100,59,53,56,14,29,61]],
+    "mi":[[60,62,26,21,4,33,11,25,64,99,12,34,96,56,59,104,27,45,53,20,28,47,14,29,54,57,58,81,22,55,63,73,83,98,100,101,102,61],[60,62,61]],
+    "mix":[[60,62,21,4,26,20,22,61],[60,62,61]],
+    "ma":[[57,96,55,54,64,100,53,56,14,29,60,33,45,63,19,21,82,11,25,99,4,12,34,110,30,26,59,62,27,20,58,81,22,83,61],[57,96,55,54,64,100,53,56,14,29,60]],
+    "mat":[[57,100,56,14,29,54,60,53,96,82,11,25,64,99,34,59,27,45,81,55,83],[57,100,56,14,29,54,60,53]],
+    "math":[[57,100,14,29,54,60,56],[57,100,14,29,54,60]],
+    "r":[[75,79,72,54,19,71,84,73,101,76,8,10,21,33,43,46,49,82,109,64,99,39,40,5,12,17,18,23,31,34,48,66,91,110,30,56,3,24,26,35,36,42,59,62,68,70,87,89,93,94,103,104,106,9,13,27,32,37,44,45,53,0,86,107,108,1,28,29,81,22,55,63,83,98,100,102,77,78,61,88,15,16,38],[75,79,72,54,19,71,84,73,101,76,77,78]],
+    "ra":[[75,54,19,73,43,82,12,110,30,76,93,94,37,81,83,102,64,56,89,63,10,71,72,84,39,40,5,18,23,31,66,91,79,68,70,103,9,27,107,29,98,101,38,77,78,88],[75,54,19,73]],
+    "ram":[[19,110,30,10,43,82,64,75,56,76,89,93,94,27,37,54,81,63,73,83,102],[19]],
+    "ramp":[[19,94],[19]],
+    "n":[[63,64,0,1,10,21,43,46,109,11,25,99,39,4,5,7,12,17,18,23,31,34,48,51,65,66,67,75,90,91,96,97,105,110,26,68,70,76,89,93,94,103,104,27,37,107,20,47,54,58,81,22,55,73,102,38,77,15,78,16,88],[63,64,0,1,38,77,15,78,16]],
+    "no":[[63,64,0,1,107,8,10,19,21,33,43,46,49,71,72,82,84,109,39,4,5,7,12,17,18,23,31,34,48,51,65,66,67,75,90,91,96,97,105,110,68,70,93,94,104,27,20,47,54,81,102,38,77,15,78,16,61,88],[63,64,0,1,38,77,15,78,16]],
+    "noi":[[0,1,107,64,68,70,27,63,77,15,16,38,78],[0,1]],
+    "nois":[[0,1],[0,1]],
+    "noise":[[0,1],[0,1]],
+    "c":[[17,14,19,71,12,23,29,22,46,21,98,82,20,18,13,28,91,10,104,8,33,43,49,72,84,109,11,25,64,99,4,65,66,75,59,68,70,76,87,89,93,106,9,53,58,54,55,63,73,83,100,101,102,15,16,61,88],[17,14,19,71,12,23,29,22,46,21,98,82,20,18,13,28,91,10,104,8,33,43,49,72,84,109,15,16,61,88]],
+    "co":[[17,19,22,46,21,82,20,18,91,10,104,8,33,43,49,71,72,84,109,28,54,55,63,73,83,98,100,101,102,11,25,64,99,4,12,23,66,75,68,70,76,87,89,93,106,13,107,14,29,61,88,16,15],[17,19,22,46,21,82,20,18,91,10,104,8,33,43,49,71,72,84,109,61,88,16]],
+    "col":[[17,19,46,21,82,18,8,10,33,43,49,71,72,84,109,99,4,91,68,70,87,104,20,28,22,54,55,63,73,83,98,100,101,102,61,88,15,16],[17,19,46,21,82,18,8,10,33,43,49,71,72,84,109,61]],
+    "colo":[[17,19,46,21,82,18,8,10,33,43,49,71,72,84,109,61],[17,19,46,21,82,18,8,10,33,43,49,71,72,84,109,61]],
+    "color":[[17,19,46,21,82,18,8,10,33,43,49,71,72,84,109,61],[17,19,46,21,82,18,8,10,33,43,49,71,72,84,109,61]],
+    "map":[[96,55,54,64,56,45,53,14,29,57,60,100],[96,55,54,64]],
+    "l":[[51,48,49,30,79,8,10,19,21,33,43,46,71,72,82,84,109,11,25,64,99,4,7,17,18,31,66,97,105,56,35,36,42,59,68,70,87,93,103,104,106,20,28,47,14,29,54,57,60,58,81,22,55,63,73,83,98,100,101,102,61,15,16,88],[51,48,49,30,79]],
+    "li":[[51,49,59,20,28,47,14,29,54,57,60,58,81,22,55,63,73,83,98,100,101,102,8,10,19,21,33,43,46,71,72,82,84,109,11,25,64,99,4,17,18,48,97,105,30,79,35,36,42,68,70,87,93,103,104,106,61,15,16,88],[51,49]],
+    "lig":[[51,49,109,59,20,28,47,14,29,54,57,60,58,81,22,55,63,73,83,98,100,101,102,61,88],[51,49]],
+    "ligh":[[51,49],[51,49]],
+    "light":[[51,49],[51,49]],
+    "v":[[97,105,100,98,101,106,107,102,70,103,43,104,99,22,54,55,63,73,83,46,71,109,7,23,96,2,27,108,28,29,88],[97,105,100,98,101,106,107,102,70,103,43,104,99,22,54,55,63,73,83,88]],
+    "ve":[[100,98,101,102,99,22,54,55,63,73,83,46,71,109,7,23,108,29,43,11,25,64,97,105,70,103,104,106,27,107,28,88,77,78],[100,98,101,102,99,22,54,55,63,73,83]],
+    "vec":[[100,98,101,102,99,22,54,55,63,73,83,46,109,7,88],[100,98,101,102,99,22,54,55,63,73,83]],
+    "vect":[[100,98,101,102,99,22,54,55,63,73,83,88],[100,98,101,102,99,22,54,55,63,73,83]],
+    "vecto":[[100,98,101,102,99,22,54,55,63,73,83],[100,98,101,102,99,22,54,55,63,73,83]],
+    "vector":[[100,98,101,102,99,22,54,55,63,73,83],[100,98,101,102,99,22,54,55,63,73,83]],
+    "t":[[90,72,44,86,84,108,9,32,45,53,0,73,13,107,93,94,37,102,91,1,27,10,43,46,49,82,109,11,25,64,99,39,40,4,5,7,12,17,18,23,31,34,48,51,65,66,67,75,96,97,105,110,30,79,2,56,42,59,76,89,103,104,106,20,28,47,14,29,54,57,60,58,81,22,55,63,83,98,100,101,77,15,78,16,88],[90,72,44,86,84,108,9,32,45,53,0,73,13,107,93,94,37,102,91,1,27]],
+    "te":[[44,86,108,9,32,45,53,0,13,107,37,91,1,27,82,5,18,79,89,106,10,72,84,43,109,11,25,64,99,40,7,34,66,90,2,56,59,76,93,94,103,20,28,47,14,29,54,57,60,58,81,22,55,63,73,83,98,100,101,102,88,16,77,78],[44,86,108,9,32,45,53,0,13,107,37,91,1,27]],
+    "tex":[[44,86,108,9,32,45,53,0,13,107,37,91,1,27,10,56,89,106,20,28,47,14,29,54,57,60,58,81,22,55,63,73,83,98,100,101,102],[44,86,108,9,32,45,53,0,13,107,37,91,1,27]],
+    "text":[[44,86,108,9,32,45,53,0,13,107,37,91,1,27],[44,86,108,9,32,45,53,0,13,107,37,91,1,27]],
+    "textu":[[44,86,108,9,32,45,53,0,13,107,37,91,1,27],[44,86,108,9,32,45,53,0,13,107,37,91,1,27]],
+    "textur":[[44,86,108,9,32,45,53,0,13,107,37,91,1,27],[44,86,108,9,32,45,53,0,13,107,37,91,1,27]],
+    "texture":[[44,86,108,9,32,45,53,0,13,107,37,91,1,27],[44,86,108,9,32,45,53,0,13,107,37,91,1,27]],
+    "rg":[[72,71,84,10,19,43,82,64,39,40,5,18,23,31,66,75,91,110,30,79,56,68,70,76,89,93,94,103,9,27,37,107,29,54,81,63,73,83,98,101,102,38,77,78,88],[72,71,84]],
+    "rgb":[[72,71,84,10,5,18],[72,71,84]],
+    "nor":[[63,64,8,10,19,21,33,43,46,49,71,72,82,84,109,17,18,91,27,0,107,1,77,78,61,88,15,16,38],[63,64]],
+    "norm":[[63,64],[63,64]],
+    "norma":[[63,64],[63,64]],
+    "normal":[[63,64],[63,64]],
+    "cu":[[71,23,29,98,87,8,10,19,21,33,43,46,49,72,82,84,109,11,25,64,99,4,12,17,18,66,75,91,68,70,76,89,93,104,106,13,20,28,14,22,54,55,63,73,83,100,101,102,61,15,16,88],[71,23,29,98]],
+    "cur":[[71,23,29,98,99,4,91,87,13,22,54,55,63,73,83,100,101,102],[71,23,29,98]],
+    "curv":[[71,23,29,98],[71,23,29,98]],
+    "curve":[[71,23,29,98],[71,23,29,98]],
+    "s":[[3,62,86,58,84,83,87,82,106,81,43,89,24,26,35,36,42,59,68,70,76,93,94,103,104,10,71,11,25,64,99,4,23,31,75,44,0,1,20,28,47,14,29,54,57,60,22,55,63,73,98,100,101,102,88,15,16],[3,62,86,58,84,83,87,82,106,81,43,89,24,26,35,36,42,59,68,70,76,93,94,103,104,88]],
+    "sh":[[3,62,84,24,26,35,36,42,59,68,70,76,87,89,93,94,103,104,106,43,82,11,25,64,99,4,31,86,28,58,81,83,102,15,16,88],[3,62,84,24,26,35,36,42,59,68,70,76,87,89,93,94,103,104,106]],
+    "sha":[[3,62,84,24,26,35,36,42,59,68,70,76,87,89,93,94,103,104,106,82,11,25,64,99,81,83],[3,62,84,24,26,35,36,42,59,68,70,76,87,89,93,94,103,104,106]],
+    "shad":[[3,62,84,24,26,35,36,42,59,68,70,76,87,89,93,94,103,104,106],[3,62,84,24,26,35,36,42,59,68,70,76,87,89,93,94,103,104,106]],
+    "shade":[[3,62,84,24,26,35,36,42,59,68,70,76,87,89,93,94,103,104,106],[3,62,84,24,26,35,36,42,59,68,70,76,87,89,93,94,103,104,106]],
+    "shader":[[3,62,84,24,26,35,36,42,59,68,70,76,87,89,93,94,103,104,106],[3,62,84,24,26,35,36,42,59,68,70,76,87,89,93,94,103,104,106]],
+    "a":[[5,2,3,18,4,103,8,10,19,33,43,49,82,84,109,11,25,64,99,12,48,51,66,75,90,91,96,97,110,30,79,56,24,26,35,36,42,59,62,68,70,76,87,89,93,94,104,106,32,37,45,53,108,28,14,29,54,57,60,81,55,63,73,83,100,101,102,77,61,78,88],[5,2,3,18,4,103]],
+    "ad":[[3,84,24,26,35,36,42,59,62,68,70,76,87,89,93,94,103,104,106,37,73,8,10,19,33,43,49,82,109,11,25,64,99,4,5,12,18,48,51,66,75,90,91,97,110,30,79,2,56,32,45,53,108,28,14,29,54,57,60,81,55,83,100,101,102,61,88],[3]],
+    "add":[[3,84,24,26,35,36,42,59,62,68,70,76,87,89,93,94,103,104,106,37,73],[3]]
+  },
+  {
+    "z":[[97,22,83,88],[97]],
+    "za":[[12,83,82,81],[]],
+    "zao":[[0],[0]],
+    "zaob":[[0],[0]],
+    "zaobo":[[0,1],[0]],
+    "噪":[[0,1],[0]],
+    "噪波":[[0,1],[0]],
+    "y":[[75,79,34,8,36,86,22,48,83,30,61,88],[]],
+    "ys":[[17,55,57,75,79,26,36,48,30],[17,55,57]],
+    "ysj":[[19],[]],
+    "ysjb":[[19],[19]]
+  },
+  {
+    "の":[[63,64,0,72,84,49,1,107,88],[63,64,0]],
+    "のい":[[0,1,107,72,84,49,64,63,88],[0]],
+    "のいず":[[0,1,107],[0]],
+    "ノ":[[63,64,0,72,84,49,1,107,88],[63,64,0]],
+    "ノイ":[[0,1,107,72,84,49,64,63,88],[0]],
+    "ノイズ":[[0,1,107],[0]],
+    "ミ":[[60,62,61,88],[60,61]],
+    "ミッ":[[60,61,62],[60,61]],
+    "ミック":[[60,61,62],[60,61]],
+    "ミックス":[[60,61,62],[60,61]]
+  },
+  {
+    "ㄴ":[[],[]],
+    "ㄴㅇ":[[0,1],[0,1]],
+    "ㄴㅇㅈ":[[0,1],[0,1]],
+    "노":[[63,64,0,1,107],[63,64,0,1]],
+    "노이":[[0,1,107,64,63],[0,1]],
+    "노이즈":[[0,1],[0,1]],
+    "노ㅇ":[[0,1,63,64],[0,1]]
+  },
+  {
+    "ш":[[84,0,3,62,1,35,36,24,26,104,59,87,103,89,76,68,70,94,93,106,42,60,61],[84,0,3,62,1,35,36,24,26,104,59,87,103,89,76,68,70,94,93,106,42]],
+    "шу":[[0,1,42,60,84,35,36,24,26,104,59,87,103,89,76,68,70,94,93,106,3,62,61],[0,1]],
+    "шум":[[0,1],[0,1]],
+    "ц":[[17,18,82,46,21,72,71,33,19,109,49,8,43,84,10,23,67,66,65,105,36,104,68,70],[17,18,82,46,21,72,71,33,19,109,49,8,43,84,10]],
+    "цв":[[17,18,82,46,21,72,71,33,19,109,49,8,43,84,10,20,36,96,5,48,34,12,97,23,67,66,65,105,110,4,75,51,90,91,7,31,2,56,104,68,70,15,16],[17,18,82,46,21,72,71,33,19,109,49,8,43,84,10]],
+    "цве":[[17,18,82,46,21,72,71,33,19,109,49,8,43,84,10,36,104],[17,18,82,46,21,72,71,33,19,109,49,8,43,84,10]],
+    "цвет":[[17,18,82,46,21,72,71,33,19,109,49,8,43,84,10,104],[17,18,82,46,21,72,71,33,19,109,49,8,43,84,10]],
+    "о":[[55,14,87,72,67,103,27,23,106,20,4,66,105,104,54,65,70,96,5,18,48,34,12,97,110,75,51,90,91,7,31,17,2,56,39,40,99,11,64,107,32,1,108,45,100,98,101,22,63,102,73,83,47,109,46,21,8,43,10,89,76,94,93,3,15,77,16,78,61,88],[55,14,87,72,67,103,27,23,106,20,4,66,105,104,54,65,70]],
+    "об":[[103,106,20,105,104,65,70,45,55,54,102,22,21,34,23,67,66,4,91,39,40,99,11,64,107,32,1,108,27,100,98,63,14,47,72,109,46,8,43,10,87,89,76,94,93,3,77,78],[103,106,20,105,104,65,70]],
+    "объ":[[103,106,20,105,104,65,70,45,22,55,54,102,21],[103,106,20,105,104,65,70]],
+    "объе":[[103,106,20,105,104,65,70],[103,106,20,105,104,65,70]],
+    "объем":[[103,106,105,104,70,65,20],[103,106,105,104,70]]
+  },
+  {
+    "r":[[75,79,72,54,19,71,84,73,101,76,8,10,21,33,43,46,49,82,109,64,99,39,40,5,12,17,18,23,31,34,48,66,91,110,30,56,3,24,26,35,36,42,59,62,68,70,87,89,93,94,103,104,106,9,13,27,32,37,44,45,53,0,86,107,108,1,28,29,81,22,55,63,83,98,100,102,77,78,61,88,15,16,38,11,51,7,65,67,105,96,4,90,97,20,58,14,60,57,47],[75,79,72,54,19,71,84,73,101,76,36,0,1,77,78,11,51]],
+    "ru":[[0,1,39,40,10,8,71,46,72,19,82,84,43,99,64,11,5,18,7,17,91,12,110,31,34,48,23,65,66,67,105,96,4,75,90,51,97,30,79,56,103,24,87,59,68,36,76,93,94,35,104,106,26,42,62,3,89,70,86,13,32,37,44,45,27,9,53,108,107,20,28,58,29,14,54,60,57,81,47,22,98,55,63,100,73,101,83,102,38,88,15,77,16,78],[0,1]],
+    "rui":[[0,1,46,43,11,91,110,66,39,40,79,103,106,37,73,38,88],[0,1]],
+    "ruid":[[0,1],[0,1]],
+    "ruido":[[0,1],[0,1]],
+    "m":[[60,57,96,55,54,62,64,58,100,59,53,56,14,29,19,21,33,11,25,99,4,12,34,105,110,30,26,70,103,104,106,27,45,20,22,63,102,61,49,84,23,65,66,67,24,87,68,36,76,93,94,35,42,3,89,13,88],[60,57,96,55,54,62,64,58,100,59,53,56,14,29,30,61]],
+    "me":[[58,59,11,25,64,99,12,34,105,110,30,70,103,104,106,27,21,33,109,4,7,96,56,26,62,45,53,20,14,29,54,57,60,22,55,63,100,77,61,78,88,13,49,19,84,23,65,66,67,24,87,68,36,76,93,94,35,42,3,89,81,47,73,102],[58,59,62,60,61]],
+    "mez":[[60,62,49,25,99,64,11,34,103,59,104,106,13,58,61,12,27,88],[60,62,61]],
+    "mezc":[[60,62,61],[60,62,61]],
+    "mezcl":[[60,62,61],[60,62,61]],
+    "mezcla":[[60,62,61],[60,62,61]],
+    "mezclar":[[60,62,61],[60,62,61]],
+    "c":[[17,14,19,71,12,23,29,22,46,21,98,82,20,18,13,28,91,10,104,8,33,43,49,72,84,109,11,25,64,99,4,65,66,75,59,68,70,76,87,89,93,106,9,53,58,54,55,63,73,83,100,101,102,15,16,61,88,86,48,110,67,105,51,30,103,36,42,62,1,60,77,78],[17,14,19,71,12,23,29,22,46,21,98,82,20,18,13,28,91,10,104,8,33,43,49,72,84,109,15,16,61,88,86,48]],
+    "co":[[17,19,22,46,21,82,20,18,91,10,104,8,33,43,49,71,72,84,109,28,54,55,63,73,83,98,100,101,102,11,25,64,99,4,12,23,66,75,68,70,76,87,89,93,106,13,107,14,29,61,88,16,15,30,59,42,1,65,67,105,51,103,110,48,36,62,86,58,60,77,78],[17,19,22,46,21,82,20,18,91,10,104,8,33,43,49,71,72,84,109,61,88,16]],
+    "col":[[17,19,46,21,82,18,8,10,33,43,49,71,72,84,109,99,4,91,68,70,87,104,20,28,22,54,55,63,73,83,98,100,101,102,61,88,15,16,23,65,66,67,105,51,103,86,77,78],[17,19,46,21,82,18,8,10,33,43,49,71,72,84,109,61]],
+    "colo":[[17,19,46,21,82,18,8,10,33,43,49,71,72,84,109,61,86],[17,19,46,21,82,18,8,10,33,43,49,71,72,84,109,61]],
+    "n":[[63,64,0,1,10,21,43,46,109,11,25,99,39,4,5,7,12,17,18,23,31,34,48,51,65,66,67,75,90,91,96,97,105,110,26,68,70,76,89,93,94,103,104,27,37,107,20,47,54,58,81,22,55,73,102,38,77,15,78,16,88,8,49,82,30,79,106,45,108,83,61],[63,64,0,1,38,77,15,78,16,8]],
+    "no":[[63,64,0,1,107,8,10,19,21,33,43,46,49,71,72,82,84,109,39,4,5,7,12,17,18,23,31,34,48,51,65,66,67,75,90,91,96,97,105,110,68,70,93,94,104,27,20,47,54,81,102,38,77,15,78,16,61,88,25,99,11,30,79,89,37,108,58,22],[63,64,0,1,38,77,15,78,16]],
+    "noi":[[0,1,107,64,68,70,27,63,77,15,16,38,78,109,48,23,65,66,67,105,89,61,88],[0,1]],
+    "ma":[[57,96,55,54,64,100,53,56,14,29,60,33,45,63,19,21,82,11,25,99,4,12,34,110,30,26,59,62,27,20,58,81,22,83,61,102,72,2,49,84,5,18,7,17,91,31,48,23,65,66,67,105,75,90,51,97,39,103,24,87,68,36,76,93,94,35,104,106,42,3,89,70,13,15,77,88],[57,96,55,54,64,100,53,56,14,29,60,30]],
+    "map":[[96,55,54,64,56,45,53,14,29,57,60,100,19,12,23,65,66,67,105,30,27,102],[96,55,54,64]],
+    "mi":[[60,62,26,21,4,33,11,25,64,99,12,34,96,56,59,104,27,45,53,20,28,47,14,29,54,57,58,81,22,55,63,73,83,98,100,101,102,61,49,19,84,23,65,66,67,105,30,79,103,24,87,68,36,76,93,94,35,106,42,3,89,70,13,88,77,78],[60,62,61]],
+    "mix":[[60,62,21,4,26,20,22,61,11,14,25,64,49,89,58,99,88],[60,62,61]],
+    "mat":[[57,100,56,14,29,54,60,53,96,82,11,25,64,99,34,59,27,45,81,55,83,12,23,65,66,67,105,30,103,104,106,102],[57,100,56,14,29,54,60,53]],
+    "l":[[51,48,49,30,79,8,10,19,21,33,43,46,71,72,82,84,109,11,25,64,99,4,7,17,18,31,66,97,105,56,35,36,42,59,68,70,87,93,103,104,106,20,28,47,14,29,54,57,60,58,81,22,55,63,73,83,98,100,101,102,61,15,16,88,9,40,2,62,89,86,1,78],[51,48,49,30,79,109,14,9]],
+    "li":[[51,49,59,20,28,47,14,29,54,57,60,58,81,22,55,63,73,83,98,100,101,102,8,10,19,21,33,43,46,71,72,82,84,109,11,25,64,99,4,17,18,48,97,105,30,79,35,36,42,68,70,87,93,103,104,106,61,15,16,88,40,56,2,7,66,26,62,89,9,1,78,77],[51,49,14]],
+    "lig":[[51,49,109,59,20,28,47,14,29,54,57,60,58,81,22,55,63,73,83,98,100,101,102,61,88,11,56,79,2,40,16,78],[51,49]],
+    "v":[[97,105,100,98,101,106,107,102,70,103,43,104,99,22,54,55,63,73,83,46,71,109,7,23,96,2,27,108,28,29,88,35,72,84,11,36,76],[97,105,100,98,101,106,107,102,70,103,43,104,99,22,54,55,63,73,83,29,88,35]],
+    "ve":[[100,98,101,102,99,22,54,55,63,73,83,46,71,109,7,23,108,29,43,11,25,64,97,105,70,103,104,106,27,107,28,88,77,78,35,20,81,47],[100,98,101,102,99,22,54,55,63,73,83]],
+    "vect":[[100,98,101,102,99,22,54,55,63,73,83,88,46],[100,98,101,102,99,22,54,55,63,73,83]],
+    "t":[[90,72,44,86,84,108,9,32,45,53,0,73,13,107,93,94,37,102,91,1,27,10,43,46,49,82,109,11,25,64,99,39,40,4,5,7,12,17,18,23,31,34,48,51,65,66,67,75,96,97,105,110,30,79,2,56,42,59,76,89,103,104,106,20,28,47,14,29,54,57,60,58,81,22,55,63,83,98,100,101,77,15,78,16,88,68,36,70,61],[90,72,44,86,84,108,9,32,45,53,0,73,13,107,93,94,37,102,91,1,27,43,51,89]],
+    "te":[[44,86,108,9,32,45,53,0,13,107,37,91,1,27,82,5,18,79,89,106,10,72,84,43,109,11,25,64,99,40,7,34,66,90,2,56,59,76,93,94,103,20,28,47,14,29,54,57,60,58,81,22,55,63,73,83,98,100,101,102,88,16,77,78,104,46,17,12,110,31,48,23,65,67,105,96,4,75,51,97,39,36,61,15],[44,86,108,9,32,45,53,0,13,107,37,91,1,27]],
+    "rg":[[72,71,84,10,19,43,82,64,39,40,5,18,23,31,66,75,91,110,30,79,56,68,70,76,89,93,94,103,9,27,37,107,29,54,81,63,73,83,98,101,102,38,77,78,88,8,46,99,11,7,17,12,34,48,65,67,105,96,4,90,51,97,24,87,59,36,35,104,106,26,42,62,3,0,1,20,28,58,14,60,57,47,22,55,100,15],[72,71,84]],
+    "rgb":[[72,71,84,10,5,18,79,30],[72,71,84]],
+    "nor":[[63,64,8,10,19,21,33,43,46,49,71,72,82,84,109,17,18,91,27,0,107,1,77,78,61,88,15,16,38,5,7,12,110,31,34,48,23,65,66,67,105,96,4,75,90,51,97,39,58],[63,64]],
+    "norm":[[63,64,23,65,66,67,105,27],[63,64]],
+    "norma":[[63,64,23,65,66,67,105],[63,64]],
+    "normal":[[63,64,23,65,66,67,105],[63,64]],
+    "cu":[[71,23,29,98,87,8,10,19,21,33,43,46,49,72,82,84,109,11,25,64,99,4,12,17,18,66,75,91,68,70,76,89,93,104,106,13,20,28,14,22,54,55,63,73,83,100,101,102,61,15,16,88,110,48,65,67,105,51,103,36,62,86,58,60,78,77],[71,23,29,98,8]],
+    "cur":[[71,23,29,98,99,4,91,87,13,22,54,55,63,73,83,100,101,102,8,110,66,75,51,62,28,60,61,16,15],[71,23,29,98]],
+    "curv":[[71,23,29,98,8,110],[71,23,29,98]],
+    "ra":[[75,54,19,73,43,82,12,110,30,76,93,94,37,81,83,102,64,56,89,63,10,71,72,84,39,40,5,18,23,31,66,91,79,68,70,103,9,27,107,29,98,101,38,77,78,88,51,7,17,34,48,65,67,105,96,4,90,97,86,13,32,44,45,53,108,0,1,2,24,87,59,36,35,104,106,26,42,62,3,8,33,46,25,99,11,20,28,58,14,60,57,47,22,55,100,16,15],[75,54,19,73,72,51]],
+    "ram":[[19,110,30,10,43,82,64,75,56,76,89,93,94,27,37,54,81,63,73,83,102,58,71,84,25,99,11,5,18,7,17,91,12,31,34,48,23,65,66,67,105,96,4,90,51,97,39,79,103,24,87,59,68,36,35,104,106,26,42,62,3,70,29,98,15,77,88],[19]],
+    "ramp":[[19,94,58],[19]],
+    "s":[[3,62,86,58,84,83,87,82,106,81,43,89,24,26,35,36,42,59,68,70,76,93,94,103,104,10,71,11,25,64,99,4,23,31,75,44,0,1,20,28,47,14,29,54,57,60,22,55,63,73,98,100,101,102,88,15,16,2,40,56,72,7,91,12,110,66,67,39,9,108,78],[3,62,86,58,84,83,87,82,106,81,43,89,24,26,35,36,42,59,68,70,76,93,94,103,104,88,16,2,40,56,78]],
+    "sh":[[3,62,84,24,26,35,36,42,59,68,70,76,87,89,93,94,103,104,106,43,82,11,25,64,99,4,31,86,28,58,81,83,102,15,16,88,10,72,7,110,40,56,2,78],[3,62,84,24,26,35,36,42,59,68,70,76,87,89,93,94,103,104,106]],
+    "sha":[[3,62,84,24,26,35,36,42,59,68,70,76,87,89,93,94,103,104,106,82,11,25,64,99,81,83,7,28,16,15],[3,62,84,24,26,35,36,42,59,68,70,76,87,89,93,94,103,104,106]],
+    "a":[[5,2,3,18,4,103,8,10,19,33,43,49,82,84,109,11,25,64,99,12,48,51,66,75,90,91,96,97,110,30,79,56,24,26,35,36,42,59,62,68,70,76,87,89,93,94,104,106,32,37,45,53,108,28,14,29,54,57,60,81,55,63,73,83,100,101,102,77,61,78,88,72,21,71,7,17,31,34,23,65,67,105,39,40,86,13,44,27,9,0,1,107,20,58,47,22,98,16,15],[5,2,3,18,4,103,84,72]],
+    "ad":[[3,84,24,26,35,36,42,59,62,68,70,76,87,89,93,94,103,104,106,37,73,8,10,19,33,43,49,82,109,11,25,64,99,4,5,12,18,48,51,66,75,90,91,97,110,30,79,2,56,32,45,53,108,28,14,29,54,57,60,81,55,83,100,101,102,61,88,7,17,31,34,23,65,67,105,96,39,9,72,40,13,27,1,20,58,47,22,98,63,15,77,16,78],[3,18]],
+    "add":[[3,84,24,26,35,36,42,59,62,68,70,76,87,89,93,94,103,104,106,37,73,56,9,2,40,39,91,16,78],[3]]
+  },
+]
 
 // The demo uses local labels only. English is always available. A second
 // locale adds its own names and input forms without changing the site language.
 const modes = [
-  {id:'en', terms:['noise','mix','math','ramp']},
-  {id:'zh', terms:['zaobo','噪波','ysjb','noise']},
+  {id:'en', terms:['noise','color','mix','math','ramp']},
+  {id:'zh', terms:['zaobo','噪波','ysjb','noise','color']},
   {id:'ja', terms:['のいず','ノイズ','ミックス','noise']},
   {id:'ko', terms:['ㄴㅇㅈ','노이즈','노ㅇ','noise']},
   {id:'ru', terms:['шум','цвет','объем','noise']},
@@ -488,7 +782,7 @@ const demoList = $('#demo-list')
 const clearSearch = $('#clear-search')
 const demoToggle = $('#demo-toggle')
 const choices = [...sample.querySelectorAll('[data-locale]')]
-const shortcuts = $('.examples')
+const examples = $('.examples')
 const trace = document.createElement('span')
 trace.className = 'typing'
 trace.setAttribute('aria-hidden','true')
@@ -512,140 +806,474 @@ function searchForms(names,mode) {
   return forms
 }
 const indexByMode = modes.map((_,i)=>nodeNames.map(row=>searchForms(row,i)))
-let mode=1
+const popup=$('.finder')
+const demoMenu=$('.result-menu')
+const demoNote=$('#demo-status')
+const moreRows=$('.more-rows')
+const nodeId=name=>nodeNames.findIndex(n=>n[0]===name)
+const demoFavorites=new Set()
+const quickNodes=['Mapping','Principled BSDF'].map(nodeId)
+let mode=chinese()?1:0
 let playing=!reduced.matches && !navigator.connection?.saveData
-let visible=false, timer=0, step=0
-function drawMatches() {
-  const value=demoInput.value
-  const language=modes[mode].id
-  const query=normalizeTerm(value,language)
+let visible=false, timer=0, cue=0, restart=false
+let menuRow=null, selectedRow=null, demoFavorite=null, dragging=null
+const inFavorites=id=>id===demoFavorite || demoFavorites.has(id)
+const isQuickList=()=>!demoInput.value.trim()
+
+function matchingNodes(value,languageIndex,isFavorite) {
+  const language=modes[languageIndex].id
+  const key=value.trim().toLowerCase()
+  const query=normalizeTerm(key,language)
+  const sampleFor=id=>Object.hasOwn(searchSamples[id],key) && searchSamples[id][key]
+  const reference=sampleFor(languageIndex) || sampleFor(0)
+  if (reference) {
+    const [order,strong]=reference
+    const boost=id=>isFavorite(id) && strong.includes(id)
+    return order.slice().sort((a,b)=>Number(boost(b))-Number(boost(a)))
+  }
+  if (!query) return []
   const needles=language==='ko' ? [query,query.normalize('NFD')] : [query]
   const matches=[]
-  indexByMode[mode].forEach((forms,index)=>{
+  indexByMode[languageIndex].forEach((forms,id)=>{
     let rank=Infinity
     for (const term of forms) for (const q of needles) {
-      if (!q) rank=0
-      else if (term===q) rank=0
+      if (term===q) rank=0
       else if (term.startsWith(q)) rank=Math.min(rank,1)
       else if (term.includes(q)) rank=Math.min(rank,2)
     }
-    if (rank!==Infinity) matches.push({index,rank})
+    if (rank===Infinity) return
+    const words=[nodeNames[id][0],nodeNames[id][languageIndex]].join(' ').split(/\s+/)
+    const strong=rank<2 || words.some(word=>normalizeTerm(word,language).startsWith(query))
+    matches.push({id,rank,boost:strong && isFavorite(id)})
   })
-  matches.sort((a,b)=>a.rank-b.rank)
-  const rows=matches.map(({index})=>{
-    const row=document.createElement('li')
-    const names=nodeNames[index]
-    const english=document.createElement('span')
-    english.lang='en-US'
-    english.textContent=names[0]
-    row.append(english)
-    if (mode && names[mode]!==names[0]) {
-      const local=document.createElement('span')
-      local.lang=choices[mode].lang
-      local.textContent=names[mode]
-      row.append(local)
-    }
-    return row
-  })
-  if (!rows.length) {
-    const empty=document.createElement('li')
-    empty.className='empty'
-    empty.textContent=tr('No match in this sample. Try “noise”.','这组示例里没找到，试试「noise」。')
-    rows.push(empty)
-  }
-  demoList.replaceChildren(...rows)
-  demoList.scrollTop=0
-  trace.textContent=value
-  clearSearch.hidden=!value
-  for (const key of shortcuts.children) key.setAttribute('aria-pressed',String(key.textContent===value))
+  matches.sort((a,b)=>Number(b.boost)-Number(a.boost) || a.rank-b.rank)
+  return matches.map(item=>item.id)
 }
-function toggleLabels() {
+
+function note(text) {
+  if (!text && isQuickList()) text=quickNodes.length ?
+    tr('Shortcuts appear before you type. Drag the handles to reorder.','还没输入时就能看到快捷节点。拖动右侧的横线可以排序。') :
+    tr('Search for a node, then choose Add Shortcut.','搜到节点后，点一下它，选「添加快捷节点」。')
+  if (!text) text=tr('Click or tap a result to try favorites.','点一下搜索结果，试试收藏。')
+  if (demoNote.textContent!==text) demoNote.textContent=text
+}
+function demoLabels() {
   sample.classList.toggle('playing',playing)
   demoToggle.querySelector('span').textContent=playing ? tr('Pause demo','暂停演示') : tr('Play demo','播放演示')
-  demoList.setAttribute('aria-live',playing?'off':'polite')
+  demoNote.setAttribute('aria-live',playing?'off':'polite')
 }
 function takeOver() {
   clearTimeout(timer)
-  if (!playing) return
-  playing=false
-  toggleLabels()
+  restart=true
+  if (playing) {
+    playing=false
+    demoLabels()
+  }
+  demoMenu.querySelector('.suggested')?.classList.remove('suggested')
 }
 function chooseLanguage(i) {
   mode=i
   choices.forEach((item,n)=>item.setAttribute('aria-pressed',String(n===mode)))
-  shortcuts.replaceChildren(...modes[mode].terms.map(word=>{
+  examples.replaceChildren(...modes[mode].terms.map(word=>{
     const button=document.createElement('button')
     button.type='button'
     button.textContent=word
-    button.onclick=()=>{
-      takeOver()
-      demoInput.value=word
-      drawMatches()
-    }
+    button.onclick=()=>{takeOver();searchFor(word)}
     return button
   }))
-  demoInput.placeholder=mode===1 ? tr('Node name or pinyin','输入节点名称或拼音') : tr('Type a node name','输入节点名称')
+  demoInput.placeholder=tr('Search nodes...','搜索节点...')
 }
+function selectRow(row) {
+  selectedRow?.classList.remove('active')
+  selectedRow=row
+  row?.classList.add('active')
+}
+function closeActions(restore=false) {
+  if (!menuRow) return
+  const row=menuRow
+  menuRow=null
+  row.setAttribute('aria-expanded','false')
+  popup.classList.remove('choosing')
+  demoMenu.hidden=true
+  if (restore) {row.focus({preventScroll:true});note()}
+}
+function openActions(row,automatic=false) {
+  const id=Number(row.dataset.id)
+  const quick=isQuickList()
+  closeActions()
+  selectRow(row)
+  menuRow=row
+  row.setAttribute('aria-expanded','true')
+  popup.classList.add('choosing')
+  for (const button of demoMenu.children) {
+    const action=button.dataset.action
+    button.hidden=quick ? action!=='remove' : action==='remove'
+    button.disabled=(action==='favorite' && inFavorites(id)) ||
+      (action==='unfavorite' && !inFavorites(id)) ||
+      (action==='shortcut' && quickNodes.includes(id))
+    button.classList.toggle('suggested',automatic && action==='favorite')
+  }
+  demoMenu.hidden=false
+  const box=$('.demo-stage').getBoundingClientRect()
+  const y=row.getBoundingClientRect().top-box.top
+  demoMenu.style.top=Math.max(0,Math.min(y,box.height-demoMenu.offsetHeight))+'px'
+  if (!automatic) {
+    note(row.title)
+    demoMenu.querySelector('button:not([hidden]):enabled')?.focus({preventScroll:true})
+  }
+}
+function rowFor(id,quick) {
+  const item=document.createElement('li')
+  const row=document.createElement('button')
+  row.type='button'
+  row.className='node-row'
+  row.dataset.id=id
+  row.setAttribute('aria-expanded','false')
+  const [path,type]=nodeStyles[id]
+  row.dataset.type=type
+  const names=nodeNames[id]
+  const pathLang=mode===1 && !chinese()?0:mode
+  const category=nodePaths[path][pathLang]
+  const pathTag=document.createElement('span')
+  pathTag.className='node-path'
+  pathTag.lang=choices[pathLang].lang
+  const label=document.createElement('span')
+  label.textContent=category.replaceAll(' > ',' \u25b8 ')
+  pathTag.append(label)
+  const result=document.createElement('span')
+  result.className='node-result'
+  const title=document.createElement('span')
+  title.className='node-title'
+  const english=document.createElement('span')
+  english.lang='en-US'
+  english.textContent=names[0]
+  title.append(english)
+  if (mode && names[mode]!==names[0]) {
+    const local=document.createElement('span')
+    local.lang=choices[mode].lang
+    const divider=document.createElement('i')
+    divider.textContent=' / '
+    local.append(divider,names[mode])
+    title.append(local)
+  }
+  result.append(title)
+  row.append(pathTag,result)
+  if (quick) {
+    const grip=document.createElement('span')
+    grip.className='grip'
+    grip.title=tr('Drag to reorder or use Alt + ↑ / ↓','拖动排序，或按 Alt + ↑ / ↓')
+    result.append(grip)
+  }
+  const favorite=inFavorites(id)
+  row.classList.toggle('favorite',favorite)
+  row.title=category+' \u25b8 '+title.textContent+(favorite?tr(' · Favorite',' · 已收藏'):'')
+  row.setAttribute('aria-label',row.title)
+  item.append(row)
+  return item
+}
+function markMore() {
+  moreRows.hidden=demoList.scrollHeight<=demoList.clientHeight+1
+  moreRows.classList.toggle('last',demoList.scrollTop+demoList.clientHeight>=demoList.scrollHeight-1)
+}
+function drawMatches({animate=false,focused=null}={}) {
+  closeActions()
+  const previous=new Map()
+  if (animate && !reduced.matches) {
+    for (const row of demoList.querySelectorAll('.node-row')) previous.set(row.dataset.id,row.getBoundingClientRect().top)
+  }
+  const value=demoInput.value
+  const quick=isQuickList()
+  const ids=quick ? quickNodes : matchingNodes(value,mode,inFavorites)
+  demoList.replaceChildren(...ids.map(id=>rowFor(id,quick)))
+  if (!ids.length && !quick) {
+    const empty=document.createElement('li')
+    empty.className='empty'
+    empty.textContent=tr('No results. Try “noise”.','没搜到，试试「noise」。')
+    demoList.append(empty)
+  }
+  demoList.scrollTop=0
+  const target=demoList.querySelector('[data-id="'+focused+'"]')
+  selectRow(target || (quick?null:demoList.querySelector('.node-row')))
+  if (target) {
+    const bottom=target.getBoundingClientRect().bottom-demoList.getBoundingClientRect().bottom
+    if (bottom>0) demoList.scrollTop=bottom+3
+    target.focus({preventScroll:true})
+  }
+  if (previous.size) {
+    const height=demoList.clientHeight
+    for (const row of demoList.querySelectorAll('.node-row')) {
+      const delta=previous.get(row.dataset.id)-row.getBoundingClientRect().top
+      if (delta && row.animate && row.offsetTop<=demoList.scrollTop+height+demoList.offsetTop) {
+        row.animate([{transform:'translateY('+Math.min(height,Math.max(-height,delta))+'px)'},{transform:'none'}],
+          {duration:360,easing:'cubic-bezier(.22,.72,.26,1)'})
+      }
+    }
+  }
+  trace.textContent=value
+  clearSearch.hidden=!value
+  for (const key of examples.children) key.setAttribute('aria-pressed',String(key.textContent===value))
+  markMore()
+  note()
+}
+function searchFor(word) {
+  demoFavorite=null
+  demoInput.value=word
+  drawMatches()
+}
+function applyAction(action,automatic=false) {
+  if (!menuRow) return
+  const id=Number(menuRow.dataset.id)
+  const name=nodeNames[id][chinese()?1:0]
+  const oldRank=Array.from(demoList.children).indexOf(menuRow.parentElement)
+  let status
+  if (action==='favorite') {
+    if (automatic) demoFavorite=id
+    else demoFavorites.add(id)
+  } else if (action==='unfavorite') {
+    if (demoFavorite===id) demoFavorite=null
+    demoFavorites.delete(id)
+    status=tr(name+' removed from favorites.','已取消收藏「'+name+'」。')
+  } else if (action==='shortcut') {
+    if (!quickNodes.includes(id)) quickNodes.push(id)
+    status=tr('Shortcut added. Clear the search to see it.','已添加快捷节点。清空搜索框就能看到它。')
+  } else if (action==='remove') {
+    quickNodes.splice(quickNodes.indexOf(id),1)
+    status=tr(name+' removed from shortcuts.','已从快捷节点中移除「'+name+'」。')
+  }
+  drawMatches({animate:true,focused:automatic?null:id})
+  if (action==='favorite') {
+    const rank=Array.from(demoList.querySelectorAll('.node-row')).findIndex(row=>Number(row.dataset.id)===id)
+    if (rank<oldRank) {
+      status=tr('Favorited '+name+'. It moved up to #'+(rank+1)+'.','收藏后，「'+name+'」排到了第 '+(rank+1)+' 位。')
+    } else {
+      status=tr('Saved. Favorites move up on close matches.','已收藏。和搜索词匹配度高时，它会优先显示。')
+    }
+  }
+  if (!automatic && action==='remove') demoInput.focus({preventScroll:true})
+  note(status)
+}
+
+// A scripted favorite is discarded at the next search. Visitor actions stay
+// in this page only, and are never reset or changed by the animation.
+const demoCues=[]
+function typeExample(locale,word) {
+  for (let i=1;i<=word.length;i++) {
+    demoCues.push(()=>{
+      if (i===1) chooseLanguage(locale)
+      searchFor(word.slice(0,i))
+      return i===word.length ? 1950 : 165
+    })
+  }
+}
+demoCues.push(()=>{
+  chooseLanguage(chinese()?1:0)
+  searchFor('color')
+  note(tr('The colors show each node’s type.','节点前面的颜色代表它的类型。'))
+  return 2100
+})
+demoCues.push(()=>{
+  const second=demoList.querySelector('li:nth-child(2) .node-row')
+  if (second && !inFavorites(Number(second.dataset.id))) {
+    selectRow(second)
+    note(tr('Choose Add Favorite on the second result.','点第二项，选「添加收藏」。'))
+    return 700
+  }
+  return 0
+})
+demoCues.push(()=>{
+  if (selectedRow && !inFavorites(Number(selectedRow.dataset.id))) {
+    openActions(selectedRow,true)
+    return 1550
+  }
+  return 0
+})
+demoCues.push(()=>{applyAction('favorite',true);return 2700})
+typeExample(0,'noise')
+typeExample(1,'zaobo')
+typeExample(2,'のいず')
+typeExample(3,'ㄴㅇㅈ')
+typeExample(4,'шум')
+typeExample(5,'ruido')
 function tick() {
   if (!playing || !visible || document.hidden) return
-  let word=modes[mode].terms[0]
-  if (step===word.length) {
-    chooseLanguage((mode+1)%modes.length)
-    word=modes[mode].terms[0]
-    step=0
-  }
-  demoInput.value=word.slice(0,++step)
-  drawMatches()
-  timer=setTimeout(tick,step===word.length?2850:185)
+  const wait=demoCues[cue]()
+  cue=(cue+1)%demoCues.length
+  timer=setTimeout(tick,wait)
 }
 function syncDemo() {
   clearTimeout(timer)
-  if (playing && visible && !document.hidden) timer=setTimeout(tick,step?900:350)
+  if (playing && visible && !document.hidden) timer=setTimeout(tick,cue?1100:300)
 }
 demoToggle.onclick=()=>{
-  if (playing) return takeOver()
-  playing=true
-  step=0
-  toggleLabels()
+  playing=!playing
+  if (playing && restart) {
+    closeActions()
+    cue=0
+    restart=false
+  }
+  demoLabels()
   syncDemo()
 }
 choices.forEach((item,i)=>item.onclick=()=>{
   takeOver()
   chooseLanguage(i)
-  demoInput.value=modes[i].terms[0]
-  drawMatches()
+  searchFor(modes[i].terms[0])
 })
-demoInput.addEventListener('focus',()=>{ takeOver();demoInput.select() })
-demoInput.addEventListener('input',event=>{takeOver();if(!event.isComposing)drawMatches()})
-demoInput.addEventListener('compositionend',drawMatches)
+const paints=[...sample.querySelectorAll('[data-paint]')]
+paints.forEach(button=>button.onclick=()=>{
+  takeOver()
+  popup.classList.toggle('line-mode',button.dataset.paint==='line')
+  for (const item of paints) item.setAttribute('aria-pressed',String(item===button))
+  note(tr('Colors indicate node types.','节点前面的颜色代表它的类型。'))
+})
+demoInput.addEventListener('focus',()=>{takeOver();closeActions();demoInput.select()})
+demoInput.addEventListener('input',event=>{
+  takeOver()
+  demoFavorite=null
+  if (!event.isComposing) drawMatches()
+})
+demoInput.addEventListener('compositionend',()=>drawMatches())
 demoInput.addEventListener('keydown',event=>{
-  if (event.key==='Escape' && !event.isComposing) clearSearch.click()
+  if (event.isComposing) return
+  if (event.key==='Escape') clearSearch.click()
+  if (event.key==='ArrowDown' || event.key==='ArrowUp') {
+    const rows=demoList.querySelectorAll('.node-row')
+    if (!rows.length) return
+    event.preventDefault()
+    rows[event.key==='ArrowDown'?0:rows.length-1].focus()
+  }
+  if (event.key==='Enter' && selectedRow) {
+    event.preventDefault()
+    openActions(selectedRow)
+  }
 })
 clearSearch.onclick=()=>{
   takeOver()
-  demoInput.value=''
-  drawMatches()
+  searchFor('')
   demoInput.focus({preventScroll:true})
 }
-shortcuts.addEventListener('pointerdown',takeOver)
-demoList.addEventListener('pointerdown',takeOver)
-demoList.addEventListener('wheel',takeOver,{passive:true})
-sample.addEventListener('focusin',event=>{
-  if (event.target!==demoToggle) takeOver()
+demoList.addEventListener('scroll',markMore,{passive:true})
+demoList.addEventListener('wheel',()=>{takeOver();closeActions()},{passive:true})
+demoList.addEventListener('pointermove',event=>{
+  const row=event.target.closest('.node-row')
+  if (row && row!==selectedRow && !menuRow && !dragging && !playing && event.pointerType==='mouse') selectRow(row)
 })
+demoList.addEventListener('focusin',event=>{
+  if (event.target.matches('.node-row')) selectRow(event.target)
+})
+function inspectNode(event) {
+  const row=event.target.closest('.node-row')
+  if (!row) return
+  event.preventDefault()
+  takeOver()
+  if (dragging || (event.target.closest('.grip') && event.type==='click')) return
+  if (row===menuRow && event.type==='click') closeActions(true)
+  else openActions(row)
+}
+demoList.addEventListener('contextmenu',inspectNode)
+demoList.addEventListener('click',inspectNode)
+// Keep focus inside the menu until the click, including in Safari.
+demoMenu.addEventListener('mousedown',event=>event.preventDefault())
+demoMenu.addEventListener('click',event=>{
+  const action=event.target.closest('button')
+  if (!action || action.disabled) return
+  takeOver()
+  applyAction(action.dataset.action)
+})
+document.addEventListener('pointerdown',event=>{
+  if (menuRow && !demoMenu.contains(event.target) && !menuRow.contains(event.target) && !demoToggle.contains(event.target)) {
+    takeOver()
+    closeActions()
+    note()
+  }
+})
+demoMenu.addEventListener('focusout',event=>{
+  if (menuRow && event.relatedTarget && !demoMenu.contains(event.relatedTarget)) {closeActions();note()}
+})
+demoMenu.addEventListener('keydown',event=>{
+  if (event.key==='Escape') {event.preventDefault();closeActions(true);return}
+  if (!['ArrowDown','ArrowUp'].includes(event.key)) return
+  event.preventDefault()
+  const items=[...demoMenu.querySelectorAll('button:enabled:not([hidden])')]
+  items[(items.indexOf(event.target)+(event.key==='ArrowDown'?1:-1)+items.length)%items.length].focus()
+})
+function moveShortcut(from,to) {
+  const id=quickNodes.splice(from,1)[0]
+  quickNodes.splice(to,0,id)
+  drawMatches({animate:true,focused:id})
+}
+demoList.addEventListener('keydown',event=>{
+  const row=event.target.closest('.node-row')
+  if (!row) return
+  if (event.key==='Escape') {
+    if (dragging) cancelDrag()
+    else demoInput.focus({preventScroll:true})
+    return
+  }
+  if (event.key==='ContextMenu' || (event.shiftKey && event.key==='F10')) return inspectNode(event)
+  if (!['ArrowDown','ArrowUp'].includes(event.key)) return
+  event.preventDefault()
+  const rows=[...demoList.querySelectorAll('.node-row')]
+  const from=rows.indexOf(row)
+  const to=from+(event.key==='ArrowDown'?1:-1)
+  if (!rows[to]) return
+  if (event.altKey && isQuickList()) moveShortcut(from,to)
+  else rows[to].focus()
+})
+function cancelDrag() {
+  if (!dragging) return
+  const {row,pointer}=dragging
+  dragging=null
+  row.classList.remove('dragging')
+  row.style.transform=''
+  if (row.hasPointerCapture(pointer)) row.releasePointerCapture(pointer)
+}
+demoList.addEventListener('pointerdown',event=>{
+  if (event.button===2 && dragging) cancelDrag()
+  takeOver()
+  const row=event.target.closest('.node-row')
+  if (event.button!==0 || !row || !event.target.closest('.grip')) return
+  event.preventDefault()
+  closeActions()
+  selectRow(row)
+  dragging={row,pointer:event.pointerId,from:quickNodes.indexOf(Number(row.dataset.id)),y:event.clientY}
+  row.setPointerCapture(event.pointerId)
+  row.classList.add('dragging')
+})
+demoList.addEventListener('pointermove',event=>{
+  if (!dragging || event.pointerId!==dragging.pointer) return
+  const box=demoList.getBoundingClientRect()
+  if (event.clientY<box.top+12) demoList.scrollTop-=8
+  if (event.clientY>box.bottom-12) demoList.scrollTop+=8
+  const dy=event.clientY-dragging.y
+  dragging.row.style.transform='translateY('+dy+'px)'
+})
+demoList.addEventListener('pointerup',event=>{
+  if (!dragging) return
+  const {from}=dragging
+  const box=demoList.getBoundingClientRect()
+  const to=Math.floor((event.clientY-box.top+demoList.scrollTop)/demoList.firstElementChild.offsetHeight)
+  cancelDrag()
+  if (event.clientX>=box.left && event.clientX<=box.right && event.clientY>=box.top && event.clientY<=box.bottom &&
+      from!==to && to>=0 && to<quickNodes.length) moveShortcut(from,to)
+})
+demoList.addEventListener('pointercancel',cancelDrag)
+demoList.addEventListener('lostpointercapture',cancelDrag)
+sample.addEventListener('focusin',event=>{if (event.target!==demoToggle) takeOver()})
+examples.addEventListener('pointerdown',takeOver)
 $('#lang').addEventListener('click',()=>{
-  toggleLabels()
+  demoLabels()
   chooseLanguage(mode)
   drawMatches()
+  if (playing) {cue=0;syncDemo()}
 })
 reduced.addEventListener('change',()=>{if(reduced.matches)takeOver()})
 document.addEventListener('visibilitychange',syncDemo)
-chooseLanguage(mode)
-demoInput.value=modes[mode].terms[0]
-step=demoInput.value.length
-toggleLabels()
-drawMatches()
+demoLabels()
+demoCues[0]()
 sample.hidden=false
+markMore()
+if ('ResizeObserver' in window) new ResizeObserver(markMore).observe(demoList)
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting && entry.intersectionRatio>=.2
