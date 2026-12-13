@@ -1,17 +1,26 @@
+@font-face {
+  font-family:"Syne";font-style:normal;font-weight:400 800;font-display:swap;
+  src:url("assets/fonts/Syne.woff2") format("woff2")
+}
+@font-face {
+  font-family:"Noto Sans SC";font-style:normal;font-weight:400;font-display:swap;
+  src:url("assets/fonts/NotoSansSC.woff2") format("woff2")
+}
 :root {
   color-scheme:dark;
   --paper:#191919;--gold:#ffda69; --text:#f3f3f1; --muted:#acacaa; --line:#414140; --border:#595957;
   --pad:clamp(22px,2.85vw,85px); --head:clamp(76px,6vw,102px);
   --space:clamp(70px,7.2vw,165px); --ease:cubic-bezier(.25,.76,.23,1);
   --small:clamp(14px,1.19vw,20px); --large:clamp(20px,1.8vw,36px);
-  font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft Yahei",sans-serif;
+  font-family:"Syne","Noto Sans SC","Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft Yahei",sans-serif;
   scroll-behavior:smooth; scroll-padding-top:calc(var(--head) + 18px);
   background:var(--paper);color:var(--text); -webkit-font-smoothing:antialiased
 }
 :root[data-theme="light"] {color-scheme:light;--paper:#f5f5f2;--gold:#946206;--text:#191919;--muted:#5d5d59;--line:#cececa;--border:#b4b4af}
 * {box-sizing:border-box}
 body,figure,p,h1,h2,h3 {margin:0}
-body {font-size:var(--small);letter-spacing:-.018em}
+body {font-size:var(--small);letter-spacing:-.01em}
+:root[lang=zh] body {letter-spacing:.015em}
 [hidden],:root[lang=zh] [lang=en],:root[lang=en] [lang=zh] {display:none!important}
 button,input {font:inherit;letter-spacing:inherit}
 a,button,summary {touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
@@ -33,7 +42,7 @@ header {position:sticky;top:0;background:var(--paper);z-index:8}
 .brand:hover img:first-child {transform:rotate(-180deg)}
 :root[data-theme=light] :is(.brand,.credits) img {filter:invert(1)}
 nav,.tools {gap:inherit}
-.pill {height:clamp(39px,3.1vw,57px);border:1px solid var(--border);border-radius:99px;justify-content:center;padding:0 clamp(16px,1.52vw,32px);gap:7px;font-size:clamp(16px,1.32vw,23px);letter-spacing:-.035em;white-space:nowrap;transition:color .2s,background .2s,border-color .2s}
+.pill {height:clamp(39px,3.1vw,57px);border:1px solid var(--border);border-radius:99px;justify-content:center;padding:0 clamp(16px,1.52vw,32px);gap:7px;font-size:clamp(16px,1.32vw,23px);font-weight:500;letter-spacing:-.015em;white-space:nowrap;transition:color .2s,background .2s,border-color .2s}
 .pill.active,#menu:hover {background:var(--text);border-color:var(--text);color:var(--paper)}
 .tutorials .icon {color:var(--gold)}
 .tutorials.active .icon {color:currentColor}
@@ -43,16 +52,17 @@ nav,.tools {gap:inherit}
 #theme[aria-pressed="true"] svg:last-child,#theme[aria-pressed="false"] svg:first-child {opacity:.32}
 #theme:hover .icon {opacity:1}
 #menu {display:none}
-h1,h2,h3 {font-weight:400;line-height:1.04;letter-spacing:-.052em}
+h1,h2,h3 {font-weight:500;line-height:1.1;letter-spacing:-.035em}
 .hero {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;grid-template-areas:"intro actions" "reel reel" "meta meta";padding-top:clamp(30px,2.7vw,72px)}
 .mast {grid-area:intro}
-h1 {font-size:6.25vw;line-height:1.04;letter-spacing:-.059em;margin-left:-.045em;white-space:nowrap}
-[lang=zh] h1 {font-size:5.86vw;line-height:1.1;letter-spacing:-.036em}
-.mast p {margin-top:.67em;font-size:clamp(19px,1.59vw,36px);letter-spacing:-.026em;line-height:1.16;color:var(--muted)}
-[lang=zh] .mast p {letter-spacing:.004em}
+h1 {font-size:6.25vw;line-height:1.08;margin-left:-.04em;white-space:nowrap}
+[lang=zh] h1 {font-size:5.86vw;line-height:1.18}
+.mast p {margin-top:.67em;font-size:clamp(19px,1.59vw,36px);letter-spacing:-.015em;line-height:1.25;color:var(--muted)}
+[lang=zh] .mast p {letter-spacing:.015em}
 .actions {grid-area:actions;gap:clamp(8px,1vw,24px);align-self:end}
-.actions a {display:flex;align-items:center;justify-content:center;font-size:clamp(16px,1.3vw,25px);gap:.65em;border:1px solid var(--border);border-radius:80px;height:clamp(47px,3.95vw,79px);padding-inline:1.38em;font-weight:500;letter-spacing:-.022em;transition:background .2s,border-color .2s,color .2s;white-space:nowrap}
+.actions a {display:flex;align-items:center;justify-content:center;font-size:clamp(16px,1.3vw,25px);gap:.65em;border:1px solid var(--border);border-radius:80px;height:clamp(47px,3.95vw,79px);padding-inline:1.38em;font-weight:500;letter-spacing:-.015em;transition:background .2s,border-color .2s,color .2s;white-space:nowrap}
 .actions .download {background:var(--text);color:var(--paper);border-color:var(--text)}
+.actions small,.project-note,.caption {font-variant-numeric:lining-nums}
 .actions small {font-size:.79em;opacity:.68;letter-spacing:-.014em}
 .actions .download svg {margin-left:.34em}
 .reel {
@@ -91,7 +101,7 @@ h1 {font-size:6.25vw;line-height:1.04;letter-spacing:-.059em;margin-left:-.045em
 .sectiontitle>span {color:var(--muted)}
 .smallLink {font-size:1em}
 .split,.classroom,.terms,.foot {display:grid;grid-template-columns:1fr 1fr;gap:5.8vw;align-items:start}
-h3,.practice summary,.episodeTitle {font-size:var(--large);line-height:1.22;letter-spacing:-.031em}
+h3,.practice summary,.episodeTitle {font-size:var(--large);line-height:1.24;letter-spacing:-.02em}
 #files {--file-title:clamp(18px,1.52vw,30px);--file-note:clamp(14px,1.03vw,18px)}
 #files .sectiontitle {margin-bottom:clamp(44px,4.1vw,88px)}
 .split {grid-template-columns:1.04fr 1fr;gap:7.2vw}
@@ -110,7 +120,7 @@ figcaption,.caption,.file,.meta,.lesson-row,.episode,.external,.practice summary
 figcaption,.practice summary {justify-content:space-between}
 figcaption {margin:10px 0 20px}
 .caption {gap:1.4em}
-#counter,.index,.duration,.meta,.all-files small {font-size:.91em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+#counter,.index,.duration,.meta,.all-files small {font-size:.91em;color:var(--muted);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
 .arrows {gap:8px}
 .arrows button,.external {height:40px;width:40px;display:grid;place-items:center;border:1px solid var(--border);border-radius:50%;flex:none}
 .tip,.help,.add-on,.terms p,.practice ol,.file p,.foot p {color:var(--muted);line-height:1.52;text-wrap:pretty}
@@ -132,6 +142,7 @@ figcaption {margin:10px 0 20px}
 #play>span {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:74px;width:74px;transition:transform .3s}
 #play:hover>span {transform:translate(-50%,-50%) scale(1.12)}
 .lesson-row {gap:.9em;border-bottom:1px solid var(--line)}
+.episodeTitle {text-wrap:balance}
 .episode {flex:1;gap:1em;padding:clamp(22px,2.55vw,52px) 0}
 .duration {margin-left:auto}
 .episode .icon {opacity:.36}
@@ -168,7 +179,7 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
 .view-controls {display:flex;align-items:center;justify-content:center;gap:1.4em;padding-top:12px}
 #largeCaption {text-align:center;min-width:12em}
 :root[lang=zh] :is(.tip,.help,.add-on,.terms p,.practice ol,.file p,.foot p) {line-height:1.7;letter-spacing:.015em}
-:root[lang=zh] :is(h2,h3,.episodeTitle,summary,.pill) {letter-spacing:-.015em}
+:root[lang=zh] :is(h1,h2,h3,.episodeTitle,summary,.pill,.actions a) {font-weight:400;letter-spacing:.015em}
 @media(max-width:1080px) {
   .head {gap:7px}
   nav .pill {font-size:15px;padding-inline:14px}
@@ -214,8 +225,8 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
   nav .pill {height:44px}
   nav .pill:last-child {grid-column:1 / -1}
   .hero {grid-template-columns:100%;grid-template-areas:"intro" "reel" "meta" "actions";padding-top:clamp(19px,3vh,32px)}
-  h1 {font-size:11.6vw;letter-spacing:-.06em;line-height:1}
-  [lang=zh] h1 {font-size:12.2vw;line-height:1.12;letter-spacing:-.04em}
+  h1 {font-size:11.35vw}
+  [lang=zh] h1 {font-size:12.2vw}
   .mast p {font-size:clamp(16px,4.53vw,23px);margin-top:.6em}
   .reel {margin-top:clamp(19px,3.4svh,30px);height:clamp(224px,43svh,104vw);aspect-ratio:auto}
   .under-reel {gap:6px;margin-top:10px}
@@ -277,7 +288,7 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
   .meta {flex-direction:column-reverse;gap:3px}
   .sectiontitle h2 {font-size:28px}
 }
-@media (max-width:350px) {
+@media (max-width:370px) {
   :root[lang=en] .project-note {flex-wrap:wrap;row-gap:0;font-size:12px;line-height:1.32}
   :root[lang=en] .project-note .dot:nth-of-type(2) {display:none}
   .project-note [lang=en] {flex-basis:100%}
