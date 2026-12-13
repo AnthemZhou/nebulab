@@ -17,7 +17,9 @@
   --paper:#191919; --text:#f3f3f1; --muted:#acacaa; --line:#414140; --border:#595957;
   --pad:clamp(22px,2.85vw,85px); --head:clamp(76px,6vw,102px);
   --space:clamp(70px,7.2vw,165px); --ease:cubic-bezier(.25,.76,.23,1);
-  --copy-size:1rem; --small:clamp(14px,1.19vw,20px); --large:clamp(20px,1.8vw,36px);
+  --copy-size:clamp(1.0625rem,.875rem + .32vw,1.25rem);
+  --lead-size:clamp(1.1875rem,.625rem + .82vw,1.625rem);
+  --small:clamp(14px,1.19vw,20px); --large:clamp(20px,1.8vw,36px);
   --body:"Noto Sans","Noto Sans SC","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
   --display:"Syne",var(--body);
   font-family:var(--body);
@@ -103,7 +105,10 @@ h1 {font-size:6.25vw;line-height:1.08;margin-left:-.04em;white-space:nowrap}
 .content p:not(.label,[role=status]),.practice ol,.foot p,#source {
   font-size:var(--copy-size);line-height:1.62;text-wrap:pretty
 }
-.lesson-intro {max-width:46em;margin-bottom:clamp(24px,2vw,40px)}
+.content p:is(.intro,.lesson-intro,.pitch) {font-size:var(--lead-size);line-height:1.48}
+.content p.intro {text-wrap:balance}
+.lesson-intro {max-width:43em;margin-bottom:clamp(24px,2vw,40px)}
+.practice li {overflow-wrap:anywhere}
 .content section {margin-top:var(--space)}
 .content section+section {border-top:1px solid var(--line);padding-top:calc(var(--space)*.65)}
 .sectiontitle {justify-content:space-between;gap:18px;margin-bottom:clamp(28px,3.3vw,78px)}
@@ -112,7 +117,7 @@ h1 {font-size:6.25vw;line-height:1.08;margin-left:-.04em;white-space:nowrap}
 .smallLink {font-size:1em}
 .split,.classroom,.terms {display:grid;grid-template-columns:1fr 1fr;gap:5.8vw;align-items:start}
 h3,.practice summary,.episodeTitle {font-size:var(--large);line-height:1.24;letter-spacing:-.02em}
-#files {--file-title:clamp(18px,1.52vw,30px);--file-note:clamp(14px,1.03vw,18px)}
+#files {--file-title:clamp(1.25rem,1.52vw,1.875rem);--file-note:clamp(.9375rem,1.03vw,1.125rem)}
 #files .sectiontitle {margin-bottom:clamp(44px,4.1vw,88px)}
 .split {grid-template-columns:1.04fr 1fr;gap:7.2vw}
 .gallery,.list {min-width:0}
@@ -219,19 +224,15 @@ footer {
 .back-top {grid-area:top;justify-self:end;gap:.43em;min-height:40px;font-size:var(--copy-size);white-space:nowrap}
 .back-top .icon {transform:rotate(-90deg)}
 .credits,.networks {margin-top:clamp(10px,1.3vw,28px)}
-.credits {
-  grid-area:logo;justify-self:start;width:clamp(160px,13.75vw,298px);
-  padding:clamp(9px,.72vw,15px) clamp(12px,1vw,22px);
-  background:#191919;border-radius:clamp(6px,.55vw,12px)
-}
+.credits {grid-area:logo;justify-self:start;width:clamp(160px,13.75vw,298px)}
 .networks {grid-area:links;justify-self:end;justify-content:end;gap:clamp(8px,.9vw,18px)}
 .networks a {
   gap:.53em;border:1px solid var(--border);padding:.72em 1em;border-radius:44px;
   font-size:clamp(14px,1.08vw,19px);white-space:nowrap
 }
 @media(max-width:760px) {
-  .credits {width:136px;padding:8px 10px}
-  .networks a {gap:.4em;padding:10px 12px;font-size:13px}
+  .credits {width:136px}
+  .networks a {gap:.4em;padding:10px 12px;font-size:14px}
 }
 @media(max-width:660px) {
   .foot {column-gap:8px}
@@ -242,7 +243,7 @@ footer {
 }
 @media(max-width:380px) {
   .foot h2 {font-size:26px}
-  .credits {width:116px;padding:7px 8px}
+  .credits {width:116px}
   .networks a {padding-inline:9px}
   .networks a:last-child svg {display:none}
   .back-top {font-size:14px}
@@ -292,7 +293,7 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
   .terms p {max-width:62em}
 }
 @media(max-width:700px) {
-  :root {--pad:4.35vw;--head:69px;--space:64px;--small:15px;--copy-size:.9375rem}
+  :root {--pad:4.35vw;--head:69px;--space:64px;--small:15px}
   .brand {width:142px}
   .tools {gap:7px}
   #theme {padding-inline:7px;gap:7px}
@@ -321,26 +322,26 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
   .actions .download svg {width:17px;margin:0}
   .sectiontitle {margin-bottom:24px;gap:8px}
   .sectiontitle h2 {font-size:clamp(30px,8.3vw,48px)}
-  .smallLink {font-size:12px;gap:4px;padding-inline:12px}
+  .smallLink {font-size:14px;gap:4px;padding-inline:10px}
   .smallLink svg {width:14px}
-  .sectiontitle>span {font-size:13px;text-align:right;max-width:28%}
+  .sectiontitle>span {font-size:14px;text-align:right;max-width:28%}
   .split,.classroom,.terms {gap:26px}
   .classroom {gap:8px}
   #files .sectiontitle {margin-bottom:28px}
   .intro {margin-bottom:18px}
   .all-files {padding-bottom:20px;gap:.6em}
-  .all-files small {font-size:13px}
+  .all-files small {font-size:14px}
   .tip br {display:none}
   .file {display:grid;grid-template-columns:53px 1fr auto;gap:9px 13px}
   .file div {display:contents}
   .file h3 {line-height:1.24}
   .file img {width:53px}
   .file p {grid-column:1 / -1;grid-row:2;margin-top:0}
-  .meta {font-size:12px}
-  .caption {gap:.6em;font-size:13px}
+  .meta {font-size:14px}
+  .caption {gap:.6em;font-size:15px}
   .episode,.lesson-row {gap:.68em}
   .episode {padding-block:23px}
-  .index,.duration {font-size:12px}
+  .index,.duration {font-size:13px}
   .episodeTitle {font-size:17px}
   .help {margin:20px 0}
   .practice summary {font-size:18px}
@@ -348,6 +349,7 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
   .view-controls button {flex:none}
 }
 @media(max-width:380px) {
+  :root {--copy-size:1rem;--lead-size:1.125rem}
   .brand {width:124px}
   .tools {gap:5px}
   #theme {padding-inline:5px;gap:3px}
@@ -442,7 +444,7 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
 .practice {margin:clamp(32px,4vw,86px) 0 1.2em;border-radius:14px;border:1px solid var(--border);background:color-mix(in srgb,var(--paper),var(--text) 4%);transition:border-color .3s}
 .practice summary {padding:clamp(16px,1.55vw,32px) clamp(18px,2.1vw,44px);border-radius:inherit;gap:12px}
 .practice .question {font-weight:500;line-height:1.35;text-wrap:balance}
-.guide-label {flex:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:.65em 1em;border-radius:40px;font-family:var(--body);font-size:clamp(13px,1vw,18px);font-weight:500;letter-spacing:0;background:var(--violet);color:white;transition:background .28s,color .28s}
+.guide-label {flex:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:.65em 1em;border-radius:40px;font-family:var(--body);font-size:clamp(.9375rem,1vw,1.125rem);font-weight:500;letter-spacing:0;background:var(--violet);color:white;transition:background .28s,color .28s}
 .disclosure {width:1.23em;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .practice[open]:not(.closing) .disclosure {transform:rotate(180deg)}
 .practice[open]:not(.closing) .show-label,.hide-label {display:none}
@@ -468,7 +470,7 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
 #node-console:has(.sandbox[hidden]) {display:block;max-width:75ch}
 #plugin-title {font:500 clamp(40px,5.18vw,106px)/1.08 var(--display);letter-spacing:-.044em;margin:0 0 .5em -.035em}
 .console-info,.sandbox {min-width:0}
-.console-info .label {color:var(--highlight);margin-bottom:1.1em;font-size:clamp(13px,1.05vw,19px);letter-spacing:.012em}
+.console-info .label {color:var(--highlight);margin-bottom:1.1em;font-size:clamp(.9375rem,1.05vw,1.1875rem);letter-spacing:.012em}
 .label .under {color:inherit}
 .label span:not([lang]) {margin-inline:.3em}
 .pitch,.use,.install {max-width:68ch}
@@ -761,7 +763,7 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
 @media(max-width:700px) {
   .practice summary {gap:10px;padding:16px 14px}
   .practice .question {font-size:17px;line-height:1.4}
-  .guide-label {font-size:12px;gap:4px;padding:.76em .86em}
+  .guide-label {font-size:14px;gap:4px;padding:.68em .78em}
   .practice ol {margin-inline:16px}
   .practice li {padding-left:.25em}
   .console-info .label {margin-bottom:.8em}
