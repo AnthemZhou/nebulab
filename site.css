@@ -12,7 +12,9 @@
 }
 :root {
   color-scheme:dark;
-  --paper:#191919;--gold:#ffda69; --text:#f3f3f1; --muted:#acacaa; --line:#414140; --border:#595957;
+  --violet:#483fea; --pink:#ff5cc5; --green:#00e781; --black:#101010;
+  --highlight:var(--green); --play:var(--pink);
+  --paper:#191919; --text:#f3f3f1; --muted:#acacaa; --line:#414140; --border:#595957;
   --pad:clamp(22px,2.85vw,85px); --head:clamp(76px,6vw,102px);
   --space:clamp(70px,7.2vw,165px); --ease:cubic-bezier(.25,.76,.23,1);
   --small:clamp(14px,1.19vw,20px); --large:clamp(20px,1.8vw,36px);
@@ -22,8 +24,9 @@
   scroll-behavior:smooth; scroll-padding-top:calc(var(--head) + 18px);
   background:var(--paper);color:var(--text); -webkit-font-smoothing:antialiased
 }
-:root[data-theme="light"] {color-scheme:light;--paper:#f5f5f2;--gold:var(--text);--pressed:#414141;--on-pressed:var(--paper);--text:#191919;--muted:#5d5d59;--line:#cececa;--border:#b4b4af}
+:root[data-theme="light"] {color-scheme:light;--paper:#f5f5f2;--highlight:var(--violet);--play:#b31579;--text:#191919;--muted:#5d5d59;--line:#cececa;--border:#b4b4af}
 * {box-sizing:border-box}
+::selection {color:var(--black);background:var(--pink)}
 body,figure,p,h1,h2,h3 {margin:0}
 body {font-size:var(--small);letter-spacing:0}
 h1,h2,h3,.pill,.actions a,.networks a,.question {font-family:var(--display)}
@@ -47,11 +50,25 @@ header {position:sticky;top:0;background:var(--paper);z-index:8}
 .brand img:first-child {width:calc(var(--logo) * 1.25926);transition:transform .62s var(--ease)}
 .brand img+img {width:calc(var(--logo) * 4.5)}
 .brand:hover img:first-child {transform:rotate(-180deg)}
-:root[data-theme=light] :is(.brand,.credits) img {filter:invert(1)}
+:root[data-theme=light] .brand img {filter:invert(1)}
+/* Color the two half-discs and the diagonal of the original 136 × 108 symbol. */
+@supports (mask-image:linear-gradient(black,black)) or (-webkit-mask-image:linear-gradient(black,black)) {
+  @media (forced-colors:none) {
+    .brand img:first-child {display:none}
+    .brand:before,.credits:before {
+      content:"";width:calc(var(--logo) * 1.25926);height:var(--logo);
+      background:linear-gradient(90deg,var(--pink) 32.353%,var(--bridge,var(--violet)) 32.353% 67.647%,var(--green) 67.647%);
+      -webkit-mask:url("assets/mark.svg?v=9f6fd69a6636") center/contain no-repeat;
+      mask:url("assets/mark.svg?v=9f6fd69a6636") center/contain no-repeat
+    }
+    .brand:before {transition:transform .62s var(--ease)}
+    .brand:hover:before {transform:rotate(-180deg)}
+  }
+}
 nav,.tools {gap:inherit}
 .pill {height:clamp(39px,3.1vw,57px);border:1px solid var(--border);border-radius:99px;justify-content:center;padding:0 clamp(16px,1.52vw,32px);gap:7px;font-size:clamp(16px,1.32vw,23px);font-weight:500;letter-spacing:-.015em;white-space:nowrap;transition:color .2s,background .2s,border-color .2s}
-.pill.active,#menu:hover {background:var(--text);border-color:var(--text);color:var(--paper)}
-.tutorials .icon {color:var(--gold)}
+.pill.active,#menu:hover {background:var(--violet);border-color:var(--violet);color:white}
+.tutorials .icon,.watch .icon {color:var(--play)}
 .tutorials.active .icon {color:currentColor}
 #lang {padding-inline:14px;letter-spacing:0;font-size:.97em}
 #theme {padding:0 9px;gap:10px}
@@ -68,9 +85,9 @@ h1 {font-size:6.25vw;line-height:1.08;margin-left:-.04em;white-space:nowrap}
 [lang=zh] .mast p {letter-spacing:.015em}
 .actions {grid-area:actions;gap:clamp(8px,1vw,24px);align-self:end}
 .actions a {display:flex;align-items:center;justify-content:center;font-size:clamp(16px,1.3vw,25px);gap:.65em;border:1px solid var(--border);border-radius:80px;height:clamp(47px,3.95vw,79px);padding-inline:1.38em;font-weight:500;letter-spacing:-.015em;transition:background .2s,border-color .2s,color .2s;white-space:nowrap}
-.actions .download {background:var(--text);color:var(--paper);border-color:var(--text)}
+.actions .download,.get-console {background:var(--green);color:var(--black);border-color:var(--green)}
 .actions small,.project-note,.caption {font-variant-numeric:lining-nums}
-.actions small {font-size:.79em;opacity:.68;letter-spacing:-.014em}
+.actions small {font-size:.79em;opacity:.81;letter-spacing:-.014em}
 .actions .download svg {margin-left:.34em}
 .reel {
   grid-area:reel;position:relative;isolation:isolate;width:100%;min-width:0;aspect-ratio:16/9;
@@ -146,14 +163,18 @@ figcaption {margin:10px 0 20px}
 #source a {white-space:nowrap}
 #player {background:#0d0d0d;border-radius:11px;overflow:hidden}
 #source:not([hidden]) {display:flex;align-items:baseline}
-#play>span {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:74px;width:74px;transition:transform .3s}
-#play:hover>span {transform:translate(-50%,-50%) scale(1.12)}
+#play>span {
+  position:absolute;right:3.5%;bottom:6.22%;width:clamp(46px,11%,82px);height:auto;aspect-ratio:1;
+  background:var(--pink);color:var(--black);border-color:transparent;transition:transform .3s
+}
+#play>span svg {width:40%;height:40%}
+#play:is(:hover,:focus-visible)>span {transform:scale(1.12)}
 .lesson-row {gap:.9em;border-bottom:1px solid var(--line)}
 .episodeTitle {text-wrap:balance;letter-spacing:-.01em;text-align:left}
 .episode {flex:1;gap:1em;padding:clamp(22px,2.55vw,52px) 0}
 .duration {margin-left:auto}
 .episode .icon {opacity:.36}
-.episode[aria-current=true] .icon {color:var(--gold);opacity:1}
+.episode[aria-current=true] .icon {color:var(--play);opacity:1}
 .help {margin-top:1.25em}
 .practice summary {list-style:none}
 .practice summary::-webkit-details-marker {display:none}
@@ -167,7 +188,16 @@ figcaption {margin:10px 0 20px}
 .under {display:inline-flex;color:var(--text);gap:4px;align-items:baseline}
 .doclinks,.networks {gap:.85em;flex-wrap:wrap}
 .doclinks {margin-top:2em;gap:1.8em}
-footer {margin-top:var(--space);padding-bottom:28px}
+footer {
+  --text:white;--muted:white;--border:#ffffffab;--highlight:var(--green);
+  background:var(--violet);color:white;border-top:0;
+  margin-top:var(--space);padding-bottom:clamp(28px,3.3vw,72px)
+}
+.credits {--logo:clamp(35px,5.2vw,110px);--bridge:var(--black);position:relative}
+.credits:before {position:absolute;left:50%;translate:-50% 0}
+@media(max-width:480px) {
+  .credits {--logo:26px}
+}
 .foot {grid-template-columns:1fr auto;gap:2em}
 .foot h2 {font-size:clamp(31px,3vw,66px)}
 .networks a {gap:.53em;border:1px solid var(--border);padding:.75em 1.1em;border-radius:44px}
@@ -377,18 +407,16 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
 .practice {margin:clamp(32px,4vw,86px) 0 1.2em;border-radius:14px;border:1px solid var(--border);background:color-mix(in srgb,var(--paper),var(--text) 4%);transition:border-color .3s}
 .practice summary {padding:clamp(16px,1.55vw,32px) clamp(18px,2.1vw,44px);border-radius:inherit;gap:12px}
 .practice .question {font-weight:500;line-height:1.35;text-wrap:balance}
-.guide-label {flex:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:.65em 1em;border-radius:40px;font-family:var(--body);font-size:clamp(13px,1vw,18px);font-weight:500;letter-spacing:0;background:var(--gold);color:var(--paper);transition:background .28s,color .28s}
+.guide-label {flex:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:.65em 1em;border-radius:40px;font-family:var(--body);font-size:clamp(13px,1vw,18px);font-weight:500;letter-spacing:0;background:var(--violet);color:white;transition:background .28s,color .28s}
 .disclosure {width:1.23em;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .practice[open]:not(.closing) .disclosure {transform:rotate(180deg)}
 .practice[open]:not(.closing) .show-label,.hide-label {display:none}
 .practice[open]:not(.closing) .hide-label {display:block}
-.practice:is([open],:focus-within,:hover) {border-color:var(--gold)}
-.practice summary:is(:hover,:focus-visible) .guide-label {background:var(--text)}
-:root[data-theme=light] .practice:is([open],:focus-within,:hover) {border-color:var(--border)}
-:root[data-theme=light] .practice summary:is(:hover,:focus-visible) .guide-label {background:#414141}
+.practice:is([open],:focus-within,:hover) {border-color:var(--highlight)}
+.practice summary:is(:hover,:focus-visible) .guide-label {background:var(--pink);color:var(--black)}
 #node-guide {overflow:hidden}
 .practice ol {margin:0 clamp(18px,2.1vw,44px);padding:0 0 1.85em 1.6em;max-width:77ch;line-height:1.7}
-.practice li::marker {color:var(--gold);font-variant-numeric:tabular-nums}
+.practice li::marker {color:var(--highlight);font-variant-numeric:tabular-nums}
 .practice li {padding-left:.6em}
 .practice b {font-weight:500;color:var(--text)}
 @media(min-width:931px) {
@@ -405,20 +433,20 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
 #node-console:has(.sandbox[hidden]) {display:block;max-width:75ch}
 #plugin-title {font:500 clamp(40px,5.18vw,106px)/1.08 var(--display);letter-spacing:-.044em;margin:0 0 .5em -.035em}
 .console-info,.sandbox {min-width:0}
-.console-info .label {color:var(--gold);margin-bottom:1.1em;font-size:clamp(13px,1.05vw,19px);letter-spacing:.012em}
+.console-info .label {color:var(--highlight);margin-bottom:1.1em;font-size:clamp(13px,1.05vw,19px);letter-spacing:.012em}
 .label .under {color:inherit}
 .label span:not([lang]) {margin-inline:.3em}
 .pitch {font-size:clamp(18px,1.53vw,29px);line-height:1.53;max-width:43ch;text-wrap:pretty}
 .use,.install {margin-top:1.1em;max-width:57ch;text-wrap:pretty;color:var(--muted);line-height:1.65}
 kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;border:1px solid var(--border);border-bottom-width:2px;border-radius:5px}
 .console-links {display:flex;gap:clamp(22px,2.2vw,44px);align-items:center;margin-top:clamp(24px,2.3vw,54px)}
-.get-console {font-weight:500;height:clamp(48px,3.95vw,70px);padding-inline:1.35em;gap:1em;background:var(--text);color:var(--paper);border-color:transparent}
+.get-console {font-weight:500;height:clamp(48px,3.95vw,70px);padding-inline:1.35em;gap:1em}
 .install {font-size:clamp(13px,1vw,18px)}
 .install>span[aria-hidden] {opacity:.5;padding-inline:.3em}
 /* Node Console is a search popup, separate from the node canvas. */
 .snippet {margin-top:.55em}
 .sandbox {
-  --cap:#f4f4f3;--soft:#aaaab0;--accent:#ffda69;
+  --cap:#f4f4f3;--soft:#aaaab0;--accent:var(--green);
   background:radial-gradient(ellipse at 50% 60%,#252529 0%,#151517 60%,#111113);
   color:var(--cap);border:1px solid #353537;border-radius:14px;
   padding:clamp(26px,2.48vw,58px) 6%;letter-spacing:0;min-width:0;container-type:inline-size;
@@ -713,16 +741,18 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
 /* Incoming letters share the line box of the outgoing label. */
 .letters {display:none}
 :where(nav .pill,#lang,.actions a,.smallLink,.networks a,.get-console) {
-  position:relative;isolation:isolate;overflow:hidden;--ink:var(--text);--reverse:var(--paper);
+  position:relative;isolation:isolate;overflow:hidden;--ink:var(--violet);--reverse:white;
 }
-:is(nav .active,.actions .download,.get-console) {--ink:var(--pressed,#ffe285);--reverse:var(--on-pressed,#151515)}
+nav .active,.watch,.tutorials,.networks a {--ink:var(--pink);--reverse:var(--black)}
+nav [href="#files"],.networks a[href^="https://github.com/"] {--ink:var(--green);--reverse:var(--black)}
+.networks a[href^="https://x.com/"] {--ink:var(--black);--reverse:white}
 :is(.file,.all-files,.episode,.practice summary,.under,.credits a,#copy,#enlarge) {position:relative}
 .under {box-shadow:inset 0 -1px var(--border)}
 :is(.resume,#enlarge svg,#frame>span,.arrows button,.external,.view-controls button,.close,#theme svg,#menu .icon,.file img,.file h3,.all-files>span,.episodeTitle,.episode svg,.watch svg,#copy svg,.credits svg,.smallLink svg) {
   transition:transform .46s var(--ease),color .24s,background .24s,border-color .24s,opacity .24s
 }
 :is(.under,#copy,#enlarge,.credits a,.tutorials .icon) {transition:color .28s}
-:is(.pill,.actions a,.networks a,.view-controls button,.close):focus-visible {outline-color:var(--gold)}
+:is(.pill,.actions a,.networks a,.view-controls button,.close):focus-visible {outline-color:var(--highlight)}
 #motion:focus-visible {outline-color:var(--text)}
 
 @media (any-hover:hover) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
@@ -778,14 +808,16 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
 }
 @media (any-hover:hover) {
   :is(nav .pill,#lang,.actions a,.smallLink,.networks a,.get-console):is(:hover,:focus-visible) {color:var(--reverse);border-color:var(--ink)}
-  .tutorials:is(:hover,:focus-visible) .icon {color:currentColor}
-  :is(.arrows button,.external):is(:hover,:focus-visible) {color:var(--paper);background:var(--text);border-color:var(--text)}
-  #frame:is(:hover,:focus-visible)>span,#motion:is(:hover,:focus-visible) .resume,:is(.close,.view-controls button):is(:hover,:focus-visible) {color:#161616;background:white}
-  :is(.episode,.file,.all-files):is(:hover,:focus-visible) svg,.under:is(:hover,:focus-visible) {color:var(--gold);opacity:1}
+  :is(.tutorials,.watch):is(:hover,:focus-visible) .icon {color:currentColor}
+  :is(.arrows button,.external):is(:hover,:focus-visible) {color:white;background:var(--violet);border-color:var(--violet)}
+  #motion:is(:hover,:focus-visible) .resume {color:var(--black);background:var(--pink)}
+  #frame:is(:hover,:focus-visible)>span,:is(.close,.view-controls button):is(:hover,:focus-visible) {color:#161616;background:white}
+  .episode {--highlight:var(--play)}
+  :is(.episode,.file,.all-files):is(:hover,:focus-visible) svg,.under:is(:hover,:focus-visible) {color:var(--highlight);opacity:1}
   :is(#copy,#enlarge,.credits a):is(:hover,:focus-visible) {color:var(--text)}
   :is(.file,.all-files,.episode,.under,.credits a,#copy,#enlarge):before {
     content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;
-    background:var(--gold);transform-origin:var(--entry-x,0) center;transform:scaleX(0);
+    background:var(--highlight);transform-origin:var(--entry-x,0) center;transform:scaleX(0);
     transition:transform .55s var(--ease);pointer-events:none
   }
   :is(.file,.all-files,.episode,.under,.credits a,#copy,#enlarge):is(:hover,:focus-visible):before {transform:scaleX(1)}
@@ -797,12 +829,13 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
   :is(nav .pill,#lang,.actions a,.smallLink,.networks a,.get-console):is(:hover,:focus-visible) {background:var(--ink)}
 }
 @media (hover:none) {
-  :is(.pill,.actions a,.networks a,.external,.arrows button,#copy,#enlarge):active {background:var(--pressed,#ffe285);color:var(--on-pressed,#151515);border-color:var(--pressed,#ffe285)}
+  :is(.pill,.actions a,.networks a,.external,.arrows button,#copy,#enlarge):active {background:var(--ink,var(--violet));color:var(--reverse,white);border-color:var(--ink,var(--violet))}
+  :is(.tutorials,.watch):active .icon {color:currentColor}
   @media (prefers-reduced-motion:no-preference) {
     :is(.pill,.actions a,.networks a,.external,.arrows button,#copy,#enlarge) {transition:transform .18s var(--ease)}
     :is(.pill,.actions a,.networks a,.external,.arrows button,#copy,#enlarge):active {transform:scale(.96)}
   }
-  :is(.file,.all-files,.episode,.under,.credits a,.practice summary):active {color:var(--gold)}
+  :is(.file,.all-files,.episode,.under,.credits a,.practice summary):active {color:var(--highlight)}
 }
 
 @media(prefers-reduced-motion:reduce) {
