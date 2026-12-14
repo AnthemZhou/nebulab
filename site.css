@@ -12,9 +12,9 @@
 }
 :root {
   color-scheme:dark;
-  --violet:#483fea; --pink:#ff5cc5; --green:#00e781; --black:#101010;
-  --highlight:var(--green); --play:var(--pink);
-  --paper:#191919; --text:#f3f3f1; --muted:#acacaa; --line:#414140; --border:#595957;
+  --green:#00e781; --black:#000;
+  --highlight:var(--green);
+  --paper:var(--black); --text:#f5f5f5; --muted:#b3b3b3; --line:#353535; --border:#595959;
   --pad:clamp(22px,2.85vw,85px); --head:clamp(76px,6vw,102px);
   --space:clamp(70px,7.2vw,165px); --ease:cubic-bezier(.25,.76,.23,1);
   --copy-size:clamp(1.0625rem,.875rem + .32vw,1.25rem);
@@ -26,9 +26,9 @@
   scroll-behavior:smooth; scroll-padding-top:calc(var(--head) + 18px);
   background:var(--paper);color:var(--text); -webkit-font-smoothing:antialiased
 }
-:root[data-theme="light"] {color-scheme:light;--paper:#f5f5f2;--highlight:var(--violet);--play:#b31579;--text:#191919;--muted:#5d5d59;--line:#cececa;--border:#b4b4af}
+:root[data-theme="light"] {color-scheme:light;--paper:#f5f5f2;--highlight:#006f40;--text:var(--black);--muted:#5d5d59;--line:#cececa;--border:#b4b4af}
 * {box-sizing:border-box}
-::selection {color:var(--black);background:var(--pink)}
+::selection {color:var(--black);background:var(--green)}
 body,figure,p,h1,h2,h3 {margin:0}
 body {font-size:var(--small);letter-spacing:0}
 h1,h2,h3,.pill,.actions a,.networks a,.question {font-family:var(--display)}
@@ -47,14 +47,18 @@ img,video {display:block;max-width:100%}
 header {position:sticky;top:0;background:var(--paper);z-index:8}
 .head,nav,.tools,.brand,.pill,.networks,.networks a,.credits,.back-top,.under-reel,#copy,.sectiontitle,.arrows,.doclinks,.under,.all-files,.actions,.project-note {display:flex;align-items:center}
 .head {height:var(--head);gap:clamp(8px,.8vw,18px)}
-.brand {margin-right:auto;flex:none;width:clamp(168px,13.75vw,298px);min-height:44px}
-.brand img,.credits img {width:100%;height:auto}
-.brand .on-light,:root[data-theme=light] .brand .on-dark {display:none}
-:root[data-theme=light] .brand .on-light {display:block}
+.brand,.credits {
+  font:725 clamp(26px,2.16vw,46px)/1 var(--display);
+  letter-spacing:-.045em;white-space:nowrap
+}
+.brand {margin-right:auto;flex:none;min-height:44px;color:var(--green);transition:color .25s}
+:root[data-theme=light] .brand {color:var(--black)}
+.brand:is(:hover,:focus-visible) {color:var(--text)}
+:root[data-theme=light] .brand:is(:hover,:focus-visible) {color:var(--highlight)}
 nav,.tools {gap:inherit}
 .pill {height:clamp(39px,3.1vw,57px);border:1px solid var(--border);border-radius:99px;justify-content:center;padding:0 clamp(16px,1.52vw,32px);gap:7px;font-size:clamp(16px,1.32vw,23px);font-weight:500;letter-spacing:-.015em;white-space:nowrap;transition:color .2s,background .2s,border-color .2s}
-.pill.active,#menu:hover {background:var(--violet);border-color:var(--violet);color:white}
-.tutorials .icon,.watch .icon {color:var(--play)}
+.pill.active,#menu:hover {background:var(--green);border-color:var(--green);color:var(--black)}
+.tutorials .icon,.watch .icon {color:var(--highlight)}
 .tutorials.active .icon {color:currentColor}
 #lang {padding-inline:14px;letter-spacing:0;font-size:.97em}
 #theme {padding:0 9px;gap:10px}
@@ -159,22 +163,22 @@ figcaption {margin:10px 0 20px}
 #source:not([hidden]) {display:flex;align-items:baseline}
 #play>span {
   position:absolute;right:3.5%;bottom:6.22%;width:clamp(46px,11%,82px);height:auto;aspect-ratio:1;
-  background:var(--pink);color:var(--black);border-color:transparent;backdrop-filter:none;
-  box-shadow:0 0 0 0 var(--pink);transition:box-shadow .28s var(--ease)
+  background:var(--green);color:var(--black);border-color:transparent;backdrop-filter:none;
+  box-shadow:0 0 0 0 var(--green);transition:box-shadow .28s var(--ease)
 }
 #play>span svg {width:40%;height:40%}
 #play:focus-visible {outline:0}
 #play:focus-visible>span {outline:2px solid var(--black);outline-offset:3px}
 @media (hover:hover) {
-  #play:hover>span {box-shadow:0 0 0 4px var(--pink)}
+  #play:hover>span {box-shadow:0 0 0 4px var(--green)}
 }
-#play:active>span {box-shadow:0 0 0 0 var(--pink)}
+#play:active>span {box-shadow:0 0 0 0 var(--green)}
 .lesson-row {gap:.9em;border-bottom:1px solid var(--line)}
 .episodeTitle {text-wrap:balance;letter-spacing:-.01em;text-align:left}
 .episode {flex:1;gap:1em;padding:clamp(22px,2.55vw,52px) 0}
 .duration {margin-left:auto}
 .episode .icon {opacity:.36}
-.episode[aria-current=true] .icon {color:var(--play);opacity:1}
+.episode[aria-current=true] .icon {color:var(--highlight);opacity:1}
 .help {margin-top:1.25em}
 /* The titles and viewing tip share the same 16:9 space as the player. */
 @media(min-width:931px) {
@@ -210,10 +214,11 @@ figcaption {margin:10px 0 20px}
 .doclinks {gap:.85em;flex-wrap:wrap}
 .doclinks {margin-top:2em;gap:1.8em}
 footer {
-  --text:white;--muted:white;--border:#ffffffab;--highlight:var(--green);
-  background:var(--violet);color:white;
+  --text:var(--black);--muted:var(--black);--border:#000a;--highlight:var(--black);
+  background:var(--green);color:var(--black);
   margin-top:var(--space);padding-block:clamp(26px,2.4vw,50px) clamp(20px,1.8vw,38px)
 }
+footer ::selection {background:var(--black);color:var(--green)}
 .foot {
   display:grid;align-items:center;grid-template-columns:auto 1fr auto;
   grid-template-areas:"name name top" "note note note" "logo links links";
@@ -224,14 +229,14 @@ footer {
 .back-top {grid-area:top;justify-self:end;gap:.43em;min-height:40px;font-size:var(--copy-size);white-space:nowrap}
 .back-top .icon {transform:rotate(-90deg)}
 .credits,.networks {margin-top:clamp(10px,1.3vw,28px)}
-.credits {grid-area:logo;justify-self:start;width:clamp(160px,13.75vw,298px)}
+.credits {grid-area:logo;justify-self:start}
 .networks {grid-area:links;justify-self:end;justify-content:end;gap:clamp(8px,.9vw,18px)}
 .networks a {
   gap:.53em;border:1px solid var(--border);padding:.72em 1em;border-radius:44px;
   font-size:clamp(14px,1.08vw,19px);white-space:nowrap
 }
 @media(max-width:760px) {
-  .credits {width:136px}
+  .credits {font-size:21px}
   .networks a {gap:.4em;padding:10px 12px;font-size:14px}
 }
 @media(max-width:660px) {
@@ -243,7 +248,7 @@ footer {
 }
 @media(max-width:380px) {
   .foot h2 {font-size:26px}
-  .credits {width:116px}
+  .credits {font-size:18px}
   .networks a {padding-inline:9px}
   .networks a:last-child svg {display:none}
   .back-top {font-size:14px}
@@ -294,7 +299,7 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
 }
 @media(max-width:700px) {
   :root {--pad:4.35vw;--head:69px;--space:64px;--small:15px}
-  .brand {width:142px}
+  .brand {font-size:22px}
   .tools {gap:7px}
   #theme {padding-inline:7px;gap:7px}
   #lang {padding-inline:11px;font-size:14px}
@@ -350,7 +355,7 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
 }
 @media(max-width:380px) {
   :root {--copy-size:1rem;--lead-size:1.125rem}
-  .brand {width:124px}
+  .brand {font-size:19px}
   .tools {gap:5px}
   #theme {padding-inline:5px;gap:3px}
   .actions a {font-size:15px}
@@ -444,13 +449,13 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
 .practice {margin:clamp(32px,4vw,86px) 0 1.2em;border-radius:14px;border:1px solid var(--border);background:color-mix(in srgb,var(--paper),var(--text) 4%);transition:border-color .3s}
 .practice summary {padding:clamp(16px,1.55vw,32px) clamp(18px,2.1vw,44px);border-radius:inherit;gap:12px}
 .practice .question {font-weight:500;line-height:1.35;text-wrap:balance}
-.guide-label {flex:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:.65em 1em;border-radius:40px;font-family:var(--body);font-size:clamp(.9375rem,1vw,1.125rem);font-weight:500;letter-spacing:0;background:var(--violet);color:white;transition:background .28s,color .28s}
+.guide-label {flex:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:.65em 1em;border-radius:40px;font-family:var(--body);font-size:clamp(.9375rem,1vw,1.125rem);font-weight:500;letter-spacing:0;background:var(--green);color:var(--black);transition:background .28s,color .28s}
 .disclosure {width:1.23em;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .practice[open]:not(.closing) .disclosure {transform:rotate(180deg)}
 .practice[open]:not(.closing) .show-label,.hide-label {display:none}
 .practice[open]:not(.closing) .hide-label {display:block}
 .practice:is([open],:focus-within,:hover) {border-color:var(--highlight)}
-.practice summary:is(:hover,:focus-visible) .guide-label {background:var(--pink);color:var(--black)}
+.practice summary:is(:hover,:focus-visible) .guide-label {background:var(--text);color:var(--paper)}
 #node-guide {overflow:hidden}
 .practice ol {margin:0 clamp(18px,2.1vw,44px);padding:0 0 1.85em 1.6em;max-width:77ch}
 .practice li::marker {color:var(--highlight);font-variant-numeric:tabular-nums}
@@ -776,11 +781,10 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
 /* Incoming letters share the line box of the outgoing label. */
 .letters {display:none}
 :where(nav .pill,#lang,.actions a,.smallLink,.networks a,.get-console) {
-  position:relative;isolation:isolate;overflow:hidden;--ink:var(--violet);--reverse:white;
+  position:relative;isolation:isolate;overflow:hidden;--ink:var(--green);--reverse:var(--black)
 }
-nav .active,.watch,.tutorials,.networks a {--ink:var(--pink);--reverse:var(--black)}
-nav [href="#files"],.networks a[href^="https://github.com/"] {--ink:var(--green);--reverse:var(--black)}
-.networks a[href^="https://x.com/"] {--ink:var(--black);--reverse:white}
+nav .active,.actions .download,.get-console,.networks a {--ink:color-mix(in srgb,var(--green) 68%,white)}
+.networks a {--ink-border:var(--black)}
 :is(.file,.all-files,.practice summary,.under,.back-top,#copy,#enlarge) {position:relative}
 .under {box-shadow:inset 0 -1px var(--border)}
 :is(.resume,#enlarge svg,#frame>span,.arrows button,.external,.view-controls button,.close,#theme svg,#menu .icon,.file img,.file h3,.all-files>span,.episodeTitle,.episode svg,.watch svg,#copy svg,.back-top svg,.smallLink svg) {
@@ -842,12 +846,11 @@ nav [href="#files"],.networks a[href^="https://github.com/"] {--ink:var(--green)
   .close:is(:hover,:focus-visible) {transform:rotate(90deg)}
 }
 @media (any-hover:hover) {
-  :is(nav .pill,#lang,.actions a,.smallLink,.networks a,.get-console):is(:hover,:focus-visible) {color:var(--reverse);border-color:var(--ink)}
+  :is(nav .pill,#lang,.actions a,.smallLink,.networks a,.get-console):is(:hover,:focus-visible) {color:var(--reverse);border-color:var(--ink-border,var(--ink))}
   :is(.tutorials,.watch):is(:hover,:focus-visible) .icon {color:currentColor}
-  :is(.arrows button,.external):is(:hover,:focus-visible) {color:white;background:var(--violet);border-color:var(--violet)}
-  #motion:is(:hover,:focus-visible) .resume {color:var(--black);background:var(--pink)}
+  :is(.arrows button,.external):is(:hover,:focus-visible) {color:var(--black);background:var(--green);border-color:var(--green)}
+  #motion:is(:hover,:focus-visible) .resume {color:var(--black);background:var(--green)}
   #frame:is(:hover,:focus-visible)>span,:is(.close,.view-controls button):is(:hover,:focus-visible) {color:#161616;background:white}
-  .episode {--highlight:var(--play)}
   :is(.episode,.file,.all-files):is(:hover,:focus-visible) svg,.under:is(:hover,:focus-visible) {color:var(--highlight);opacity:1}
   :is(#copy,#enlarge,.back-top):is(:hover,:focus-visible) {color:var(--text)}
   :is(.file,.all-files,.episode,.under,.back-top,#copy,#enlarge):before {
@@ -864,7 +867,7 @@ nav [href="#files"],.networks a[href^="https://github.com/"] {--ink:var(--green)
   :is(nav .pill,#lang,.actions a,.smallLink,.networks a,.get-console):is(:hover,:focus-visible) {background:var(--ink)}
 }
 @media (hover:none) {
-  :is(.pill,.actions a,.networks a,.external,.arrows button,#copy,#enlarge):active {background:var(--ink,var(--violet));color:var(--reverse,white);border-color:var(--ink,var(--violet))}
+  :is(.pill,.actions a,.networks a,.external,.arrows button,#copy,#enlarge):active {background:var(--ink,var(--green));color:var(--reverse,var(--black));border-color:var(--ink-border,var(--ink,var(--green)))}
   :is(.tutorials,.watch):active .icon {color:currentColor}
   @media (prefers-reduced-motion:no-preference) {
     :is(.pill,.actions a,.networks a,.external,.arrows button,#copy,#enlarge) {transition:transform .18s var(--ease)}

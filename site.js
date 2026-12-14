@@ -109,7 +109,7 @@ function play(index) {
 })
 function setLanguage(lang) {
   root.lang=lang
-  document.title=tr('Sabzeruz Festival — Blender Files & Tutorials | NEBULAB','花神诞祭 — Blender 教程与工程下载 | NEBULAB')
+  document.title=tr('Sabzeruz Festival — Blender Files & Tutorials | _Anthem_','花神诞祭 — Blender 教程与工程下载 | _Anthem_')
   show(slide)
   if (player.querySelector('iframe')) {
     player.querySelector('iframe').title=lessonTitle()
@@ -183,12 +183,12 @@ const theme=$('#theme')
 function switchTheme(light) {
   root.dataset.theme=light?'light':'dark'
   theme.setAttribute('aria-pressed',String(light))
-  $('meta[name=theme-color]').content=light?'#f5f5f2':'#191919'
+  $('meta[name=theme-color]').content=light?'#f5f5f2':'#000000'
 }
 switchTheme(root.dataset.theme==='light')
 theme.onclick=()=>{
   switchTheme(root.dataset.theme!=='light')
-  try {localStorage.setItem('nebulab-theme',root.dataset.theme)} catch {}
+  try {localStorage.setItem('anthem-theme',root.dataset.theme)} catch {}
 }
 const sections=[...nav.querySelectorAll('a[href^="#"]')]
 function atPageEnd(){
