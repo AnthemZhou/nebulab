@@ -69,13 +69,27 @@
     }
   }
 
-  function burst(x, y, unit, elapsed, full) {
+  // Sample once per click. Each particle keeps its own direction for its lifetime.
+  const between = (low, high) => low + (high-low)*Math.random()
+  function spray(full) {
+    const count = full ? 20 : 10
+    const heading = between(-.46, .46)
+    const particles = Array.from({length:count}, (_,i) => {
+      const angle = heading - 3.03 + (i+Math.random()) / count * 3.48
+      const radius = between(9,30)
+      return {dx:Math.cos(angle)*radius, dy:Math.sin(angle)*radius,
+        delay:between(0,75), color:colors[i*3%5], kind:i%5}
+    })
+    return {heading, particles}
+  }
+
+  function burst(x, y, unit, elapsed, full, sparks) {
     const hit = elapsed/225
     if (full && hit > 0 && hit < 1) {
       ctx.save()
       ctx.translate(x,y)
       ctx.globalAlpha = 1-hit
-      ctx.rotate(-Math.PI)
+      ctx.rotate(sparks.heading-Math.PI)
       for (let i=0; i<8; i++) {
         const radius = unit*14*hit**.44*(i%2 ? .73 : 1)
         ctx.fillStyle = i%3 ? green : cream
@@ -88,14 +102,31 @@
       }
       ctx.restore()
     }
-    const count = full ? 20 : 10
-    for (let i=0; i<count; i++) {
-      const t = (elapsed-(i%5)*18)/500
+    for (const particle of sparks.particles) {
+      const t = (elapsed-particle.delay)/500
       if (t < 0 || t >= 1) continue
-      const angle = -3.03 + (i*.618%1)*3.48
-      const radius = (8+i*29%23)*unit*(1-(1-t)**3)
-      stamp(x+Math.cos(angle)*radius, y+Math.sin(angle)*radius+unit*4*t*t,
-        unit*(1-t*t), colors[i*3%5], i%5)
+      const travel = unit*(1-(1-t)**3)
+      stamp(x+particle.dx*travel, y+particle.dy*travel+unit*4*t*t,
+        unit*(1-t*t), particle.color, particle.kind)
+    }
+  }
+
+  // Alternate between tighter and wider arcs so consecutive trails stay distinct.
+  let wider = false
+  function flightPath(start, width) {
+    const film = document.querySelector('.reel').getBoundingClientRect()
+    const bend = wider ? between(0,.38) : between(.62,1)
+    wider = !wider
+    if (film.top > start.bottom) {
+      return {
+        cx:width*(.61+.38*bend), cy:film.top+film.height*between(.05,.52),
+        dx:width*between(.82,1.04), dy:film.top+film.height*between(.74,1.23)
+      }
+    }
+    const top = film.top - parseFloat(getComputedStyle(hero).paddingTop)*.8
+    return {
+      cx:start.left-film.width*between(.19,.58), cy:top+film.height*.42*bend,
+      dx:film.left-film.width*between(.03,.19), dy:top+film.height*between(.02,.27)
     }
   }
 
@@ -119,18 +150,12 @@
     ctx.setTransform(dpr,0,0,dpr,-left*dpr,-top*dpr)
     document.body.append(canvas)
 
-    const origin = core.getBoundingClientRect()
-    const fromX = origin.left + origin.width/2
-    const fromY = origin.top + origin.height/2
-    const flight = full && fromY > 0 && y < height
+    const sparks = spray(full)
+    const origin = full && core.getBoundingClientRect()
+    const fromX = full && origin.left + origin.width/2
+    const fromY = full && origin.top + origin.height/2
+    const flight = full && fromY > 0 && y < height && flightPath(origin, width)
     const impact = flight ? 410 : 0
-    const film = document.querySelector('.reel').getBoundingClientRect()
-    const stacked = film.top > fromY
-    // Follow the top edge on desktop, and the right edge on mobile.
-    const cx = stacked ? width*.985 : fromX-film.width*.46
-    const cy = stacked ? film.top+film.height*.45 : film.top-unit*9
-    const dx = stacked ? width*.985 : film.left-unit*14
-    const dy = stacked ? y : cy
     if (full) {
       scatter()
       bounce(download, 0, Math.max(0,impact-55))
@@ -143,6 +168,7 @@
       if (elapsed > impact+590) return stop()
       ctx.clearRect(left,top,width,height)
       if (flight && elapsed < impact+130) {
+        const {cx,cy,dx,dy} = flight
         for (let i=8; i>=0; i--) {
           const t = (elapsed-55)/355 - i*.04
           if (t<0 || t>1) continue
@@ -154,7 +180,7 @@
           stamp(px,py,size,i ? (i%3 ? green : lilac) : cream,i ? 2 : 0)
         }
       }
-      if (elapsed >= impact) burst(x,y,unit,elapsed-impact,full)
+      if (elapsed >= impact) burst(x,y,unit,elapsed-impact,full,sparks)
       frameId = requestAnimationFrame(draw)
     }
     frameId = requestAnimationFrame(draw)

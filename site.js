@@ -1,6 +1,7 @@
 'use strict'
 const $ = s => document.querySelector(s)
 const root = document.documentElement
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const canonical = $('link[rel=canonical]').href
 const chinese = () => root.lang === 'zh'
 const tr = (en,zh) => chinese() ? zh : en
@@ -15,6 +16,20 @@ const gallery = [
 const viewer = $('#viewer')
 const large = $('#large')
 let slide = 0
+function updateCounter(label, value, visible) {
+  if (label.textContent === value) return
+  const previous = label.textContent
+  const tag = label.parentElement
+  tag.querySelector('.outgoing')?.remove()
+  label.textContent = value
+  if (!visible || !previous || reduced.matches) return
+  const sheet = document.createElement('i')
+  sheet.className = 'outgoing'
+  sheet.setAttribute('aria-hidden','true')
+  sheet.dataset.page = previous
+  sheet.onanimationend = sheet.onanimationcancel = () => sheet.remove()
+  tag.append(sheet)
+}
 function show(i) {
   slide = (i + gallery.length) % gallery.length
   const [name, en, zh, desc, descZh] = gallery[slide]
@@ -22,7 +37,9 @@ function show(i) {
   picture.src = 'assets/' + name + '-wide.svg'
   picture.alt = tr(desc,descZh)
   $('#caption').textContent = tr(en,zh)
-  $('#counter').textContent = '0' + (slide+1) + ' / ' + String(gallery.length).padStart(2,'0')
+  const count = '0' + (slide+1) + ' / ' + String(gallery.length).padStart(2,'0')
+  updateCounter($('#counter'), count, !viewer.open)
+  updateCounter($('#largeCounter'), count, viewer.open)
   if (viewer.open) {
     large.src = picture.src
     large.alt = picture.alt
@@ -121,9 +138,15 @@ const initial = new URL(location.href).searchParams.get('lang')
 setLanguage(initial==='zh' ? 'zh' : 'en')
 $('#lang').onclick = ()=>{
   transition?.finish()
-  const atContact = location.hash==='#contact' && atPageEnd()
-  const demoBox=$('.sandbox').getBoundingClientRect()
-  const atPlugin=demoBox.top < innerHeight && demoBox.bottom > $('header').offsetHeight
+  const atContact = atPageEnd()
+  // Keep the heading, gallery or demo currently being read at the same height.
+  const mark = $('header').offsetHeight + Math.min(100, innerHeight*.12)
+  const anchors = document.querySelectorAll('.content > section,#preview,.classroom,.practice,.sandbox,.terms')
+  const anchor = [...anchors].filter(el => {
+    const box = el.getBoundingClientRect()
+    return box.top <= mark && box.bottom > mark
+  }).pop()
+  const before = anchor?.getBoundingClientRect().top
   setLanguage(chinese()?'en':'zh')
   if (/^https?:$/.test(location.protocol)) {
     const url=new URL(location.href)
@@ -132,9 +155,9 @@ $('#lang').onclick = ()=>{
     history.replaceState(null,'',url)
   }
   // Wait for the translated demo and text to finish laying out before restoring the anchor.
-  if (atContact || atPlugin) requestAnimationFrame(() => {
+  requestAnimationFrame(() => {
     if (atContact) window.scrollTo({top:root.scrollHeight,behavior:'instant'})
-    else window.scrollBy({top:$('.sandbox').getBoundingClientRect().top-demoBox.top,behavior:'instant'})
+    else if (anchor) window.scrollBy({top:anchor.getBoundingClientRect().top-before,behavior:'instant'})
     currentSection()
   })
 }
@@ -183,7 +206,7 @@ const theme=$('#theme')
 function switchTheme(light) {
   root.dataset.theme=light?'light':'dark'
   theme.setAttribute('aria-pressed',String(light))
-  $('meta[name=theme-color]').content=light?'#f5f5f2':'#000000'
+  $('meta[name=theme-color]').content=light?'#ffffff':'#000000'
 }
 switchTheme(root.dataset.theme==='light')
 theme.onclick=()=>{
@@ -216,7 +239,6 @@ const motion=$('#motion')
 const resume=$('.resume')
 const screening=$('#screening')
 const still=$('#still')
-const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let inFrame=false
 let autoplay=!reduced.matches && !navigator.connection?.saveData
 function filmVisible(){

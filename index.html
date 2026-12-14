@@ -24,17 +24,20 @@
 <link rel="preload" href="assets/fonts/Syne.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/NotoSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/NotoSansSC.woff2?v=97d546f94265" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=90c26d68b649">
+<link rel="stylesheet" href="site.css?v=4cb16f84e933">
 <script>if (new URLSearchParams(location.search).get('lang')==='zh') document.documentElement.lang='zh'
 try { if(localStorage.getItem('anthem-theme')==='light') document.documentElement.dataset.theme='light' } catch {}</script>
-<script defer src="site.js?v=54f86b26b441"></script>
-<script defer src="stickers.js?v=5f08f2a292c5"></script>
+<script defer src="site.js?v=cb787565aa66"></script>
+<script defer src="stickers.js?v=e37f135feb96"></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
 <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
 <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
 <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="four-lessons" viewBox="0 0 11 7">
+ <path fill="currentColor" fill-rule="evenodd" d="M1 0h3v1h1v5H4v1H1V6H0V1h1zm1 1v5h1V1zM8 0h2v4h1v1h-1v2H9V5H6V2h1V1h1zm0 2v2h1V2z"/>
+</symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><ellipse cx="12" cy="12" rx="4.4" ry="9.7"/><path d="M2.5 12h19"/></symbol>
 <symbol id="i-insta" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.5" cy="6.6" r=".6" fill="currentColor"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M3 3h5l13 18h-5zM21 3l-7.4 8.4M3 21l7.5-8.5"/></symbol>
@@ -79,9 +82,7 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
   </button>
   <a class="ticket" href="#tutorials" aria-label="View all four tutorials / 查看全部四集教程">
    <span class="stub" aria-hidden="true">
-    <svg viewBox="0 0 11 7" fill="currentColor" fill-rule="evenodd">
-     <path d="M1 0h3v1h1v5H4v1H1V6H0V1h1zm1 1v5h1V1zM8 0h2v4h1v1h-1v2H9V5H6V2h1V1h1zm0 2v2h1V2z"/>
-    </svg>
+    <svg viewBox="0 0 11 7"><use href="#four-lessons"/></svg>
     <span class="barcode"><span lang="en">LESSONS</span><span lang="zh">集教程</span></span>
     <span class="checker"></span>
    </span>
@@ -103,15 +104,15 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
    </g>
    <path d="M56 46h6v6h-6zM62 52h6v6h-6zM68 46h6v6h-6zM74 52h6v6h-6zM80 46h6v6h-6zM86 52h6v6h-6zM92 46h6v6h-6z"/>
    <path fill="var(--pixel-ink)" d="M187 97h7v7h-7zM194 104h7v7h-7zM201 97h7v7h-7zM208 104h7v7h-7zM215 97h7v7h-7z"/>
-   <g stroke="#090a09" stroke-width="3">
-    <g class="twinkle"><path transform="rotate(13 101 24)" fill="var(--green)" stroke-width="2.4" d="M101 11Q103 22 114 24Q103 26 101 37Q99 26 88 24Q99 22 101 11Z"/></g>
-    <g class="star-left"><use href="#pixel-star" transform="translate(87 55) scale(6)" stroke-width=".55" fill="var(--cream)"/></g>
-    <g class="star-right"><use href="#pixel-star" transform="translate(205 52) scale(5)" stroke-width=".6" fill="var(--lilac)"/></g>
+   <g>
+    <g class="twinkle"><path transform="rotate(13 101 24)" fill="var(--green)" d="M101 11Q103 22 114 24Q103 26 101 37Q99 26 88 24Q99 22 101 11Z"/></g>
+    <g class="star-left"><use href="#pixel-star" transform="translate(87 55) scale(6)" stroke="#312a54" stroke-opacity=".65" stroke-width=".22" fill="var(--cream)"/></g>
+    <g class="star-right"><use href="#pixel-star" transform="translate(205 52) scale(5)" fill="var(--lilac)"/></g>
     <path class="star-bottom" fill="var(--green)" d="M213 118h5v5h5v5h-5v5h-5v-5h-5v-5h5Z"/>
     <g transform="translate(169 51) rotate(-9)" stroke-linejoin="round">
      <g class="star-core">
-      <use href="#pixel-cross" y="5" fill="#018a51"/>
-      <use href="#pixel-cross" fill="var(--green)"/>
+      <use href="#pixel-cross" y="4" fill="#018a51"/>
+      <use href="#pixel-cross" fill="var(--green)" stroke="#12291e" stroke-width="1.4"/>
      </g>
     </g>
    </g>
@@ -164,7 +165,13 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
  </div>
 </section>
 <section id="tutorials">
- <div class="sectiontitle"><h2><span lang="en">Video <span class="tape">tutorials</span></span><span lang="zh">视频<span class="tape">教程</span></span></h2><span><span lang="en">4 videos in Mandarin</span><span lang="zh">共 4 期</span></span></div>
+ <div class="sectiontitle"><h2><span lang="en"><span class="video-prefix">Video </span><span class="tape">tutorials</span></span><span lang="zh">视频<span class="tape">教程</span></span></h2>
+  <span class="mini-ticket lesson-pass"><span class="stub">
+   <svg viewBox="0 0 11 7" role="img" aria-label="4"><use href="#four-lessons"/></svg>
+   <span class="barcode"><span lang="en">Mandarin videos</span><span lang="zh">集教程</span></span>
+   <span class="checker" aria-hidden="true"></span>
+  </span></span>
+ </div>
  <p class="lesson-intro"><span lang="en">I split the process into four videos. The first covers modeling with Geometry Nodes. I spent two episodes on the materials, then finished with animation and compositing.</span><span lang="zh">这次做花神诞祭，从花的建模到最后的动画合成，我一共录了四期。材质这部分讲得比较细，分了上下两期。</span></p>
  <div class="classroom">
   <div id="playing"><div id="player">
@@ -216,7 +223,7 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
    <a class="pill get-console" href="https://github.com/AnthemZhou/Node_Console/releases/download/v1.6.2/Node_Console_1.6.2.zip"><span lang="en">Download add-on</span><span lang="zh">下载插件</span> <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a>
    <a class="under" href="https://github.com/AnthemZhou/Node_Console" target="_blank" rel="noopener noreferrer"><span>GitHub</span><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a>
   </div>
-  <p class="install">v1.6.2 · ZIP <span aria-hidden="true">/</span> <span lang="en">In Blender, go to Preferences → Add-ons → Install from Disk and select the ZIP.</span><span lang="zh">不用解压，在 Blender 的偏好设置里选「插件」→「从磁盘安装」。</span></p>
+  <p class="install"><span class="mini-ticket version-pass"><span class="stub"><span class="barcode">v1.6.2 · ZIP</span><span class="checker" aria-hidden="true"></span></span></span> <span lang="en">In Blender, go to Preferences → Add-ons → Install from Disk and select the ZIP.</span><span lang="zh">不用解压，在 Blender 的偏好设置里选「插件」→「从磁盘安装」。</span></p>
  </div>
  <div id="snippet-nodes" class="sandbox" hidden role="group" aria-label="Node Console demo / 节点搜索演示">
   <div class="sample">
@@ -391,7 +398,11 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
 <dialog id="viewer" aria-label="Project gallery / 工程预览">
  <button class="close" aria-label="Close / 关闭"><svg class="icon" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
  <img id="large" alt="">
- <div class="view-controls"><button class="back" aria-label="Previous / 上一张"><svg class="icon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></button><span id="largeCaption" aria-live="polite"></span><button class="forward" aria-label="Next / 下一张"><svg class="icon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></button></div>
+ <div class="view-controls">
+  <button class="back" aria-label="Previous / 上一张"><svg class="icon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></button>
+  <span class="caption" aria-live="polite"><span class="gallery-tag peel"><span id="largeCounter"></span></span><span id="largeCaption"></span></span>
+  <button class="forward" aria-label="Next / 下一张"><svg class="icon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></button>
+ </div>
 </dialog>
 <dialog id="screening" aria-label="Sabzeruz Festival / 花神诞祭">
  <button class="close" aria-label="Close / 关闭"><svg class="icon" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
