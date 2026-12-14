@@ -24,14 +24,18 @@
 <link rel="preload" href="assets/fonts/Syne.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/NotoSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/NotoSansSC.woff2?v=97d546f94265" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=2f2dde66683b">
+<link rel="stylesheet" href="site.css?v=0f88525cca71">
 <script>if (new URLSearchParams(location.search).get('lang')==='zh') document.documentElement.lang='zh'
 try { if(localStorage.getItem('anthem-theme')==='light') document.documentElement.dataset.theme='light' } catch {}</script>
-<script defer src="site.js?v=cb787565aa66"></script>
-<script defer src="stickers.js?v=806f5ceaf174"></script>
+<script defer src="site.js?v=b056c0472eb5"></script>
+<script defer src="stickers.js?v=47d59d3ce02b"></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+<g id="sketch-frame" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+ <path stroke-width="2.4" d="M38-4Q-6-10-5 18C-6 100-2 171-5 251S-3 372-6 431Q-7 457 22 454C183 451 253 457 365 454S653 456 784 454Q807 455 805 430C806 304 802 234 805 140L804 15Q805-6 779-5C628-2 498-8 365-4S122-7 17-5"/>
+ <path stroke-width="1.65" d="M-9 47Q-10-5 12-9L68-8M742 458Q802 461 808 441L810 407"/>
+</g>
 <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
 <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
 <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -75,6 +79,7 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
   <a class="watch" href="#tutorials"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg><span lang="en">Tutorials</span><span lang="zh">看教程</span></a>
  </div>
  <div class="reel">
+  <svg class="sketch-rim" viewBox="0 0 800 450" aria-hidden="true"><use href="#sketch-frame"/></svg>
   <img src="assets/sabzeruz-eevee-1440.webp?v=47b0bac2c9ac" width="2560" height="1440" alt="" draggable="false" fetchpriority="high">
   <button id="motion" type="button" aria-controls="film" aria-label="Play / 播放" aria-describedby="film-description">
    <video id="film" muted playsinline loop preload="none" poster="assets/sabzeruz-eevee-1440.webp?v=47b0bac2c9ac" data-src="assets/sabzeruz-eevee-1440.mp4?v=0eef62c4ccfc" data-mobile="assets/sabzeruz-eevee-1080.mp4?v=e054b42a9010" aria-hidden="true"></video>
@@ -105,14 +110,14 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
    <path d="M56 46h6v6h-6zM62 52h6v6h-6zM68 46h6v6h-6zM74 52h6v6h-6zM80 46h6v6h-6zM86 52h6v6h-6zM92 46h6v6h-6z"/>
    <path fill="var(--pixel-ink)" d="M187 97h7v7h-7zM194 104h7v7h-7zM201 97h7v7h-7zM208 104h7v7h-7zM215 97h7v7h-7z"/>
    <g>
-    <g class="twinkle"><path transform="rotate(13 101 24)" fill="var(--green)" d="M101 11Q103 22 114 24Q103 26 101 37Q99 26 88 24Q99 22 101 11Z"/></g>
-    <g class="star-left"><use href="#pixel-star" transform="translate(87 55) scale(6)" fill="currentColor"/></g>
-    <g class="star-right"><use href="#pixel-star" transform="translate(205 52) scale(5)" fill="var(--lilac)"/></g>
+    <g class="twinkle"><path transform="rotate(13 101 24)" fill="var(--green)" stroke="#090909" stroke-width="1.4" d="M101 11Q103 22 114 24Q103 26 101 37Q99 26 88 24Q99 22 101 11Z"/></g>
+    <g class="star-left"><use href="#pixel-star" transform="translate(87 55) scale(6)" stroke="#090909" stroke-width=".34" fill="var(--cream)"/></g>
+    <g class="star-right"><use href="#pixel-star" transform="translate(205 52) scale(5)" stroke="#090909" stroke-width=".4" fill="var(--lilac)"/></g>
     <path class="star-bottom" fill="var(--green)" d="M213 118h5v5h5v5h-5v5h-5v-5h-5v-5h5Z"/>
     <g transform="translate(169 51) rotate(-9)">
      <g class="star-core">
-      <use href="#pixel-cross" y="4" fill="#018a51"/>
-      <use href="#pixel-cross" fill="var(--green)"/>
+      <use href="#pixel-cross" y="3" fill="#090909" stroke="#090909" stroke-width="2.5"/>
+      <use href="#pixel-cross" fill="var(--green)" stroke="#090909" stroke-width="2.5"/>
      </g>
     </g>
    </g>
@@ -168,11 +173,14 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
  <div class="sectiontitle"><h2><span lang="en">Video <span class="tape">tutorials</span></span><span lang="zh">视频<span class="tape">教程</span></span></h2></div>
  <p class="lesson-intro"><span lang="en">I recorded four tutorials in Mandarin. The first covers modeling with Geometry Nodes. I spent two episodes on the materials, then finished with animation and compositing.</span><span lang="zh">这次做花神诞祭，从花的建模到最后的动画合成，我一共录了四期。材质这部分讲得比较细，分了上下两期。</span></p>
  <div class="classroom">
-  <div id="playing"><div id="player">
+  <div id="playing"><div class="tutorial-film">
+   <svg class="sketch-rim" viewBox="0 0 800 450" aria-hidden="true"><use href="#sketch-frame"/></svg>
+   <div id="player">
    <a id="play" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1oHgC6VEVq/" aria-label="Play lesson 1 / 播放第一期">
     <img src="assets/lesson.webp" alt="" width="960" height="540" loading="lazy">
     <span><svg class="icon" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></span>
    </a>
+  </div>
   </div>
   <div id="source" hidden><span></span><a class="under" href="https://www.bilibili.com/video/BV1oHgC6VEVq/" target="_blank" rel="noopener"><span lang="en">Open on Bilibili</span><span lang="zh">去 B 站看</span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a></div></div>
   <div class="playlist">
@@ -276,66 +284,85 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
      <div class="sn-board" aria-hidden="true">
       <svg class="sn-defs" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
        <defs>
+        <rect id="single-port" x="-3" y="-6" width="6" height="12" rx="2.6"/>
+        <path id="field-port" d="M0-6 6 0 0 6-6 0Z" stroke-linejoin="round"/>
         <g id="mesh-line">
-         <rect class="sn-shell" width="143" height="110" rx="7"/>
+         <rect class="sn-shell" width="143" height="129" rx="7"/>
          <path class="sn-bar" d="M0 7Q0 0 7 0H136Q143 0 143 7V25H0Z"/>
          <path class="sn-twisty" d="M7 10h9l-4.5 6Z"/>
          <text x="21" y="18" class="sn-n-name">Mesh Line</text>
-         <text x="132" y="44" text-anchor="end">Mesh</text><circle class="sn-port" cx="143" cy="40" r="4"/>
+         <text x="132" y="45" text-anchor="end">Mesh</text><use href="#single-port" x="143" y="40" class="sn-port"/>
          <rect class="sn-socket-field" x="9" y="54" width="125" height="20" rx="4"/>
-         <text x="16" y="69">Count</text><text x="126" y="69" text-anchor="end">12</text>
-         <text x="12" y="95">Offset</text>
-         <circle class="sn-port sn-num" cx="0" cy="64" r="4"/><circle class="sn-port sn-vec" cx="0" cy="90" r="4"/>
+         <text x="14" y="69">Count</text><text x="126" y="69" text-anchor="end">12</text><use href="#single-port" x="0" y="64" class="sn-port sn-int"/>
+         <text x="12" y="93">Start Location</text><use href="#single-port" x="0" y="88" class="sn-port sn-vec"/>
+         <text x="12" y="117">Offset</text><use href="#single-port" x="0" y="112" class="sn-port sn-vec"/>
         </g>
         <g id="ico-sphere">
-         <rect class="sn-shell" width="143" height="110" rx="7"/>
+         <rect class="sn-shell" width="143" height="129" rx="7"/>
          <path class="sn-bar" d="M0 7Q0 0 7 0H136Q143 0 143 7V25H0Z"/>
          <path class="sn-twisty" d="M7 10h9l-4.5 6Z"/>
          <text x="21" y="18" class="sn-n-name">Ico Sphere</text>
-         <text x="132" y="44" text-anchor="end">Mesh</text><circle class="sn-port" cx="143" cy="40" r="4"/>
-         <rect class="sn-socket-field" x="9" y="54" width="125" height="20" rx="4"/>
-         <rect class="sn-socket-field" x="9" y="80" width="125" height="20" rx="4"/>
-         <text x="15" y="69">Radius</text><text x="126" y="69" text-anchor="end">0.1 m</text>
-         <text x="15" y="95">Subdivisions</text><text x="126" y="95" text-anchor="end">2</text>
-         <circle class="sn-port sn-num" cx="0" cy="64" r="4"/><circle class="sn-port sn-num" cx="0" cy="90" r="4"/>
+         <text x="132" y="45" text-anchor="end">Mesh</text><use href="#single-port" x="143" y="40" class="sn-port"/>
+         <text x="132" y="67" text-anchor="end">UV Map</text><use href="#field-port" x="143" y="62" class="sn-port sn-vec"/>
+         <rect class="sn-socket-field" x="9" y="76" width="125" height="20" rx="4"/>
+         <text x="14" y="91">Radius</text><text x="126" y="91" text-anchor="end">0.1 m</text><use href="#single-port" x="0" y="86" class="sn-port sn-num"/>
+         <rect class="sn-socket-field" x="9" y="101" width="125" height="20" rx="4"/>
+         <text x="14" y="116">Subdivisions</text><text x="126" y="116" text-anchor="end">2</text><use href="#single-port" x="0" y="111" class="sn-port sn-int"/>
         </g>
         <g id="instance-points">
-         <rect class="sn-shell" width="164" height="180" rx="7"/>
+         <rect class="sn-shell" width="164" height="221" rx="7"/>
          <path class="sn-bar" d="M0 7Q0 0 7 0H157Q164 0 164 7V25H0Z"/>
          <path class="sn-twisty" d="M7 10h9l-4.5 6Z"/>
          <text x="21" y="18" class="sn-n-name">Instance on Points</text>
-         <text x="153" y="44" text-anchor="end">Instances</text><circle class="sn-port" cx="164" cy="40" r="4"/>
-         <text x="12" y="69">Points</text><circle class="sn-port" cx="0" cy="64" r="4"/>
-         <text x="12" y="93">Selection</text><circle class="sn-port sn-bool" cx="0" cy="88" r="4"/>
-         <text x="12" y="117">Instance</text><circle class="sn-port" cx="0" cy="112" r="4"/>
-         <rect x="13" y="128" width="13" height="13" rx="3" fill="#171719"/>
-         <text x="32" y="140">Pick Instance</text><circle class="sn-port sn-bool" cx="0" cy="135" r="4"/>
-         <text x="12" y="164">Rotation</text><circle class="sn-port sn-rot" cx="0" cy="159" r="4"/>
+         <text x="153" y="45" text-anchor="end">Instances</text><use href="#single-port" x="164" y="40" class="sn-port"/>
+         <text x="12" y="69">Points</text><use href="#single-port" x="0" y="64" class="sn-port"/>
+         <text x="12" y="92">Selection</text><use href="#field-port" x="0" y="87" class="sn-port sn-bool"/>
+         <text x="12" y="115">Instance</text><use href="#single-port" x="0" y="110" class="sn-port"/>
+         <rect x="13" y="126" width="13" height="13" rx="3" fill="#171719"/>
+         <text x="32" y="138">Pick Instance</text><use href="#field-port" x="0" y="133" class="sn-port sn-bool"/>
+         <text x="12" y="161" fill="#aaa">Instance Index</text><use href="#field-port" x="0" y="156" class="sn-port sn-int"/>
+         <text x="12" y="184">Rotation</text><use href="#field-port" x="0" y="179" class="sn-port sn-rot"/>
+         <text x="12" y="207">Scale</text><use href="#field-port" x="0" y="202" class="sn-port sn-vec"/>
         </g>
         <g id="realize-instances">
-         <rect class="sn-shell" width="164" height="109" rx="7"/>
+         <rect class="sn-shell" width="164" height="151" rx="7"/>
          <path class="sn-bar" d="M0 7Q0 0 7 0H157Q164 0 164 7V25H0Z"/>
          <path class="sn-twisty" d="M7 10h9l-4.5 6Z"/>
          <text x="21" y="18" class="sn-n-name">Realize Instances</text>
-         <text x="153" y="44" text-anchor="end">Geometry</text><circle class="sn-port" cx="164" cy="40" r="4"/>
-         <text x="12" y="69">Geometry</text><circle class="sn-port" cx="0" cy="64" r="4"/>
-         <text x="12" y="94">Selection</text><circle class="sn-port sn-bool" cx="0" cy="89" r="4"/>
+         <text x="153" y="45" text-anchor="end">Geometry</text><use href="#single-port" x="164" y="40" class="sn-port"/>
+         <text x="12" y="69">Geometry</text><use href="#single-port" x="0" y="64" class="sn-port"/>
+         <text x="12" y="92">Selection</text><use href="#field-port" x="0" y="87" class="sn-port sn-bool"/>
+         <rect x="13" y="103" width="13" height="13" rx="3" fill="#497dbe"/>
+         <path d="M15 109l3 3 6-6" stroke="white" fill="none" stroke-width="1.8"/>
+         <text x="32" y="115">Realize All</text><use href="#field-port" x="0" y="110" class="sn-port sn-bool"/>
+         <text x="12" y="138" fill="#aaa">Depth</text><use href="#field-port" x="0" y="133" class="sn-port sn-int"/>
         </g>
        </defs>
       </svg>
-      <svg class="sn-graph sn-wide" viewBox="0 0 656 316">
-       <g class="beads-frame"><rect x="7" y="7" width="642" height="302" rx="10"/><text x="24" y="31">Beads</text></g>
-       <g class="sn-links"><path d="M172 84C208 84 202 148 238 148"/><path d="M172 224C208 224 202 196 238 196"/><path d="M402 124C437 124 434 193 469 193"/></g>
-       <use href="#mesh-line" x="29" y="44"/><use href="#ico-sphere" x="29" y="184"/>
-       <use href="#instance-points" x="238" y="84"/><use href="#realize-instances" x="469" y="129"/>
-       <rect class="marquee" x="16" y="35" width="625" height="267" rx="3"/>
+      <svg class="sn-graph sn-wide" viewBox="0 0 656 326">
+       <g class="beads-frame"><rect x="7" y="7" width="642" height="312" rx="10"/><text x="24" y="31">Beads</text></g>
+       <g class="sn-links">
+        <path d="M172 84C205 84 205 129 238 129"/>
+        <path d="M172 223C205 223 205 175 238 175"/>
+        <path d="M402 105C435 105 435 180 469 180"/>
+       </g>
+       <use href="#mesh-line" x="29" y="44"/><use href="#ico-sphere" x="29" y="183"/>
+       <use href="#instance-points" x="238" y="65"/><use href="#realize-instances" x="469" y="116"/>
+       <rect class="marquee" x="16" y="35" width="625" height="282" rx="3"/>
       </svg>
-      <svg class="sn-graph sn-narrow" viewBox="0 0 404 392">
-       <g class="beads-frame"><rect x="5" y="5" width="394" height="382" rx="10"/><text x="20" y="30">Beads</text></g>
-       <g class="sn-links"><path d="M163 84C183 84 184 108 205 108"/><path d="M163 243C189 243 178 156 205 156"/><path d="M369 84C398 84 399 244 353 244H220C175 244 175 325 205 325"/></g>
-       <use href="#mesh-line" x="20" y="44"/><use href="#ico-sphere" x="20" y="203"/>
-       <use href="#instance-points" x="205" y="44"/><use href="#realize-instances" x="205" y="261"/>
-       <rect class="marquee" x="12" y="34" width="379" height="346" rx="3"/>
+      <svg class="sn-graph sn-narrow" viewBox="0 0 404 456">
+       <g class="beads-frame"><rect x="5" y="5" width="394" height="446" rx="10"/><text x="20" y="30">Beads</text></g>
+       <g class="sn-links">
+        <path d="M163 84C182 84 182 108 201 108"/>
+        <path d="M163 253C182 253 182 154 201 154"/>
+        <path d="M365 84C397 84 397 278 365 278"/>
+        <path d="M365 278H210"/>
+        <path d="M210 278C175 278 175 355 201 355"/>
+        <circle cx="365" cy="278" r="5.5"/><circle cx="210" cy="278" r="5.5"/>
+       </g>
+       <use href="#mesh-line" x="20" y="44"/><use href="#ico-sphere" x="20" y="213"/>
+       <use href="#instance-points" x="201" y="44"/><use href="#realize-instances" x="201" y="291"/>
+       <rect class="marquee" x="12" y="34" width="381" height="412" rx="3"/>
       </svg>
       <div class="sn-overlay sn-save">
        <b><span lang="en">Save Snippet Node</span><span lang="zh">保存组合点</span></b>
@@ -379,7 +406,12 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
 </main>
 <footer id="contact" aria-label="Contact / 联系我">
  <div class="wrap foot">
-  <h2><span lang="en">Anthem Zhou</span><span lang="zh">一周不剩</span></h2>
+  <h2><span lang="en">Anthem Zhou</span><span lang="zh">一周不剩</span><svg class="smiley" aria-hidden="true" viewBox="0 0 48 48">
+   <circle cx="24" cy="24" r="23.5" fill="var(--cream)"/>
+   <circle cx="24" cy="24" r="19.7" fill="var(--lilac)" stroke="#080808" stroke-width="2.5"/>
+   <path fill="currentColor" d="M16 13h4v10h-4zm12 0h4v10h-4z"/>
+   <path d="M12 26Q24 46 36 26" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  </svg></h2>
   <a class="back-top" href="#top"><span lang="en">Back to top</span><span lang="zh">回到顶部</span><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></a>
   <p><span lang="en">If you make something with these nodes, tag me when you post it. I’d love to see it.</span><span lang="zh">如果大家用这套节点做了其他作品，发布的时候也可以 @ 我，我想看看大家是怎么用的。</span></p>
   <div class="networks">

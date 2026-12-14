@@ -1218,12 +1218,12 @@ const stepButtons=[...snippetView.querySelectorAll('[data-step]')]
 const macKeys=/Mac|iPhone|iPad/.test(navigator.platform)
 let tour=true, sceneIndex=0, nextAt=0, left=0
 const steps=[
-  ['select',0,2350,[], 'Select the four connected nodes.', '框选这 4 个节点。'],
+  ['select',0,2350,[], 'Select the nodes and any reroute points.', '框选整组节点，包括转接点。'],
   ['save',1,3150,[macKeys?'Cmd':'Ctrl','Shift','G'], 'Name the snippet Beads and choose Geometry.', '把组合点命名为 Beads，类目选「几何」。'],
   ['saved',1,2050,[], 'Beads is saved with its frame and internal links.', '保存好了。外框和里面的连线都在。'],
   ['open',2,1850,['Shift','A'], 'Open search in the new project.', '换到另一个工程，打开节点搜索。'],
   ['find',2,3450,['`'], 'Switch to Snippet Nodes and search for Beads.', '按 Tab 上方的反引号键，切到组合点，搜 Beads。'],
-  ['insert',3,3450,['Enter'], 'Insert all four nodes with all three links intact.', '按回车，4 个节点和 3 条连线就一起过来了。']
+  ['insert',3,3450,['Enter'], 'Press Enter to insert the nodes with their links intact.', '按回车，整组节点和连线一起插入。']
 ]
 function renderStep(index) {
   sceneIndex=index

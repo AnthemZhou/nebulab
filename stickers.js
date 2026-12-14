@@ -19,17 +19,34 @@
 
   // Animate within the SVG so the hit area stays still as the pixels scatter.
   const constellation = [
-    [core, 'rotate(26deg) scale(1.14)'],
-    [stars.querySelector('.twinkle'), 'rotate(27deg)'],
-    [stars.querySelector('.star-left'), 'translate(-15px, 4px)'],
-    [stars.querySelector('.star-right'), 'translate(6px, -9px)'],
-    [stars.querySelector('.star-bottom'), 'translateY(6px)'],
-    [stars.querySelector('.dust'), 'translate(-4px, -7px)']
+    [core, 'translateY(-5px) rotate(13deg) scale(1.08)', 'translateY(2px) rotate(-5deg) scale(1.02)', 920],
+    [stars.querySelector('.twinkle'), 'rotate(28deg) scale(1.18)', 'rotate(-13deg) scale(.88)', 730],
+    [stars.querySelector('.star-left'), 'translate(-9px, 4px)', 'translate(-4px, -5px)', 1050],
+    [stars.querySelector('.star-right'), 'translate(5px, -7px)', 'translate(2px, 5px)', 820],
+    [stars.querySelector('.star-bottom'), 'translateY(5px) scale(1.16)', 'translateY(-4px) scale(.95)', 770],
+    [stars.querySelector('.dust'), 'translate(-3px, -5px)', 'translate(4px, 3px)', 1170]
   ]
+  let hovering = false, focused = false
+  function moveStars(active) {
+    if (reduced.matches || !core.animate) return
+    // Reverse from the current pose, even when the pointer crosses the edge rapidly.
+    const poses = constellation.map(([part]) => getComputedStyle(part).transform)
+    constellation.forEach(([part, peak, low, halfCycle], i) => {
+      for (const motion of part.getAnimations()) motion.cancel()
+      const duration = active ? 360 + i*24 : 290
+      part.animate({transform:[poses[i], active ? peak : 'none']}, {
+        duration,
+        easing:active ? 'cubic-bezier(.2,.86,.32,1.22)' : 'cubic-bezier(.2,.68,.22,1)'
+      })
+      if (active) part.animate({transform:[peak, low]}, {
+        delay:duration, iterations:Infinity, direction:'alternate', duration:halfCycle, easing:'ease-in-out'
+      })
+    })
+  }
   function scatter() {
-    if (reduced.matches || !core.animate || core.getAnimations().length) return
-    for (const [part, pose] of constellation) {
-      part.animate({transform:['none', pose, 'none']}, {duration:800, easing:'ease-in-out'})
+    if (reduced.matches || !core.animate || hovering || focused || core.getAnimations().length) return
+    for (const [part, peak] of constellation) {
+      part.animate({transform:['none', peak, 'none']}, {duration:620, easing:'ease-out'})
     }
   }
 
@@ -205,7 +222,23 @@
   }
 
   stars.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') scatter()
+    if (event.pointerType === 'touch') return
+    hovering = true
+    if (!focused) moveStars(true)
+  })
+  stars.addEventListener('pointerleave', () => {
+    if (!hovering) return
+    hovering = false
+    if (!focused) moveStars(false)
+  })
+  stars.addEventListener('focus', () => {
+    focused = stars.matches(':focus-visible')
+    if (focused && !hovering) moveStars(true)
+  })
+  stars.addEventListener('blur', () => {
+    if (!focused) return
+    focused = false
+    if (!hovering) moveStars(false)
   })
   for (const button of [stars, download]) {
     button.addEventListener('click', () => play(download,true))
@@ -220,6 +253,7 @@
     stop()
     stars.disabled = !ctx || reduced.matches
     if (reduced.matches) stars.getAnimations?.({subtree:true}).forEach(animation => animation.cancel())
+    else if (hovering || focused) moveStars(true)
   }
   reduced.addEventListener('change',syncMotion)
   syncMotion()
