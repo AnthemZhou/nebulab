@@ -24,10 +24,11 @@
 <link rel="preload" href="assets/fonts/Syne.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/NotoSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/NotoSansSC.woff2?v=97d546f94265" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=c78d1a4ae58d">
+<link rel="stylesheet" href="site.css?v=8779a519be5e">
 <script>if (new URLSearchParams(location.search).get('lang')==='zh') document.documentElement.lang='zh'
 try { if(localStorage.getItem('anthem-theme')==='light') document.documentElement.dataset.theme='light' } catch {}</script>
 <script defer src="site.js?v=54f86b26b441"></script>
+<script defer src="stickers.js?v=bdfa8e4b02e4"></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
@@ -63,7 +64,7 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
 <main>
 <section class="wrap hero" aria-label="Sabzeruz Festival / 花神诞祭">
  <div class="mast">
-  <h1><span lang="en">Sabzeruz Festival</span><span lang="zh">花神诞祭</span></h1>
+  <h1><span lang="en">Sabzeruz <span class="tape">Festival</span></span><span lang="zh">花神<span class="tape">诞祭</span></span></h1>
   <p><span lang="en">Blender files and tutorials</span><span lang="zh">Blender 教程与工程下载</span></p>
  </div>
  <div class="actions">
@@ -76,7 +77,22 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
    <video id="film" muted playsinline loop preload="none" poster="assets/sabzeruz-eevee-1440.webp?v=47b0bac2c9ac" data-src="assets/sabzeruz-eevee-1440.mp4?v=0eef62c4ccfc" data-mobile="assets/sabzeruz-eevee-1080.mp4?v=e054b42a9010" aria-hidden="true"></video>
    <span class="resume" hidden><svg class="icon" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></span>
   </button>
+  <a class="ticket" href="#tutorials" aria-label="View all four tutorials / 查看全部四集教程">
+   <span class="stub" aria-hidden="true">
+    <svg viewBox="0 0 11 7" fill="currentColor" fill-rule="evenodd">
+     <path d="M1 0h3v1h1v5H4v1H1V6H0V1h1zm1 1v5h1V1zM8 0h2v4h1v1h-1v2H9V5H6V2h1V1h1zm0 2v2h1V2z"/>
+    </svg>
+    <span class="barcode"><span lang="en">LESSONS</span><span lang="zh">集教程</span></span>
+    <span class="checker"></span>
+   </span>
+  </a>
   <span id="film-description" hidden><span lang="en">Pale violet flowers on golden stems sway above the water.</span><span lang="zh">金色花茎上的淡紫色花朵在水面上轻轻摇曳。</span></span>
+ </div>
+ <div class="petal-corner">
+  <span class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  <button id="petal" type="button" disabled aria-label="Replay pixel animation / 重播像素动效">
+   <img src="assets/folded-petal.svg?v=904a55e701e4" width="200" height="200" alt="" draggable="false">
+  </button>
  </div>
  <div class="under-reel">
   <div class="project-note">Blender 5.1.2<span class="dot">/</span>EEVEE<span class="dot">/</span><span lang="en">Genshin Impact fan art</span><span lang="zh">《原神》二创</span></div>
@@ -88,7 +104,7 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
 </section>
 <div class="wrap content">
 <section id="files">
- <div class="sectiontitle"><h2><span lang="en">Project files</span><span lang="zh">工程文件</span></h2><a class="smallLink pill" href="#usage"><span lang="en">Commercial use</span><span lang="zh">可以商用吗？</span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></a></div>
+ <div class="sectiontitle"><h2><span lang="en">Project <span class="tape">files</span></span><span lang="zh">工程<span class="tape">文件</span></span></h2><a class="smallLink pill" href="#usage"><span lang="en">Commercial use</span><span lang="zh">可以商用吗？</span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></a></div>
  <div class="split">
  <div class="gallery">
  <p class="intro"><span lang="en">Following the tutorials? Start with the study version.</span><span lang="zh">跟着教程做，先下优化版就好。</span></p>
@@ -100,7 +116,7 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
  <p class="tip"><span lang="en">Keep the Textures folder next to the .blend files after unzipping.<br> Individual downloads already include their textures.</span><span lang="zh">解压后，把 Textures 文件夹和 .blend 文件放在一起。<br>单独下载的话，贴图已经打包进工程了。</span></p>
  </div>
  <div class="list">
- <a class="all-files" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival.zip" download><span><span lang="en">Full project</span><span lang="zh">完整工程包</span></span><small>ZIP　6.7 MB</small><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a>
+ <a class="all-files" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival.zip" download><span><span lang="en">Full project</span><span lang="zh">完整工程包</span></span><small><span class="zip-tag">ZIP</span> 6.7 MB</small><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a>
  <a class="file" data-preview="scene" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival-Study.zip" download>
   <img width="80" height="80" alt="" loading="lazy" src="assets/study.webp">
   <div><h3><span lang="en">Study version</span><span lang="zh">优化版工程</span></h3><p><span lang="en">I tidied up the nodes. The render looks a little different.</span><span lang="zh">我重新整理了节点，效果跟原版有点区别。</span></p></div>
@@ -125,7 +141,7 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
  </div>
 </section>
 <section id="tutorials">
- <div class="sectiontitle"><h2><span lang="en">Video tutorials</span><span lang="zh">视频教程</span></h2><span><span lang="en">4 videos in Mandarin</span><span lang="zh">共 4 期</span></span></div>
+ <div class="sectiontitle"><h2><span lang="en">Video <span class="tape">tutorials</span></span><span lang="zh">视频<span class="tape">教程</span></span></h2><span><span lang="en">4 videos in Mandarin</span><span lang="zh">共 4 期</span></span></div>
  <p class="lesson-intro"><span lang="en">I split the process into four videos. The first covers modeling with Geometry Nodes. I spent two episodes on the materials, then finished with animation and compositing.</span><span lang="zh">这次做花神诞祭，从花的建模到最后的动画合成，我一共录了四期。材质这部分讲得比较细，分了上下两期。</span></p>
  <div class="classroom">
   <div id="playing"><div id="player">
@@ -169,7 +185,7 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
 <section id="node-console" aria-labelledby="plugin-title">
  <div class="console-info">
   <p class="label"><span lang="en">Free Blender add-on</span><span lang="zh">免费 Blender 插件</span> <span>·</span> <a class="under" target="_blank" rel="noopener" href="https://github.com/AnthemZhou/Node_Console/blob/main/LICENSE">GPL-3.0</a></p>
-  <h2 id="plugin-title">Node Console</h2>
+  <h2 id="plugin-title">Node <span class="tape">Console</span></h2>
   <p class="pitch"><span lang="en">I made Node Console so you can follow tutorials without switching Blender’s language. Press <span class="nc-key"><kbd>Shift</kbd> + <kbd>A</kbd></span> and type the node name you see on screen.</span><span lang="zh">我做了个搜节点的插件。用中文版 Blender 跟着英文教程做的时候，按 <span class="nc-key"><kbd>Shift</kbd> + <kbd>A</kbd></span>，直接搜 noise 就能找到「噪波纹理」。</span></p>
   <p class="use"><span lang="en">Search in English alone or pair it with Chinese, Japanese, Korean, Russian or Spanish. In Chinese, noise, 噪波 and zaobo all find Noise Texture.</span><span lang="zh">支持 6 种语言。可以只用英文，也可以搭配中文、日语、韩语、俄语或西班牙语。选了中文，输拼音或首字母也能搜。</span></p>
   <p class="use snippet"><span lang="en">Right-click to favorite a node and move it up in search. With Snippet Nodes, you can save a whole setup and bring it into another project with the links intact.</span><span lang="zh">常用的节点，右键就能收藏。我还做了个「组合点」，把经常一起用的节点存下来，换个工程也能直接调出来，连线都在。</span></p>
@@ -342,7 +358,7 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
   <h2><span lang="en">Anthem Zhou</span><span lang="zh">一周不剩</span></h2>
   <a class="back-top" href="#top"><span lang="en">Back to top</span><span lang="zh">回到顶部</span><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></a>
   <p><span lang="en">If you make something with these nodes, tag me when you post it. I’d love to see it.</span><span lang="zh">如果大家用这套节点做了其他作品，发布的时候也可以 @ 我，我想看看大家是怎么用的。</span></p>
-  <div class="credits">_Anthem_</div>
+  <div class="credits"><img width="48" height="48" src="assets/folded-petal.svg?v=904a55e701e4" alt="">_Anthem_</div>
   <div class="networks">
    <a href="https://www.instagram.com/anthemzhou/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @anthemzhou"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-insta"/></svg><span>@anthemzhou</span><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a>
    <a href="https://x.com/Anthem_Zhou" target="_blank" rel="noopener noreferrer" aria-label="X @Anthem_Zhou"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg><span>@Anthem_Zhou</span><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a>

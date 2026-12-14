@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="#0c1010" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <path id="cut" d="M100 11Q118 32 126 57Q139 46 157 36L156 83L187 66Q184 134 138 151L158 162Q129 176 110 168L100 189L90 168Q68 176 42 162L62 151Q16 134 13 66L44 83L43 36Q62 45 74 57Q82 32 100 11Z"/>
+    <g id="fold">
+      <path d="M100 155Q37 125 45 40Q103 75 100 155Z" fill="#e5eeea" stroke="#0c1010" stroke-width="2.1"/>
+      <path d="M45 40Q79 85 100 155Q59 116 45 40Z" fill="#bbb1fc"/>
+      <path d="M47 45Q75 109 100 154" fill="none" stroke="#0c1010" stroke-width="1.15"/>
+      <path d="M100 156Q28 152 16 71Q83 102 100 156Z" fill="#b5cff6" stroke="#0c1010" stroke-width="2.1"/>
+      <path d="M17 72Q57 123 98 155Q41 141 17 72Z" fill="#8076d0"/>
+      <path d="M16 71Q66 134 99 155" fill="none" stroke="#0c1010"/>
+      <path d="M100 156Q90 126 58 100L75 128L53 120Q68 146 100 156Z" fill="#493e97" stroke="#0c1010" stroke-width="1.6"/>
+      <path d="M91 148L62 127L80 144Z" fill="#fffcef"/>
+    </g>
+  </defs>
+  <use href="#cut" fill="#fffcef" stroke="#fffcef" stroke-width="9.5"/>
+  <use href="#cut" stroke="#0c1010" stroke-width="3"/>
+  <path d="M100 143L151 161Q125 169 106 162L100 181L94 162Q75 169 49 161Z" fill="#dfff90" stroke="#0c1010" stroke-width="2"/>
+  <path d="M100 150L149 161L105 158L100 180L95 158L50 161Z"/>
+  <path d="M100 14Q152 73 100 153Q48 73 100 14Z" fill="#dddde7" stroke="#0c1010" stroke-width="2"/>
+  <path d="M100 15Q107 57 100 146Q149 69 100 15Z" fill="#bbb1fc"/>
+  <path d="M100 15L112 34L100 45L88 34Z" fill="#ffe58c" stroke="#0c1010" stroke-width="1.2"/>
+  <path d="M100 45V136" stroke="#0c1010"/>
+  <use href="#fold"/>
+  <use href="#fold" transform="translate(200 0) scale(-1 1)"/>
+  <path d="M100 79Q103 117 121 125Q105 131 100 165Q95 131 79 125Q97 117 100 79Z" fill="#ffe78f" stroke="#0c1010" stroke-width="1.8"/>
+  <path d="M100 106L105 125L100 145L95 125Z"/>
+  <use href="#cut" fill="none" stroke="#0c1010" stroke-width="1.6"/>
+</svg>
