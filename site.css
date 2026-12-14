@@ -7,6 +7,10 @@
   src:url("assets/fonts/NotoSansSC.woff2?v=97d546f94265") format("woff2")
 }
 @font-face {
+  font-family:"Noto Sans SC Headings";font-style:normal;font-weight:400 900;font-display:swap;
+  src:url("assets/fonts/NotoSansSC-Headings.woff2?v=c7d5bd61d6cb") format("woff2")
+}
+@font-face {
   font-family:"Noto Sans";font-style:normal;font-weight:400 600;font-display:swap;
   src:url("assets/fonts/NotoSans.woff2") format("woff2")
 }
@@ -135,7 +139,7 @@ figcaption,.caption,.file,.meta,.lesson-row,.episode,.external,.practice summary
 figcaption,.practice summary {justify-content:space-between}
 figcaption {margin:10px 0 20px}
 .caption {gap:1.4em}
-#counter,.index,.duration,.meta,.all-files small {font-size:.91em;color:var(--muted);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.duration,.meta,.all-files small {font-size:.91em;color:var(--muted);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
 .arrows {gap:8px}
 .arrows button,.external {height:40px;width:40px;display:grid;place-items:center;border:1px solid var(--border);border-radius:50%;flex:none}
 .tip,.help,.add-on,.terms p,.practice ol,.file p,.foot p {color:var(--muted)}
@@ -254,7 +258,12 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
 .view-controls {display:flex;align-items:center;justify-content:center;gap:1.4em;padding-top:12px}
 #largeCaption {text-align:center;min-width:12em}
 :root[lang=zh] :is(.content p:not(.label,[role=status]),.practice ol,.foot p) {line-height:1.7;letter-spacing:.015em}
-:root[lang=zh] :is(h1,h2,h3,.episodeTitle,summary,.pill,.actions a) {font-weight:400;letter-spacing:.015em}
+:root[lang=zh] :is(summary,.pill,.actions a) {font-weight:400;letter-spacing:.015em}
+/* Load only the Chinese display glyphs. Latin titles stay in Syne. */
+:root[lang=zh] :is(h1,h2:where(:not(#plugin-title)),h3,.episodeTitle,.question,.all-files>span) {
+  font-family:"Syne","Noto Sans SC Headings",var(--body);font-weight:590;letter-spacing:0
+}
+:root[lang=zh] :is(.sectiontitle,.foot) h2 {font-weight:710;letter-spacing:-.035em}
 @media(min-width:1051px) and (max-width:1210px) {
   .head {gap:7px}
   nav .pill {font-size:15px;padding-inline:12px}
@@ -317,7 +326,7 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
   .caption {gap:.6em;font-size:15px}
   .episode,.lesson-row {gap:.68em}
   .episode {padding-block:23px}
-  .index,.duration {font-size:13px}
+  .duration {font-size:13px}
   .episodeTitle {font-size:17px}
   .help {margin:20px 0}
   .practice summary {font-size:18px}
@@ -350,7 +359,7 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
   clip-path:polygon(0 0,100% 0,100% 71%,63% 71%,63% 100%,0 100%)
 }
 :root[data-theme=light] .tape {--strip:var(--black);color:var(--cream)}
-[lang=zh] :is(h1,.sectiontitle) .tape {padding-block:.06em .12em;letter-spacing:.02em;font-weight:400}
+[lang=zh] :is(h1,.sectiontitle) .tape {padding:.145em .165em .035em .13em;letter-spacing:-.03em;font-weight:745}
 [lang=zh] h2 [lang=zh] .tape {margin-left:.12em}
 
 /* The two desktop columns share a baseline. Size the whole composition to
@@ -367,8 +376,8 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
 .mast {grid-area:intro}
 .hero h1 {font-size:6.36cqw;line-height:.98;margin:-.1em 0 0 -.04em;letter-spacing:-.057em;font-weight:540}
 .hero h1 .tape {display:block;width:max-content;transform:rotate(-3deg);margin:.11em 0 0 .05em;letter-spacing:-.058em}
-:root[lang=zh] .hero h1 {font-size:6.5cqw;line-height:1.08;margin-top:-.06em}
-:root[lang=zh] .hero h1 .tape {letter-spacing:.025em}
+:root[lang=zh] .hero h1 {font-size:6.5cqw;line-height:1.08;margin-top:-.06em;font-weight:745;letter-spacing:-.035em}
+:root[lang=zh] .hero h1 .tape {letter-spacing:-.035em;font-weight:785}
 .mast p {font-size:clamp(14px,1.68cqw,32px);line-height:1.4;margin-top:2.45cqw;letter-spacing:-.012em;color:var(--muted)}
 :root[lang=zh] .mast p {letter-spacing:.015em}
 .actions {grid-area:actions;align-self:end;display:grid;gap:1.05cqw;width:27cqw;margin-top:2cqw}
@@ -383,7 +392,8 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
 .under-reel {margin-top:4.1cqw;gap:1.05em;font-size:clamp(14px,1.04cqw,20px)}
 .petal-corner {position:absolute;grid-area:reel;top:-4.1cqw;right:-2.2cqw;width:14.75cqw;z-index:1}
 #petal {display:block;opacity:1;width:100%;border-radius:50%;transform:rotate(-10deg)}
-#petal img {width:100%;height:auto;user-select:none;filter:drop-shadow(.11cqw .24cqw .09cqw #0005)}
+.petal-print {display:block;width:100%;height:auto;aspect-ratio:208/210;user-select:none;pointer-events:none}
+#petal .petal-print {filter:drop-shadow(.08cqw .16cqw .07cqw #11132766) drop-shadow(.2cqw .42cqw .32cqw #18102740)}
 .sparkles {position:absolute;right:91%;top:1%;width:60%;height:50%;pointer-events:none}
 .sparkles i {position:absolute;aspect-ratio:1;background:var(--green)}
 .sparkles i:first-child,.sparkles i:nth-child(4),.ticket::after,#usage h2::after {
@@ -849,25 +859,54 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
 .sectiontitle h2,#plugin-title {font-weight:540;letter-spacing:-.05em}
 .sectiontitle h2 {text-wrap:balance}
 #files h2,#tutorials h2,#plugin-title {white-space:nowrap}
-#counter,.index,.zip-tag {
-  font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;
-  font-weight:600;letter-spacing:-.035em
+/* The paper stays at its printed angle. Clip the front and unfold the
+   underside along the same diagonal, without moving the row or its hit area. */
+.peel {
+  --corner:.75em;--peel-time:.4s cubic-bezier(.32,.08,.18,1);
+  position:relative;display:inline-block;flex:none;vertical-align:middle;
+  font:600 .91em/1.2 ui-monospace,"SFMono-Regular",Consolas,monospace;
+  letter-spacing:-.035em;white-space:nowrap
 }
-#counter,.zip-tag {display:inline-block;background:var(--lilac);color:var(--black);line-height:1.25}
-#counter {padding:.23em .55em;border-radius:.18em;transform:rotate(-3deg)}
-.zip-tag {
-  padding:.21em .75em .21em .48em;margin-right:.45em;transform:rotate(5deg);
-  background:linear-gradient(45deg,transparent 52%,#0004 53%) top right/.62em .62em no-repeat,var(--green);
-  clip-path:polygon(0 0,calc(100% - .62em) 0,100% .62em,100% 100%,0 100%)
+.peel > span {
+  display:block;padding:.24em .57em;border-radius:.18em;
+  color:var(--black);background:var(--lilac)
 }
-.index {
-  padding:.26em .4em;line-height:1.15;box-shadow:inset 0 0 0 1px var(--border);
-  border-radius:.2em;transition:transform .28s var(--ease),background-color .25s,color .25s
+.gallery-tag {--corner:.66em;transform:rotate(-3deg)}
+#counter {font:inherit;color:var(--black)}
+.zip-tag {margin-right:.45em;transform:rotate(5deg);font-size:1em}
+.zip-tag > span {background:var(--green);padding-inline:.48em .68em}
+.index {transform:rotate(-6deg)}
+.index > span {
+  width:2.48em;text-align:center;padding-inline:0;
+  color:var(--muted);background:var(--paper);box-shadow:inset 0 0 0 1px var(--border)
 }
-.episode[aria-current=true] .index {
-  background:var(--green);color:var(--black);box-shadow:none;transform:rotate(-6deg);
-  mask:radial-gradient(circle .17em at 0 50%,transparent 90%,#000 100%) left/51% 100% no-repeat,
-       radial-gradient(circle .17em at 100% 50%,transparent 90%,#000 100%) right/51% 100% no-repeat
+.episode[aria-current=true] .index > span {background:var(--green);color:var(--black);box-shadow:none}
+@media (prefers-reduced-motion:no-preference) {
+  .peel > span {
+    --crease:calc(100% - var(--corner) * var(--lift,0));
+    clip-path:polygon(0 0,100% 0,100% var(--crease),var(--crease) 100%,0 100%);
+    transition:clip-path var(--peel-time),text-indent var(--peel-time)
+  }
+  .index > span {text-indent:calc(-.32em * var(--lift,0))}
+  .peel::before,.peel::after {
+    content:"";position:absolute;right:0;bottom:0;
+    width:var(--corner);aspect-ratio:1;pointer-events:none;
+    transform-origin:bottom right;transform:scale(var(--lift,0));transition:transform var(--peel-time)
+  }
+  .peel::before {
+    z-index:1;background:radial-gradient(ellipse at 41% 40%,#0008,transparent 67%);
+    width:calc(var(--corner)*1.38)
+  }
+  .peel::after {
+    z-index:2;border-top-left-radius:65% 42%;
+    background:linear-gradient(135deg,#b5afad 0%,#fffcf0 24%,#f9f7ec 35%,#a39eac 50%);
+    clip-path:polygon(0 0,100% 0,0 100%)
+  }
+  :is(.lesson-row,figcaption):has(:focus-visible) .peel,
+  .all-files:focus-visible .peel {--lift:1}
+  @media (any-hover:hover) {
+    :is(.lesson-row,.all-files,figcaption):hover .peel {--lift:1}
+  }
 }
 .practice ol {border-top:1px dashed var(--border);padding-top:1.4em}
 .nc-key {display:inline-block;line-height:1.2}
@@ -882,11 +921,11 @@ footer {position:relative}
 footer::before {
   left:var(--pad);background:repeating-conic-gradient(black 0 25%,var(--green) 25% 50%) 0 0/1em 1em
 }
-.credits img {width:1.58em;height:auto;transform:rotate(-12deg);margin-right:.08em}
+.credits .petal-print {flex:none;width:1.58em;height:auto;transform:rotate(-12deg);margin-right:.08em}
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .zip-tag,.credits img,.nc-key kbd {transition:transform .3s var(--ease)}
-  .all-files:hover .zip-tag,.episode:hover .index,.pitch:hover kbd {transform:rotate(0deg) translateY(-2px)}
-  .credits:hover img {transform:rotate(3deg)}
+  .credits .petal-print,.nc-key kbd {transition:translate .24s var(--ease)}
+  .pitch:hover kbd {translate:0 2px}
+  .credits:hover .petal-print {translate:0 -3px}
 }
 @media(min-width:931px) {
   .sandbox {margin-top:clamp(36px,2.6vw,47px)}
@@ -912,10 +951,10 @@ footer::before {
   .back-top {font-size:14px}
 }
 @media(max-width:370px) {
-  #counter {font-size:12px}
+  .gallery-tag {font-size:12px}
   .arrows {gap:5px}
   .caption {font-size:14px}
-  .credits img {width:1.4em}
+  .credits .petal-print {width:1.4em}
 }
 
 /* Incoming letters share the line box of the outgoing label. */
@@ -974,7 +1013,7 @@ nav .active,.actions .download,.get-console,.networks a {--ink:color-mix(in srgb
   :is(.download,.get-console,.all-files,.file):is(:hover,:focus-visible) svg {animation:download .62s var(--ease)}
   :is(.external,.under,.networks a):is(:hover,:focus-visible) svg:last-child {animation:outbound .6s var(--ease)}
   :is(.file,.episode):is(:hover,:focus-visible) :is(h3,.episodeTitle),.all-files:is(:hover,:focus-visible)>span {transform:translateX(5px)}
-  .file:is(:hover,:focus-visible) img {transform:rotate(-4deg) scale(1.06)}
+  .file:is(:hover,:focus-visible) img {transform:scale(1.06)}
   :is(.watch,.episode):is(:hover,:focus-visible) svg {transform:translateX(2px) scale(1.18)}
   #copy:is(:hover,:focus-visible) svg {transform:rotate(-35deg) scale(1.15)}
   .back-top:is(:hover,:focus-visible) svg {transform:translateY(-4px) rotate(-90deg)}

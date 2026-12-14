@@ -24,7 +24,7 @@
 <link rel="preload" href="assets/fonts/Syne.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/NotoSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/NotoSansSC.woff2?v=97d546f94265" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=8779a519be5e">
+<link rel="stylesheet" href="site.css?v=e6f7fdaf5ee2">
 <script>if (new URLSearchParams(location.search).get('lang')==='zh') document.documentElement.lang='zh'
 try { if(localStorage.getItem('anthem-theme')==='light') document.documentElement.dataset.theme='light' } catch {}</script>
 <script defer src="site.js?v=54f86b26b441"></script>
@@ -32,6 +32,41 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+<!-- The white backing, print and turned edge share the same die line. -->
+<defs>
+ <path id="petal-cut" d="M100 11Q118 32 126 57Q139 46 157 36L156 83L187 66Q184 134 138 151L158 162Q129 176 110 168L100 189L90 168Q68 176 42 162L62 151Q16 134 13 66L44 83L43 36Q62 45 74 57Q82 32 100 11Z"/>
+ <clipPath id="paper-edge"><path d="M-4 -4H165V64L195 94H204V204H-4Z"/></clipPath>
+ <pattern id="print-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(22)">
+  <circle cx="1.6" cy="1.6" r=".52" fill="#27203d" opacity=".23"/>
+ </pattern>
+ <linearGradient id="laminate" x1="0" y1=".18" x2=".91" y2=".72">
+  <stop offset=".3" stop-color="white" stop-opacity="0"/>
+  <stop offset=".3" stop-color="white" stop-opacity=".24"/>
+  <stop offset=".44" stop-color="white" stop-opacity=".09"/>
+  <stop offset=".44" stop-color="white" stop-opacity="0"/>
+  <stop offset=".47" stop-color="white" stop-opacity="0"/>
+  <stop offset=".47" stop-color="white" stop-opacity=".26"/>
+  <stop offset=".496" stop-color="white" stop-opacity=".17"/>
+  <stop offset=".496" stop-color="white" stop-opacity="0"/>
+ </linearGradient>
+ <linearGradient id="paper-back" x1=".96" y1=".04" x2=".02" y2=".98">
+  <stop offset=".33" stop-color="#928d9c"/>
+  <stop offset=".5" stop-color="#fff"/>
+  <stop offset=".76" stop-color="#edeae5"/>
+  <stop offset="1" stop-color="#b8b4b2"/>
+ </linearGradient>
+</defs>
+<symbol id="petal-sticker" viewBox="-4 -4 208 210">
+ <g clip-path="url(#paper-edge)" stroke-linejoin="round">
+  <use href="#petal-cut" fill="#fffdf4" stroke="#c5c3b9" stroke-width="21" y="1.8"/>
+  <use href="#petal-cut" fill="#fffdf4" stroke="#fffdf4" stroke-width="21"/>
+  <image href="assets/folded-petal.svg?v=904a55e701e4" width="200" height="200"/>
+  <use href="#petal-cut" fill="url(#print-dots)"/>
+  <use href="#petal-cut" fill="url(#laminate)"/>
+ </g>
+ <path d="M165 64Q132 113 195 94Z" fill="#10112b" opacity=".22"/>
+ <path d="M165 64Q137 107 195 94Q179 77 165 64Z" fill="url(#paper-back)"/>
+</symbol>
 <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
 <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
 <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -91,7 +126,7 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
  <div class="petal-corner">
   <span class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
   <button id="petal" type="button" disabled aria-label="Replay pixel animation / 重播像素动效">
-   <img src="assets/folded-petal.svg?v=904a55e701e4" width="200" height="200" alt="" draggable="false">
+   <svg viewBox="-4 -4 208 210" class="petal-print" aria-hidden="true"><use href="#petal-sticker"/></svg>
   </button>
  </div>
  <div class="under-reel">
@@ -110,13 +145,13 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
  <p class="intro"><span lang="en">Following the tutorials? Start with the study version.</span><span lang="zh">跟着教程做，先下优化版就好。</span></p>
  <figure id="preview" aria-label="Blender renders and nodes / 工程渲染与节点截图">
   <button type="button" id="frame" data-index="0" aria-label="Enlarge image / 查看大图" aria-haspopup="dialog"><img src="assets/scene-wide.svg" width="2080" height="1170" alt="Sabzeruz Festival in the Blender viewport"><span><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg></span></button>
-  <figcaption><div class="caption" aria-live="polite"><span id="counter">01 / 04</span><span id="caption"><span lang="en">Blender viewport</span><span lang="zh">Blender 视窗</span></span></div>
+  <figcaption><div class="caption" aria-live="polite"><span class="gallery-tag peel"><span id="counter">01 / 04</span></span><span id="caption"><span lang="en">Blender viewport</span><span lang="zh">Blender 视窗</span></span></div>
   <div class="arrows"><button type="button" id="prev" aria-label="Previous / 上一张"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></button><button type="button" id="next" aria-label="Next / 下一张"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></button></div></figcaption>
  </figure>
  <p class="tip"><span lang="en">Keep the Textures folder next to the .blend files after unzipping.<br> Individual downloads already include their textures.</span><span lang="zh">解压后，把 Textures 文件夹和 .blend 文件放在一起。<br>单独下载的话，贴图已经打包进工程了。</span></p>
  </div>
  <div class="list">
- <a class="all-files" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival.zip" download><span><span lang="en">Full project</span><span lang="zh">完整工程包</span></span><small><span class="zip-tag">ZIP</span> 6.7 MB</small><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a>
+ <a class="all-files" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival.zip" download><span><span lang="en">Full project</span><span lang="zh">完整工程包</span></span><small><span class="zip-tag peel"><span>ZIP</span></span> 6.7 MB</small><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a>
  <a class="file" data-preview="scene" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival-Study.zip" download>
   <img width="80" height="80" alt="" loading="lazy" src="assets/study.webp">
   <div><h3><span lang="en">Study version</span><span lang="zh">优化版工程</span></h3><p><span lang="en">I tidied up the nodes. The render looks a little different.</span><span lang="zh">我重新整理了节点，效果跟原版有点区别。</span></p></div>
@@ -153,13 +188,13 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
   <div id="source" hidden><span></span><a class="under" href="https://www.bilibili.com/video/BV1oHgC6VEVq/" target="_blank" rel="noopener"><span lang="en">Open on Bilibili</span><span lang="zh">去 B 站看</span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a></div></div>
   <div class="playlist">
   <div class="episodes"><div class="lesson-row"><a class="episode" data-bvid="BV1oHgC6VEVq" data-aid="116962998951601" data-cid="40188576940" href="https://www.bilibili.com/video/BV1oHgC6VEVq/" target="_blank" rel="noopener" aria-current="true">
-   <span class="index">01</span><span class="episodeTitle"><span lang="en">Modeling with Geometry Nodes</span><span lang="zh">用几何节点建模</span></span><span class="duration">1:03:50</span><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></a>
+   <span class="index peel"><span>01</span></span><span class="episodeTitle"><span lang="en">Modeling with Geometry Nodes</span><span lang="zh">用几何节点建模</span></span><span class="duration">1:03:50</span><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></a>
    <a class="external" href="https://www.bilibili.com/video/BV1oHgC6VEVq/" target="_blank" rel="noopener" aria-label="Open lesson 1 on Bilibili / 在 B 站打开第 1 期"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a></div><div class="lesson-row"><a class="episode" data-bvid="BV1FLgC6EEua" data-aid="116963066060786" data-cid="40193098287" href="https://www.bilibili.com/video/BV1FLgC6EEua/" target="_blank" rel="noopener" aria-current="false">
-   <span class="index">02</span><span class="episodeTitle"><span lang="en">Procedural materials I</span><span lang="zh">程序化材质（上）</span></span><span class="duration">50:17</span><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></a>
+   <span class="index peel"><span>02</span></span><span class="episodeTitle"><span lang="en">Procedural materials I</span><span lang="zh">程序化材质（上）</span></span><span class="duration">50:17</span><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></a>
    <a class="external" href="https://www.bilibili.com/video/BV1FLgC6EEua/" target="_blank" rel="noopener" aria-label="Open lesson 2 on Bilibili / 在 B 站打开第 2 期"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a></div><div class="lesson-row"><a class="episode" data-bvid="BV125gS6GEEh" data-aid="116967931383965" data-cid="40217545084" href="https://www.bilibili.com/video/BV125gS6GEEh/" target="_blank" rel="noopener" aria-current="false">
-   <span class="index">03</span><span class="episodeTitle"><span lang="en">Procedural materials II</span><span lang="zh">程序化材质（下）</span></span><span class="duration">1:15:57</span><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></a>
+   <span class="index peel"><span>03</span></span><span class="episodeTitle"><span lang="en">Procedural materials II</span><span lang="zh">程序化材质（下）</span></span><span class="duration">1:15:57</span><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></a>
    <a class="external" href="https://www.bilibili.com/video/BV125gS6GEEh/" target="_blank" rel="noopener" aria-label="Open lesson 3 on Bilibili / 在 B 站打开第 3 期"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a></div><div class="lesson-row"><a class="episode" data-bvid="BV1T3gS6LE8f" data-aid="116968032116244" data-cid="40218398265" href="https://www.bilibili.com/video/BV1T3gS6LE8f/" target="_blank" rel="noopener" aria-current="false">
-   <span class="index">04</span><span class="episodeTitle"><span lang="en">Animation &amp; compositing</span><span lang="zh">几何节点动画与合成</span></span><span class="duration">51:39</span><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></a>
+   <span class="index peel"><span>04</span></span><span class="episodeTitle"><span lang="en">Animation &amp; compositing</span><span lang="zh">几何节点动画与合成</span></span><span class="duration">51:39</span><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></a>
    <a class="external" href="https://www.bilibili.com/video/BV1T3gS6LE8f/" target="_blank" rel="noopener" aria-label="Open lesson 4 on Bilibili / 在 B 站打开第 4 期"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a></div></div>
   <p class="help"><span lang="en">Click a title to watch here. If it won’t play, use the ↗ next to it to watch on Bilibili.</span><span lang="zh">点标题可以直接看，右边的 ↗ 是对应的 B 站链接。</span></p>
   </div>
@@ -358,7 +393,7 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
   <h2><span lang="en">Anthem Zhou</span><span lang="zh">一周不剩</span></h2>
   <a class="back-top" href="#top"><span lang="en">Back to top</span><span lang="zh">回到顶部</span><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></a>
   <p><span lang="en">If you make something with these nodes, tag me when you post it. I’d love to see it.</span><span lang="zh">如果大家用这套节点做了其他作品，发布的时候也可以 @ 我，我想看看大家是怎么用的。</span></p>
-  <div class="credits"><img width="48" height="48" src="assets/folded-petal.svg?v=904a55e701e4" alt="">_Anthem_</div>
+  <div class="credits"><svg viewBox="-4 -4 208 210" class="petal-print" aria-hidden="true"><use href="#petal-sticker"/></svg>_Anthem_</div>
   <div class="networks">
    <a href="https://www.instagram.com/anthemzhou/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @anthemzhou"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-insta"/></svg><span>@anthemzhou</span><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a>
    <a href="https://x.com/Anthem_Zhou" target="_blank" rel="noopener noreferrer" aria-label="X @Anthem_Zhou"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg><span>@Anthem_Zhou</span><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a>
