@@ -24,7 +24,7 @@
 <link rel="preload" href="assets/fonts/Syne.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/NotoSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/NotoSansSC.woff2?v=97d546f94265" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=0f88525cca71">
+<link rel="stylesheet" href="site.css?v=a3af3854772c">
 <script>if (new URLSearchParams(location.search).get('lang')==='zh') document.documentElement.lang='zh'
 try { if(localStorage.getItem('anthem-theme')==='light') document.documentElement.dataset.theme='light' } catch {}</script>
 <script defer src="site.js?v=b056c0472eb5"></script>
@@ -32,10 +32,6 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
-<g id="sketch-frame" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
- <path stroke-width="2.4" d="M38-4Q-6-10-5 18C-6 100-2 171-5 251S-3 372-6 431Q-7 457 22 454C183 451 253 457 365 454S653 456 784 454Q807 455 805 430C806 304 802 234 805 140L804 15Q805-6 779-5C628-2 498-8 365-4S122-7 17-5"/>
- <path stroke-width="1.65" d="M-9 47Q-10-5 12-9L68-8M742 458Q802 461 808 441L810 407"/>
-</g>
 <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
 <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
 <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -79,7 +75,6 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
   <a class="watch" href="#tutorials"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg><span lang="en">Tutorials</span><span lang="zh">看教程</span></a>
  </div>
  <div class="reel">
-  <svg class="sketch-rim" viewBox="0 0 800 450" aria-hidden="true"><use href="#sketch-frame"/></svg>
   <img src="assets/sabzeruz-eevee-1440.webp?v=47b0bac2c9ac" width="2560" height="1440" alt="" draggable="false" fetchpriority="high">
   <button id="motion" type="button" aria-controls="film" aria-label="Play / 播放" aria-describedby="film-description">
    <video id="film" muted playsinline loop preload="none" poster="assets/sabzeruz-eevee-1440.webp?v=47b0bac2c9ac" data-src="assets/sabzeruz-eevee-1440.mp4?v=0eef62c4ccfc" data-mobile="assets/sabzeruz-eevee-1080.mp4?v=e054b42a9010" aria-hidden="true"></video>
@@ -173,15 +168,13 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
  <div class="sectiontitle"><h2><span lang="en">Video <span class="tape">tutorials</span></span><span lang="zh">视频<span class="tape">教程</span></span></h2></div>
  <p class="lesson-intro"><span lang="en">I recorded four tutorials in Mandarin. The first covers modeling with Geometry Nodes. I spent two episodes on the materials, then finished with animation and compositing.</span><span lang="zh">这次做花神诞祭，从花的建模到最后的动画合成，我一共录了四期。材质这部分讲得比较细，分了上下两期。</span></p>
  <div class="classroom">
-  <div id="playing"><div class="tutorial-film">
-   <svg class="sketch-rim" viewBox="0 0 800 450" aria-hidden="true"><use href="#sketch-frame"/></svg>
+  <div id="playing">
    <div id="player">
-   <a id="play" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1oHgC6VEVq/" aria-label="Play lesson 1 / 播放第一期">
-    <img src="assets/lesson.webp" alt="" width="960" height="540" loading="lazy">
-    <span><svg class="icon" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></span>
-   </a>
-  </div>
-  </div>
+    <a id="play" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1oHgC6VEVq/" aria-label="Play lesson 1 / 播放第一期">
+     <img src="assets/lesson.webp" alt="" width="960" height="540" loading="lazy">
+     <span><svg class="icon" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></span>
+    </a>
+   </div>
   <div id="source" hidden><span></span><a class="under" href="https://www.bilibili.com/video/BV1oHgC6VEVq/" target="_blank" rel="noopener"><span lang="en">Open on Bilibili</span><span lang="zh">去 B 站看</span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a></div></div>
   <div class="playlist">
   <div class="episodes"><div class="lesson-row"><a class="episode" data-bvid="BV1oHgC6VEVq" data-aid="116962998951601" data-cid="40188576940" href="https://www.bilibili.com/video/BV1oHgC6VEVq/" target="_blank" rel="noopener" aria-current="true">
@@ -212,7 +205,6 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
   </ol>
   </div>
  </details>
- <p class="add-on"><span lang="en">If anything’s unclear, leave a comment under the episode you’re watching.</span><span lang="zh">如果有哪个地方我没讲清楚，可以直接在那期视频下面留言。</span></p>
 </section>
 <section id="node-console" aria-labelledby="plugin-title">
  <div class="console-info">
