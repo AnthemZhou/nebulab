@@ -7,14 +7,15 @@
   const core = stars.querySelector('.star-core')
   const download = document.querySelector('.hero .download')
   const hero = document.querySelector('.hero')
-  const colors = ['#00e781', '#fffbee', '#bbb1fc', '#111016', '#ffe58c']
-  const [green, cream, lilac, ink] = colors
+  const colors = ['#00e781', '#fffbee', '#a593ff', '#111016', '#ffe58c']
+  const [green, cream, lilac] = colors
   const canvas = document.createElement('canvas')
   canvas.setAttribute('aria-hidden', 'true')
   canvas.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:7;width:100%;height:100%'
   const ctx = canvas.getContext('2d')
-  let frameId
-  const animations = []
+  const effects = new Set()
+  const animations = new Set()
+  let frameId, bounds
 
   // Animate within the SVG so the hit area stays still as the pixels scatter.
   const constellation = [
@@ -35,20 +36,24 @@
   function stop() {
     if (!canvas.isConnected) return
     cancelAnimationFrame(frameId)
+    effects.clear()
     animations.forEach(animation => animation.cancel())
-    animations.length = 0
+    animations.clear()
+    bounds = null
     canvas.remove()
     canvas.width = canvas.height = 0
   }
 
   function bounce(element, angle, delay) {
     if (!element?.animate) return
-    animations.push(element.animate([
+    const animation = element.animate([
       {scale:'1', rotate:'0deg'},
       {scale:'.92', rotate:angle+'deg', offset:.24},
       {scale:'1.06', rotate:(-.45 * angle)+'deg', offset:.56},
       {scale:'1', rotate:'0deg'}
-    ], {duration:370, delay, easing:'ease-out'}))
+    ], {duration:370, delay, easing:'ease-out'})
+    animations.add(animation)
+    animation.onfinish = animation.oncancel = () => animations.delete(animation)
   }
 
   // A pixel star, a checker, a cross or a square.
@@ -111,79 +116,92 @@
     }
   }
 
-  // Alternate between tighter and wider arcs so consecutive trails stay distinct.
-  let wider = false
-  function flightPath(start, width) {
+  // The first Bézier handle sets the launch velocity, the second steers the landing.
+  let vertical = false
+  function flightPath(start, x, y) {
     const film = document.querySelector('.reel').getBoundingClientRect()
-    const bend = wider ? between(0,.38) : between(.62,1)
-    wider = !wider
-    if (film.top > start.bottom) {
-      return {
-        cx:width*(.61+.38*bend), cy:film.top+film.height*between(.05,.52),
-        dx:width*between(.82,1.04), dy:film.top+film.height*between(.74,1.23)
-      }
-    }
-    const top = film.top - parseFloat(getComputedStyle(hero).paddingTop)*.8
-    return {
-      cx:start.left-film.width*between(.19,.58), cy:top+film.height*.42*bend,
-      dx:film.left-film.width*between(.03,.19), dy:top+film.height*between(.02,.27)
-    }
+    const fromX = start.left + start.width/2
+    const fromY = start.top + start.height/2
+    const stacked = film.top > start.bottom
+    const down = vertical
+    vertical = !vertical
+    const reach = stacked ? film.width : fromX-x
+    const drop = stacked ? y-fromY : film.height
+    const cx = down ? fromX : fromX - reach*between(.33,.68)
+    const cy = down ? fromY + drop*between(.52,.88) : fromY
+    const dx = stacked
+      ? film.left + film.width*(down ? between(.79,1) : between(.06,.28))
+      : x + reach*(down ? between(.35,.68) : between(.04,.26))
+    const dy = stacked
+      ? film.top + film.height*between(.68,1.12)
+      : down ? y + drop*between(.03,.25) : fromY + drop*between(-.04,.25)
+    return {fromX,fromY,cx,cy,dx,dy}
   }
 
-  function play(target, full=false) {
-    stop()
-    if (!ctx || reduced.matches || document.hidden) return
-    const box = target.getBoundingClientRect()
-    if (!box.width) return
-    const x = box.left + box.width*(full ? .88 : .5)
-    const y = box.top + box.height*(full ? .18 : .5)
-    const unit = full ? Math.max(2.3, Math.min(8, hero.clientWidth/210)) : 2.45
-    // Avoid a full-screen high-DPI backing store for small local feedback.
-    const bounds = full
-      ? {left:0, top:0, width:document.documentElement.clientWidth, height:innerHeight}
-      : {left:x-96, top:y-96, width:192, height:192}
+  // Keep small, local bursts cheap. Promote to a shared viewport layer only
+  // when a star flies or overlapping effects need more than one small region.
+  function prepareLayer(x, y, full) {
+    if (bounds?.full || (bounds && !full && bounds.x===x && bounds.y===y)) return
+    bounds = full || bounds
+      ? {full:true, left:0, top:0, width:document.documentElement.clientWidth, height:innerHeight}
+      : {x,y,left:x-96, top:y-96, width:192, height:192}
     const {left,top,width,height} = bounds
     const dpr = Math.min(devicePixelRatio, 2, Math.sqrt(6000000/(width*height)))
     canvas.width = Math.round(width*dpr)
     canvas.height = Math.round(height*dpr)
     Object.assign(canvas.style, {left:left+'px',top:top+'px',width:width+'px',height:height+'px'})
     ctx.setTransform(dpr,0,0,dpr,-left*dpr,-top*dpr)
-    document.body.append(canvas)
+    if (!canvas.isConnected) document.body.append(canvas)
+  }
 
-    const sparks = spray(full)
-    const origin = full && core.getBoundingClientRect()
-    const fromX = full && origin.left + origin.width/2
-    const fromY = full && origin.top + origin.height/2
-    const flight = full && fromY > 0 && y < height && flightPath(origin, width)
-    const impact = flight ? 410 : 0
-    if (full) {
-      scatter()
-      bounce(download, 0, Math.max(0,impact-55))
-      bounce(hero.querySelector('h1 [lang="'+document.documentElement.lang+'"] .tape'), 3, impact+95)
-    }
-
-    const start = performance.now()
-    function draw(now) {
+  const launchDelay = 55, flightTime = 440
+  function draw(now) {
+    const {left,top,width,height} = bounds
+    ctx.clearRect(left,top,width,height)
+    for (const effect of effects) {
+      const {start,x,y,unit,flight,impact,full,sparks,head} = effect
       const elapsed = now-start
-      if (elapsed > impact+590) return stop()
-      ctx.clearRect(left,top,width,height)
-      if (flight && elapsed < impact+130) {
-        const {cx,cy,dx,dy} = flight
+      if (elapsed > impact+590) {
+        effects.delete(effect)
+        continue
+      }
+      if (flight && elapsed < impact+flightTime*.32) {
+        const {fromX,fromY,cx,cy,dx,dy} = flight
         for (let i=8; i>=0; i--) {
-          const t = (elapsed-55)/355 - i*.04
+          const t = (elapsed-launchDelay)/flightTime - i*.04
           if (t<0 || t>1) continue
           const b = 1-t, k = 3*b*t
           const px = fromX*b**3 + cx*b*k + dx*t*k + x*t**3
           const py = fromY*b**3 + cy*b*k + dy*t*k + y*t**3
           const size = unit*(1.55-.114*i)
-          stamp(px,py,size*1.18,ink,i ? 2 : 0)
-          stamp(px,py,size,i ? (i%3 ? green : lilac) : cream,i ? 2 : 0)
+          stamp(px,py,size,i ? (i%3 ? green : lilac) : head,i ? 2 : 0)
         }
       }
       if (elapsed >= impact) burst(x,y,unit,elapsed-impact,full,sparks)
-      frameId = requestAnimationFrame(draw)
     }
-    frameId = requestAnimationFrame(draw)
+    if (effects.size) frameId = requestAnimationFrame(draw)
+    else stop()
+  }
+
+  function play(target, full=false) {
+    if (!ctx || reduced.matches || document.hidden) return
+    const box = target.getBoundingClientRect()
+    if (!box.width) return
+    const x = box.left + box.width*(full ? .88 : .5)
+    const y = box.top + box.height*(full ? .18 : .5)
+    const unit = full ? Math.max(2.3, Math.min(8, hero.clientWidth/210)) : 2.45
+    prepareLayer(x,y,full)
+    const origin = full && core.getBoundingClientRect()
+    const flight = full && origin.bottom > 0 && y < innerHeight && flightPath(origin,x,y)
+    const impact = flight ? launchDelay+flightTime : 0
+    const head = document.documentElement.dataset.theme==='light' ? lilac : cream
+    effects.add({start:performance.now(),x,y,unit,flight,impact,full,sparks:spray(full),head})
+    if (effects.size===1) frameId = requestAnimationFrame(draw)
+    if (full) {
+      scatter()
+      bounce(download, 0, Math.max(0,impact-55))
+      bounce(hero.querySelector('h1 [lang="'+document.documentElement.lang+'"] .tape'), 3, impact+95)
+    }
   }
 
   stars.addEventListener('pointerenter', event => {
