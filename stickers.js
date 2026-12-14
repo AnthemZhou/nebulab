@@ -243,6 +243,16 @@
   for (const button of [stars, download]) {
     button.addEventListener('click', () => play(download,true))
   }
+  const smiley = document.querySelector('.smiley')
+  let winkTimer
+  smiley.addEventListener('click', () => {
+    smiley.classList.add('winking')
+    clearTimeout(winkTimer)
+    winkTimer = setTimeout(() => smiley.classList.remove('winking'), 430)
+    if (reduced.matches) return
+    play(smiley)
+    bounce(smiley.querySelector('svg'), -18, 0)
+  })
   for (const control of document.querySelectorAll('.file,.all-files,.get-console,.arrows button,.episode,.practice summary,#show-search,#show-snippet')) {
     const target = control.querySelector('.index,.disclosure,svg') || control
     control.addEventListener('click', () => play(target))

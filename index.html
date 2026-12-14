@@ -24,11 +24,11 @@
 <link rel="preload" href="assets/fonts/Syne.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/NotoSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/NotoSansSC.woff2?v=97d546f94265" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=a3af3854772c">
+<link rel="stylesheet" href="site.css?v=4eb796350d24">
 <script>if (new URLSearchParams(location.search).get('lang')==='zh') document.documentElement.lang='zh'
 try { if(localStorage.getItem('anthem-theme')==='light') document.documentElement.dataset.theme='light' } catch {}</script>
 <script defer src="site.js?v=b056c0472eb5"></script>
-<script defer src="stickers.js?v=47d59d3ce02b"></script>
+<script defer src="stickers.js?v=c7962a7a2595"></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
@@ -398,12 +398,18 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
 </main>
 <footer id="contact" aria-label="Contact / 联系我">
  <div class="wrap foot">
-  <h2><span lang="en">Anthem Zhou</span><span lang="zh">一周不剩</span><svg class="smiley" aria-hidden="true" viewBox="0 0 48 48">
-   <circle cx="24" cy="24" r="23.5" fill="var(--cream)"/>
-   <circle cx="24" cy="24" r="19.7" fill="var(--lilac)" stroke="#080808" stroke-width="2.5"/>
-   <path fill="currentColor" d="M16 13h4v10h-4zm12 0h4v10h-4z"/>
-   <path d="M12 26Q24 46 36 26" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-  </svg></h2>
+  <div class="signature">
+   <h2><span lang="en">Anthem Zhou</span><span lang="zh">一周不剩</span></h2>
+   <button type="button" class="smiley" aria-label="Wink and pop pixel stars / 眨眼并弹出像素星星">
+    <svg aria-hidden="true" viewBox="0 0 48 48">
+     <circle cx="24" cy="24" r="23.5" fill="var(--cream)"/>
+     <circle cx="24" cy="24" r="19.7" fill="var(--lilac)" stroke="#080808" stroke-width="2.5"/>
+     <path fill="currentColor" d="M16 13h4v10h-4z"/>
+     <path class="smiley-eye" fill="currentColor" d="M28 13h4v10h-4z"/>
+     <path d="M12 26Q24 46 36 26" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    </svg>
+   </button>
+  </div>
   <a class="back-top" href="#top"><span lang="en">Back to top</span><span lang="zh">回到顶部</span><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></a>
   <p><span lang="en">If you make something with these nodes, tag me when you post it. I’d love to see it.</span><span lang="zh">如果大家用这套节点做了其他作品，发布的时候也可以 @ 我，我想看看大家是怎么用的。</span></p>
   <div class="networks">

@@ -19,11 +19,11 @@
   --green:#00e781; --black:#000; --cream:#faf8ed; --lilac:#a593ff;
   --highlight:var(--green);
   --paper:var(--black); --text:#f5f5f5; --muted:#b3b3b3; --line:#353535; --border:#595959;
-  --alternate:#0f0f0f; --flag:var(--green); --check:16px; --flag-width:calc(5 * var(--check));
+  --flag:var(--green); --check:16px; --flag-width:calc(5 * var(--check));
   /* One centered column for the header, hero, sections and footer. */
   --pad:max(4%, (100% - 1280px) / 2); --head:clamp(76px,7.2vw,100px);
-  --space:clamp(44px,4.35vw,60px); --ease:cubic-bezier(.25,.76,.23,1);
-  --copy-size:clamp(.9375rem,1.19vw,1.125rem);
+  --space:clamp(40px,4vw,54px); --ease:cubic-bezier(.25,.76,.23,1);
+  --copy-size:clamp(.875rem,1.08vw,1rem);
   --lead-size:clamp(1.1875rem,.625rem + .82vw,1.375rem);
   --small:clamp(14px,1.19vw,17px); --large:clamp(20px,1.8vw,26px);
   --body:"Noto Sans","Noto Sans SC","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
@@ -36,7 +36,7 @@
 @media(min-width:1100px) { :root {--check:20px} }
 @media(min-width:1400px) { :root {--check:24px} }
 :root[data-theme="light"] {
-  color-scheme:light;--paper:#fff;--alternate:var(--paper);--flag:var(--lilac);
+  color-scheme:light;--paper:#fff;--flag:var(--lilac);
   --text:var(--black);--muted:#5d5d59;--line:#cececa;--border:#b4b4af
 }
 * {box-sizing:border-box}
@@ -124,28 +124,23 @@ h1,h2,h3 {font-weight:500;line-height:1.1;letter-spacing:-.035em}
   font-size:var(--copy-size);line-height:1.65;text-wrap:pretty
 }
 .content p:is(.intro,.lesson-intro,.pitch) {font-size:var(--lead-size);line-height:1.55}
-.content p.intro {text-wrap:balance}
 .lesson-intro {max-width:43em;margin-bottom:clamp(24px,2vw,40px)}
 .practice li {overflow-wrap:anywhere}
 .content {margin-top:calc(var(--space)*.78)}
 .content > section {
   position:relative;padding:calc(var(--space)*.9) var(--pad) var(--space)
 }
-.content > section:nth-child(odd) {background:var(--alternate)}
 .sectiontitle {justify-content:space-between;gap:18px;margin-bottom:clamp(24px,2.45vw,36px)}
 .sectiontitle h2 {font-size:clamp(42px,4.45vw,64px)}
 .smallLink {font-size:1em}
 .split,.classroom,.terms {display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:start}
 h3,.practice summary,.episodeTitle {font-size:var(--large);line-height:1.24;letter-spacing:-.02em}
-#files {--file-title:clamp(1.25rem,1.52vw,1.375rem);--file-note:clamp(.9375rem,1.03vw,1.125rem)}
-#files .sectiontitle {margin-bottom:clamp(30px,2.85vw,40px)}
+#files {--file-title:clamp(1.25rem,1.52vw,1.375rem);--file-gap:clamp(16px,1.55vw,22px)}
+#files .sectiontitle {margin-bottom:clamp(20px,2vw,28px)}
+#files .intro {font-size:clamp(1rem,1.47vw,1.3125rem);line-height:1.42;text-wrap:balance;margin-bottom:var(--file-gap)}
 .split {grid-template-columns:1.04fr 1fr}
 .gallery,.list {min-width:0}
 .all-files {font-size:var(--file-title);line-height:1.55}
-.intro {margin-bottom:clamp(24px,2vw,30px)}
-@media(min-width:931px) {
-  .intro {min-height:calc(var(--file-title)*1.55);align-content:center}
-}
 #frame,#play {display:block;width:100%;position:relative;aspect-ratio:16 / 9;overflow:hidden;border-radius:11px;background:#101010;color:white}
 #frame {cursor:zoom-in}
 #preview {scroll-margin-top:9px}
@@ -155,24 +150,26 @@ h3,.practice summary,.episodeTitle {font-size:var(--large);line-height:1.24;lett
 figcaption,.caption,.file,.meta,.lesson-row,.episode,.external,.practice summary {align-items:center}
 figcaption,.caption,.file,.meta,.lesson-row,.episode,.external,.practice summary {display:flex}
 figcaption,.practice summary {justify-content:space-between}
-figcaption {margin:10px 0 20px}
+figcaption {margin:10px 0 12px}
 .caption {gap:1.4em}
-.duration,.meta,.all-files small {font-size:.91em;color:var(--muted);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.duration,.meta,.all-files small {font-size:var(--copy-size);color:var(--muted);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
 .arrows {gap:8px}
 .external {height:40px;width:40px;display:grid;place-items:center;border:1px solid var(--border);border-radius:50%;flex:none}
 .tip,.help,.terms p,.practice ol,.file p,.foot p {color:var(--muted)}
 .tip {max-width:42em}
-.all-files {gap:.9em;padding-bottom:clamp(24px,2vw,30px)}
-.all-files small,.meta {font-size:var(--file-note);margin-left:auto}
-.file {gap:clamp(16px,1.65vw,24px);padding:24px 0;border-top:1px solid var(--line)}
+.all-files {gap:.9em;padding-bottom:var(--file-gap)}
+.all-files small,.meta {margin-left:auto}
+.file {gap:clamp(14px,1.35vw,20px);padding:16px 0;border-top:1px solid var(--line)}
 .file img {border-radius:6px;object-fit:cover;width:clamp(54px,4.2vw,62px);height:auto;aspect-ratio:1;flex:none}
-@media(min-width:1081px) {
+@media(min-width:931px) {
+  .intro {min-height:calc(var(--file-title)*1.55);align-content:center}
   /* Share spare height across the rows while allowing longer labels to wrap. */
   .list {display:flex;flex-direction:column;align-self:stretch}
-  .file {flex:1 0 auto;padding-block:18px}
+  .file {flex:1 0 auto;padding-block:8px}
 }
 .file h3 {font-size:var(--file-title)}
-.file p {margin-top:.42em}
+.file p {margin-top:.24em}
+#files .file p {line-height:1.48}
 .meta {gap:1.28em}
 .meta svg,.all-files svg {color:var(--text);transition:transform .3s var(--ease)}
 #player,#player iframe {width:100%;height:auto;aspect-ratio:16 / 9;border:none;display:block}
@@ -232,7 +229,6 @@ figcaption {margin:10px 0 20px}
 .under {display:inline-flex;color:var(--text);gap:4px;align-items:baseline}
 .doclinks {font-size:var(--copy-size);flex-wrap:wrap;margin-top:1.5em;gap:1.8em}
 footer {
-  --contact-size:clamp(.875rem,1.08vw,1rem);
   --text:var(--black);--muted:var(--black);--border:#000a;--highlight:var(--black);--flag:var(--green);
   background:var(--green);color:var(--black);
   padding-block:clamp(26px,2.4vw,34px) clamp(20px,1.8vw,26px)
@@ -243,15 +239,20 @@ footer ::selection {background:var(--black);color:var(--green)}
   grid-template-areas:"name top" "note links";
   gap:.85em min(3vw,42px)
 }
-.foot h2 {grid-area:name;font-size:clamp(29px,3vw,42px);display:flex;align-items:center;gap:.3em}
-.smiley {width:1.1em;height:1.1em;flex:none;transform:rotate(-12deg);filter:drop-shadow(1px 2px 0 #000)}
-.foot p {grid-area:note;max-width:70ch;font-size:var(--contact-size);line-height:1.55;text-wrap:pretty}
+.signature {grid-area:name;display:flex;align-items:center;gap:clamp(8px,1vw,15px)}
+.foot h2 {font-size:clamp(29px,3vw,42px)}
+.smiley {width:clamp(44px,4.25vw,60px);aspect-ratio:1;flex:none;border-radius:50%}
+.smiley svg {display:block;width:100%;transform:rotate(-12deg);filter:drop-shadow(1px 2px 0 #000);transition:transform .32s var(--ease)}
+.smiley:is(:hover,:focus-visible) svg {transform:rotate(4deg)}
+.smiley-eye {transform-box:fill-box;transform-origin:center;transition:transform 80ms ease}
+.smiley.winking .smiley-eye {transform:scaleY(.17)}
+.foot p {grid-area:note;max-width:70ch;font-size:var(--copy-size);line-height:1.55;text-wrap:pretty}
 .back-top {grid-area:top;justify-self:end;gap:.43em;min-height:40px;font-size:var(--copy-size);white-space:nowrap}
 .back-top .icon {transform:rotate(-90deg)}
 .networks {grid-area:links;justify-self:end;justify-content:end;gap:clamp(8px,.9vw,18px)}
 .networks a {
   gap:.53em;border:1px solid var(--border);padding:.72em 1em;border-radius:44px;
-  font-size:var(--contact-size);white-space:nowrap
+  font-size:var(--copy-size);white-space:nowrap
 }
 @media(max-width:930px) {
   .foot {grid-template-areas:"name top" "note note" "links links"}
@@ -297,8 +298,7 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
 }
 @media(max-width:1080px) {
   .split,.classroom {gap:3.3vw}
-  .file {align-items:start}
-  .meta {flex-direction:column-reverse;gap:.7em;align-items:end}
+  .meta {flex-direction:column-reverse;gap:.4em;align-items:end}
   .lesson-row,.episode {gap:.6em}
   .episodeTitle {font-size:18px}
 }
@@ -309,10 +309,8 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
   nav.visible {display:flex}
 }
 @media(max-width:930px) {
-  #files .sectiontitle {margin-bottom:32px}
   .split,.classroom,.terms {grid-template-columns:1fr;gap:30px}
   .tip {max-width:none}
-  .file {align-items:center}
   .meta {flex-direction:row;align-items:center}
   .episodeTitle {font-size:20px}
   .episode,.lesson-row {gap:1.1em}
@@ -321,7 +319,7 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
   .terms p {max-width:62em}
 }
 @media(max-width:700px) {
-  :root {--pad:4.35vw;--head:69px;--space:40px;--small:15px;--copy-size:1rem}
+  :root {--pad:4.35vw;--head:69px;--space:40px;--small:15px}
   .brand {font-size:clamp(22px,6.2vw,32px)}
   .tools {gap:7px}
   #theme {padding-inline:7px;gap:7px}
@@ -338,21 +336,16 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
   .smallLink svg {width:14px}
   .split,.classroom,.terms {gap:26px}
   .classroom {gap:8px}
-  #files .sectiontitle {margin-bottom:28px}
-  .intro {margin-bottom:18px}
-  .all-files {padding-bottom:20px;gap:.6em}
-  .all-files small {font-size:14px}
+  .all-files {gap:.6em}
   .tip br {display:none}
   .file {display:grid;grid-template-columns:53px 1fr auto;gap:9px 13px}
   .file div {display:contents}
   .file h3 {line-height:1.24}
   .file img {width:53px}
   .file p {grid-column:1 / -1;grid-row:2;margin-top:0}
-  .meta {font-size:14px}
   .caption {gap:.6em;font-size:15px}
   .episode,.lesson-row {gap:.68em}
   .episode {padding-block:23px}
-  .duration {font-size:13px}
   .episodeTitle {font-size:17px}
   .help {margin:20px 0}
   .practice summary {font-size:18px}
@@ -404,7 +397,7 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
 .hero h1 .tape {display:block;width:max-content;padding-block:.045em .135em;transform:rotate(-3deg);margin:.11em 0 0 .05em;letter-spacing:-.058em}
 :root[lang=zh] .hero h1 {font-weight:745;letter-spacing:-.035em}
 :root[lang=zh] .hero h1 .tape {letter-spacing:-.035em;font-weight:785}
-.mast p {font-size:clamp(14px,1.45cqw,24px);line-height:1.45;margin-top:2.45cqw;color:var(--muted)}
+.mast p {font-size:var(--copy-size);line-height:1.45;margin-top:2.45cqw;color:var(--muted)}
 .actions {grid-area:actions;align-self:end;display:grid;gap:1.05cqw;width:27cqw;margin-top:2cqw}
 .actions a {
   display:flex;align-items:center;gap:.64em;height:max(42px,5.15cqw);
@@ -414,7 +407,7 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
 }
 .actions a .icon {margin-left:auto;order:1;width:1em;height:1em}
 .actions small {font:500 .79em/1.2 var(--body);letter-spacing:0;opacity:.76}
-.under-reel {margin-top:4.1cqw;gap:1.05em;font-size:clamp(14px,1.04cqw,20px)}
+.under-reel {margin-top:4.1cqw;gap:1.05em;font-size:var(--copy-size)}
 #pixel-stars {
   --cluster:min(27.5cqw,calc(var(--top-gap) * 4));--pixel-ink:#090a09;
   position:absolute;grid-area:reel;z-index:1;display:block;right:-2.4cqw;
@@ -480,7 +473,7 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
   .actions a {gap:.45em;padding-inline:.94em}
 }
 @container (width < 900px) {
-  .under-reel {gap:7px;font-size:13px}
+  .under-reel {gap:7px}
   .project-note {gap:.48em}
   #copy,#enlarge {width:38px;height:38px;justify-content:center;border-radius:50%;border:1px solid var(--border);flex:none}
   #copy {margin-left:0}
@@ -496,12 +489,8 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
 }
 @container (width < 625px) {
   .actions a {font-size:13px;height:36px}
-  .mast p {font-size:13px}
   .actions {width:31cqw}
   .actions a {padding-inline:.65em}
-}
-@container (width < 540px) {
-  .under-reel {font-size:12px}
 }
 @media(max-height:460px) and (min-width:510px) {
   :root {--head:52px}
@@ -514,7 +503,7 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
     grid-template-rows:auto;column-gap:0
   }
   .hero h1,:root[lang=zh] .hero h1 {font-size:min(12.1cqw,68px)}
-  .mast p {font-size:clamp(15px,4.2cqw,21px);margin-top:3.5cqw}
+  .mast p {margin-top:3.5cqw}
   #pixel-stars {grid-area:intro;top:1.5cqw;right:-2%;width:46cqw;--pixel-ink:currentColor}
   .ticket {width:30cqw;padding:.6cqw;border-radius:1.12cqw;font-size:1.76cqw;left:auto;right:-1cqw;bottom:-4cqw}
   .ticket::after {left:-17%;top:29%;width:16%}
@@ -547,7 +536,7 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
 @media(max-width:509px) and (max-height:440px) and (orientation:landscape) {
   .hero {max-width:max(286px,calc((100svh - 107px) * 1.36))}
   .hero h1,:root[lang=zh] .hero h1 {font-size:8.5cqw}
-  .mast p {margin-top:8px;font-size:13px}
+  .mast p {margin-top:8px}
   .actions small {display:none}
 }
 
@@ -600,19 +589,19 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
   --cap:#f4f4f3;--soft:#aaaab0;--accent:var(--green);
   background:radial-gradient(ellipse at 50% 60%,#252529 0%,#151517 60%,#111113);
   color:var(--cap);border:1px solid #353537;border-radius:14px;
-  padding:clamp(26px,2.48vw,36px) 6%;letter-spacing:0;min-width:0;container-type:inline-size;
+  padding:clamp(18px,1.4vw,22px) 4.5%;letter-spacing:0;min-width:0;container-type:inline-size;
   font-family:"Noto Sans","Noto Sans SC","Node Labels",sans-serif
 }
-.sample {max-width:42em;margin:auto;min-width:0;font-size:clamp(15px,3.2cqw,22px)}
+.sample {max-width:42em;margin:auto;min-width:0;font-size:clamp(15px,3.05cqw,19px)}
 .demo-head,.demo-foot,.examples,.node-languages,#demo-toggle {display:flex;align-items:center}
 .demo-head,.demo-foot,.node-languages {justify-content:space-between}
 #demo-toggle,.node-languages button,.examples button {touch-action:manipulation}
-#demo-toggle {gap:.54em;min-height:40px;color:var(--soft);font-size:.82em;transition:color .25s}
+#demo-toggle {gap:.54em;min-height:40px;color:var(--soft);font-size:var(--copy-size);transition:color .25s}
 #demo-toggle:hover {color:white}
 #demo-toggle svg {color:var(--cap)}
 .playing #demo-toggle .icon,.sandbox:not(.playing) .demo-pause {display:none}
-.node-languages {margin-block:.85em 1.25em;gap:.2em}
-.node-languages button {min-height:40px;padding:.42em .55em;font-size:.88em;border-radius:2em;color:#bcbcc1}
+.node-languages {margin-block:clamp(10px,2.4cqw,14px);gap:.2em}
+.node-languages button {min-height:40px;padding:.42em .55em;font-size:var(--copy-size);border-radius:2em;color:#bcbcc1}
 .node-languages button:hover {color:white;background:#ffffff14}
 .node-languages button[aria-pressed=true] {background:var(--cap);color:#141415}
 /* Blender category fills, borders and left-edge lines in normal/active states. */
@@ -687,14 +676,14 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
 .result-menu button:not(:disabled):is(:hover,:focus-visible,.suggested) {background:#404040}
 .result-menu button:disabled {color:#77777c}
 .demo-foot,.demo-options,.color-options {display:flex;align-items:center;justify-content:space-between}
-.demo-foot {margin-top:.65em;gap:.48em;flex-wrap:wrap}
+.demo-foot {margin-top:6px;gap:.48em;height:42px;line-height:1.3}
 .examples {gap:1em}
-.examples button,#demo-hint,.demo-options {font-size:.82em}
+.examples button,#demo-hint,.demo-options {font-size:var(--copy-size)}
 .examples button {padding:8px 0;color:#d1d1d6;text-decoration:underline;text-underline-offset:.28em;text-decoration-color:#646466;transition:color .2s}
 .examples button:hover,.examples button[aria-pressed=true] {color:var(--accent);text-decoration-color:currentColor}
 #demo-hint,.demo-options {color:var(--soft)}
-.demo-options {margin-top:1.05em;padding-top:.84em;gap:.8em;border-top:1px solid #ffffff1f}
-#demo-status {line-height:1.45;min-height:2.9em;display:flex;align-items:center;text-wrap:pretty;overflow-wrap:anywhere}
+.demo-options {margin-top:4px;padding-top:10px;gap:.8em;border-top:1px solid #ffffff1f}
+#demo-status {height:3em;line-height:1.42;overflow:auto;align-content:safe center;text-wrap:pretty;overflow-wrap:anywhere}
 .color-options {gap:.2em;flex:none;padding:3px;border-radius:.52em;background:#101011;border:1px solid #343437}
 .color-options button {padding:.34em .65em;border-radius:.35em;min-height:2em}
 .color-options button[aria-pressed=true] {background:#37373a;color:#fff}
@@ -703,7 +692,6 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
 .sandbox .node-row:focus-visible {outline-offset:-2px}
 @media(max-width:1100px) {
   #node-console {gap:4vw}
-  .sandbox {padding-inline:5%}
 }
 @media(max-width:930px) {
   #node-console {grid-template-columns:1fr;gap:32px}
@@ -711,7 +699,7 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
   #plugin-title {font-size:clamp(38px,7.3vw,62px)}
 }
 @container (max-width:455px) {
-  .node-languages {display:grid;grid-template-columns:repeat(3,1fr);margin-block:1em;gap:3px}
+  .node-languages {display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
   .node-languages button {font-size:14px;min-height:37px;padding:.3em}
 }
 @container (max-width:455px) {
@@ -724,9 +712,7 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
   .result-menu button {min-height:42px}
   .node-row .grip {width:1.7em}
   .examples {width:100%;justify-content:space-between;gap:.25em}
-  .examples button {font-size:.92em}
   #demo-hint {display:none}
-  .demo-options {margin-top:.5em}
   .color-options button {min-height:2.62em}
 }
 @container (max-width:315px) {
@@ -739,7 +725,6 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
 }
 .nc-key {white-space:nowrap}
 /* A common, stable viewport for search and the four-step snippet example. */
-#node-console {align-items:start}
 .demo-views {position:relative;display:flow-root}
 .demo-tabs {display:flex;gap:1.22em;align-items:center}
 .demo-tabs button {position:relative;font-size:1.02em;color:#a8a8af;min-height:42px;font-weight:500;white-space:nowrap}
@@ -763,11 +748,8 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
 .line-mode .node-row .node-result {padding-left:.17em}
 #demo-list {height:calc(var(--count) * var(--row));max-height:none;scroll-behavior:auto;overflow-anchor:none}
 #demo-list:empty {margin-top:var(--gap)}
-.demo-foot {height:2.65em;line-height:1.3;flex-wrap:nowrap}
 .examples button {height:2.65em;line-height:1.3;white-space:nowrap}
 #demo-hint {flex:none;white-space:nowrap}
-.demo-options {margin-top:.55em}
-#demo-status {height:3em;min-height:0;line-height:1.42;overflow:auto;display:block;align-content:safe center}
 #demo-snippet {position:absolute;inset:1em 0 0;display:grid;grid-template-rows:minmax(0,1fr) 4.7em 2.8em;min-width:0}
 .sn-scene {display:grid;grid-template-rows:2.45em minmax(0,1fr);background:#1d1d1e;border:1px solid #444447;border-radius:.45em;overflow:hidden}
 .sn-title,.sn-title>span:first-child,.sn-keys {display:flex;align-items:center}
@@ -818,7 +800,7 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
 .sn-match {padding-left:0;margin-top:.48em;background:#3f3f41}
 .sn-match>span {background:#303f45;color:#e5eff5;border:1px solid #608494;height:100%;display:flex;align-items:center;gap:.44em;border-radius:.3em;padding:0 .56em}
 .sn-match i {border-left:.35em solid currentColor;border-block:.2em solid transparent}
-.sn-caption {display:flex;align-items:center;gap:.4em;justify-content:space-between;line-height:1.4;font-size:.88em;text-wrap:pretty}
+.sn-caption {display:flex;align-items:center;gap:.4em;justify-content:space-between;line-height:1.4;font-size:var(--copy-size);text-wrap:pretty}
 #sn-guide {color:#d4d4d8}
 #sn-keys {white-space:nowrap;display:flex;align-items:center;gap:.29em;color:#aaa;font-size:.91em}
 #sn-keys kbd {font-size:1em;background:#303033;border-color:#58585a;color:#fff;padding:.16em .45em;min-width:1.8em;text-align:center}
@@ -885,25 +867,19 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
   .practice ol {margin-inline:16px}
   .practice li {padding-left:.25em}
   .console-info .label {margin-bottom:.8em}
-  .sandbox {padding:24px 5%}
 }
 @media(max-width:380px) {
   .get-console {font-size:15px}
 }
 
-/* Carry the print details into the controls that describe the actual files,
-   lesson numbers and shortcuts. Keep the Blender demo itself unstyled. */
-/* Leave the divider open behind the flag so the two section fills show through. */
-.content > section::after {
-  content:"";position:absolute;inset:0 0 auto;height:1px;pointer-events:none;
-  background:linear-gradient(to right,var(--flag) var(--pad),transparent var(--pad) calc(var(--pad) + var(--flag-width)),var(--flag) calc(var(--pad) + var(--flag-width)))
-}
+/* Let the checker alone mark the start of each chapter. */
 .content > section::before,footer::before {
   content:"";position:absolute;top:0;left:var(--pad);width:var(--flag-width);height:var(--check);
   transform:translateY(-50%);pointer-events:none;
   background:repeating-conic-gradient(var(--flag) 0 25%,transparent 25% 50%) 0 0/var(--check) var(--check)
 }
-footer::before {background-color:var(--paper)}
+/* Keep both rows above the green footer so the transparent tiles stay visible. */
+footer::before {top:calc(-1 * var(--check))}
 #files .tape {--strip:var(--green);color:var(--black);transform:rotate(-4deg)}
 #tutorials .tape {transform:rotate(1.8deg)}
 #plugin-title .tape {--strip:var(--lilac);color:var(--black);transform:rotate(-2.5deg)}
@@ -1010,7 +986,7 @@ footer::before {background-color:var(--paper)}
 .zip-tag {padding:.24em .55em;border-radius:.4em;margin-right:.55em;font:500 1em/1.2 var(--body)}
 #usage .doclinks .under {gap:.6em}
 #usage .doclinks .icon {color:var(--highlight)}
-footer {position:relative}
+footer {position:relative;margin-top:var(--check)}
 @media (prefers-reduced-motion:no-preference) {
   .nc-key kbd,.arrows button,.zip-tag {transition:translate .15s var(--ease),box-shadow .15s var(--ease)}
   @media (hover:hover) {
@@ -1019,7 +995,6 @@ footer {position:relative}
   .arrows button:active,.all-files:active .zip-tag {translate:0 .13em;box-shadow:0 0 0 var(--shade),0 1px 0 var(--black)}
 }
 @media(min-width:931px) {
-  .sandbox {margin-top:clamp(36px,2.6vw,47px)}
   .episode,.lesson-row {gap:clamp(8px,1vw,15px)}
   .episodeTitle {font-size:clamp(16px,1.6vw,23px)}
   .content .playlist .help {font-size:var(--copy-size);line-height:1.48}
