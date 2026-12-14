@@ -48,14 +48,23 @@ img,video {display:block;max-width:100%}
 .icon {display:block;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
 .defs {position:absolute}
 .wrap {width:calc(100% - var(--pad) * 2);margin-inline:auto}
+/* The corner sticker can bounce past the viewport without widening the page. */
+main {overflow-x:clip}
 header {position:sticky;top:0;background:var(--paper);z-index:8}
-.head,nav,.tools,.brand,.pill,.networks,.networks a,.credits,.back-top,.under-reel,#copy,.sectiontitle,.arrows,.doclinks,.under,.all-files,.actions,.project-note {display:flex;align-items:center}
+.head,nav,.tools,.brand,.pill,.networks,.networks a,.back-top,.under-reel,#copy,.sectiontitle,.arrows,.doclinks,.under,.all-files,.actions,.project-note {display:flex;align-items:center}
 .head {height:var(--head);gap:clamp(8px,.8vw,18px)}
-.brand,.credits {
+.brand {
   font:730 clamp(26px,2.96vw,62px)/1 var(--display);
-  letter-spacing:-.045em;white-space:nowrap
+  letter-spacing:-.045em;white-space:nowrap;
+  margin-right:auto;flex:none;min-height:44px;color:var(--green);transition:color .25s
 }
-.brand {margin-right:auto;flex:none;min-height:44px;color:var(--green);transition:color .25s}
+/* Both strokes sit on Syne's baseline, extending into the A and m. */
+.brand span::before,.brand span::after {
+  content:"";display:inline-block;vertical-align:baseline;
+  background:currentColor;width:.82em;height:.12em
+}
+.brand span::before {margin-right:-.12em}
+.brand span::after {margin-left:-.06em}
 :root[data-theme=light] .brand {color:var(--black)}
 .brand:is(:hover,:focus-visible) {color:var(--text)}
 :root[data-theme=light] .brand:is(:hover,:focus-visible) {color:var(--highlight)}
@@ -110,8 +119,12 @@ h1,h2,h3 {font-weight:500;line-height:1.1;letter-spacing:-.035em}
 .content p.intro {text-wrap:balance}
 .lesson-intro {max-width:43em;margin-bottom:clamp(24px,2vw,40px)}
 .practice li {overflow-wrap:anywhere}
-.content section {margin-top:var(--space)}
-.content section+section {border-top:1px solid var(--line);padding-top:calc(var(--space)*.65)}
+.content {margin-top:var(--space)}
+.content > section {
+  position:relative;padding:calc(var(--space)*.9) var(--pad) var(--space);
+  border-top:2px solid var(--border)
+}
+.content > section:nth-child(odd) {background:color-mix(in srgb,var(--paper),var(--text) 6%)}
 .sectiontitle {justify-content:space-between;gap:18px;margin-bottom:clamp(28px,3.3vw,78px)}
 .sectiontitle h2 {font-size:clamp(42px,4.45vw,130px)}
 .sectiontitle>span {color:var(--muted)}
@@ -213,27 +226,28 @@ figcaption {margin:10px 0 20px}
 footer {
   --text:var(--black);--muted:var(--black);--border:#000a;--highlight:var(--black);
   background:var(--green);color:var(--black);
-  margin-top:var(--space);padding-block:clamp(26px,2.4vw,50px) clamp(20px,1.8vw,38px)
+  padding-block:clamp(26px,2.4vw,50px) clamp(20px,1.8vw,38px)
 }
 footer ::selection {background:var(--black);color:var(--green)}
 .foot {
-  display:grid;align-items:center;grid-template-columns:auto 1fr auto;
-  grid-template-areas:"name name top" "note note note" "logo links links";
-  gap:.6em 1em
+  display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"name top" "note links";
+  gap:.85em 3vw
 }
 .foot h2 {grid-area:name;font-size:clamp(29px,3vw,66px)}
 .foot p {grid-area:note;max-width:70ch}
 .back-top {grid-area:top;justify-self:end;gap:.43em;min-height:40px;font-size:var(--copy-size);white-space:nowrap}
 .back-top .icon {transform:rotate(-90deg)}
-.credits,.networks {margin-top:clamp(10px,1.3vw,28px)}
-.credits {grid-area:logo;justify-self:start}
 .networks {grid-area:links;justify-self:end;justify-content:end;gap:clamp(8px,.9vw,18px)}
 .networks a {
   gap:.53em;border:1px solid var(--border);padding:.72em 1em;border-radius:44px;
   font-size:clamp(14px,1.08vw,19px);white-space:nowrap
 }
+@media(max-width:930px) {
+  .foot {grid-template-areas:"name top" "note note" "links links"}
+  .networks {margin-top:.35em}
+}
 @media(max-width:760px) {
-  .credits {font-size:21px}
   .networks a {gap:.4em;padding:10px 12px;font-size:14px}
 }
 @media(max-width:660px) {
@@ -245,7 +259,6 @@ footer ::selection {background:var(--black);color:var(--green)}
 }
 @media(max-width:380px) {
   .foot h2 {font-size:26px}
-  .credits {font-size:18px}
   .networks a {padding-inline:9px}
   .networks a:last-child svg {display:none}
   .back-top {font-size:14px}
@@ -392,18 +405,15 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
 .under-reel {margin-top:4.1cqw;gap:1.05em;font-size:clamp(14px,1.04cqw,20px)}
 .petal-corner {position:absolute;grid-area:reel;top:-4.1cqw;right:-2.2cqw;width:14.75cqw;z-index:1}
 #petal {display:block;opacity:1;width:100%;border-radius:50%;transform:rotate(-10deg)}
-.petal-print {display:block;width:100%;height:auto;aspect-ratio:208/210;user-select:none;pointer-events:none}
-#petal .petal-print {filter:drop-shadow(.08cqw .16cqw .07cqw #11132766) drop-shadow(.2cqw .42cqw .32cqw #18102740)}
-.sparkles {position:absolute;right:91%;top:1%;width:60%;height:50%;pointer-events:none}
+.petal-print {display:block;width:100%;height:auto;user-select:none;pointer-events:none;filter:drop-shadow(.1cqw .25cqw 0 #0006)}
+.sparkles {position:absolute;right:103%;top:1%;width:39%;height:46%;pointer-events:none}
 .sparkles i {position:absolute;aspect-ratio:1;background:var(--green)}
-.sparkles i:first-child,.sparkles i:nth-child(4),.ticket::after,#usage h2::after {
+.sparkles i:first-child,.ticket::after,#usage h2::after {
   clip-path:polygon(40% 0,60% 0,60% 20%,80% 20%,80% 40%,100% 40%,100% 60%,80% 60%,80% 80%,60% 80%,60% 100%,40% 100%,40% 80%,20% 80%,20% 60%,0 60%,0 40%,20% 40%,20% 20%,40% 20%)
 }
-.sparkles i:first-child {left:49%;top:18%;width:28%}
-.sparkles i:nth-child(2) {left:12%;top:34%;width:8%;background:var(--text)}
-.sparkles i:nth-child(3) {right:1%;top:2%;width:12%;background:var(--lilac)}
-.sparkles i:nth-child(4) {left:60%;bottom:7%;width:20%;background:var(--black)}
-.sparkles i:last-child {top:45%;right:6%;width:21%;background:repeating-conic-gradient(var(--text) 0 25%,transparent 25% 50%) 0 0/50% 50%}
+.sparkles i:first-child {left:0;top:17%;width:41%}
+.sparkles i:nth-child(2) {right:5%;top:0;width:18%;background:var(--lilac)}
+.sparkles i:last-child {top:59%;right:12%;width:32%;background:repeating-conic-gradient(var(--text) 0 25%,transparent 25% 50%) 0 0/50% 50%}
 .ticket {
   position:absolute;z-index:1;left:-2.8cqw;bottom:-2.75cqw;width:19cqw;aspect-ratio:35/13;
   transform:rotate(-9deg);background:var(--cream);padding:.4cqw;border-radius:.74cqw;
@@ -475,8 +485,7 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
   .hero h1,:root[lang=zh] .hero h1 {font-size:min(12.1cqw,68px)}
   .mast p {font-size:clamp(15px,4.2cqw,21px);margin-top:3.5cqw}
   .petal-corner {grid-area:intro;top:0;right:-2%;width:32%}
-  .sparkles {right:87%;top:8%;width:74%;height:60%}
-  .sparkles i:nth-child(4) {background:var(--text)}
+  .sparkles {top:8%}
   .ticket {width:30cqw;padding:.6cqw;border-radius:1.12cqw;font-size:1.76cqw;left:auto;right:-1cqw;bottom:-4cqw}
   .ticket::after {left:-17%;top:29%;width:16%}
   .reel {margin-top:6cqw}
@@ -539,7 +548,8 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 2v
 }
 /* Node Console */
 #node-console {display:grid;grid-template-columns:1fr 1.06fr;align-items:center;gap:6vw}
-#node-console:has(.sandbox[hidden]) {display:block;max-width:75ch}
+#node-console:has(.sandbox[hidden]) {display:block}
+#node-console:has(.sandbox[hidden]) .console-info {max-width:75ch}
 #plugin-title {font:500 clamp(40px,5.18vw,106px)/1.08 var(--display);letter-spacing:-.044em;margin:0 0 .5em -.035em}
 .console-info,.sandbox {min-width:0}
 .console-info .label {color:var(--highlight);margin-bottom:1.1em;font-size:clamp(.9375rem,1.05vw,1.1875rem);letter-spacing:.012em}
@@ -847,9 +857,8 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
 
 /* Carry the print details into the controls that describe the actual files,
    lesson numbers and shortcuts. Keep the Blender demo itself unstyled. */
-.content section {position:relative}
-.content section+section::before,footer::before {
-  content:"";position:absolute;top:0;left:0;width:4em;height:1em;transform:translateY(-50%);
+.content > section::before,footer::before {
+  content:"";position:absolute;top:-1px;left:var(--pad);width:5em;height:1em;transform:translateY(-50%);
   background:repeating-conic-gradient(var(--highlight) 0 25%,var(--paper) 25% 50%) 0 0/1em 1em
 }
 #files .tape {--strip:var(--green);color:var(--black);transform:rotate(-4deg)}
@@ -861,12 +870,12 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
 #files h2,#tutorials h2,#plugin-title {white-space:nowrap}
 /* The paper stays at its printed angle. Clip the front and unfold the
    underside along the same diagonal, without moving the row or its hit area. */
-.peel {
-  --corner:.75em;--peel-time:.4s cubic-bezier(.32,.08,.18,1);
+.peel,.index {
   position:relative;display:inline-block;flex:none;vertical-align:middle;
   font:600 .91em/1.2 ui-monospace,"SFMono-Regular",Consolas,monospace;
   letter-spacing:-.035em;white-space:nowrap
 }
+.peel {--corner:.75em;--peel-time:.4s cubic-bezier(.32,.08,.18,1)}
 .peel > span {
   display:block;padding:.24em .57em;border-radius:.18em;
   color:var(--black);background:var(--lilac)
@@ -875,19 +884,12 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
 #counter {font:inherit;color:var(--black)}
 .zip-tag {margin-right:.45em;transform:rotate(5deg);font-size:1em}
 .zip-tag > span {background:var(--green);padding-inline:.48em .68em}
-.index {transform:rotate(-6deg)}
-.index > span {
-  width:2.48em;text-align:center;padding-inline:0;
-  color:var(--muted);background:var(--paper);box-shadow:inset 0 0 0 1px var(--border)
-}
-.episode[aria-current=true] .index > span {background:var(--green);color:var(--black);box-shadow:none}
 @media (prefers-reduced-motion:no-preference) {
   .peel > span {
     --crease:calc(100% - var(--corner) * var(--lift,0));
     clip-path:polygon(0 0,100% 0,100% var(--crease),var(--crease) 100%,0 100%);
-    transition:clip-path var(--peel-time),text-indent var(--peel-time)
+    transition:clip-path var(--peel-time)
   }
-  .index > span {text-indent:calc(-.32em * var(--lift,0))}
   .peel::before,.peel::after {
     content:"";position:absolute;right:0;bottom:0;
     width:var(--corner);aspect-ratio:1;pointer-events:none;
@@ -902,11 +904,37 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
     background:linear-gradient(135deg,#b5afad 0%,#fffcf0 24%,#f9f7ec 35%,#a39eac 50%);
     clip-path:polygon(0 0,100% 0,0 100%)
   }
-  :is(.lesson-row,figcaption):has(:focus-visible) .peel,
+  figcaption:has(:focus-visible) .peel,
   .all-files:focus-visible .peel {--lift:1}
   @media (any-hover:hover) {
-    :is(.lesson-row,.all-files,figcaption):hover .peel {--lift:1}
+    :is(.all-files,figcaption):hover .peel {--lift:1}
   }
+}
+
+/* A dark paper layer peels away from the green ticket. Only the play icon
+   follows aria-current, so the number resets whenever the pointer leaves. */
+.index {
+  --turn:.46s cubic-bezier(.3,.08,.4,1);
+  --edge:calc(250% - 300% * var(--reveal,0));
+  --slide:calc(37.5% - 75% * var(--reveal,0));
+  isolation:isolate;overflow:hidden;border-radius:.2em;
+  width:2.38em;padding:.24em 0;text-align:center;background:var(--green);
+  color:#bdbdbd;transition:color .12s .13s
+}
+.index::before,.index::after {content:"";position:absolute;pointer-events:none}
+.index::before {
+  z-index:-1;inset:0;border-radius:inherit;background:#111;
+  box-shadow:inset 0 0 0 1px #575757;
+  clip-path:polygon(0 0,var(--edge) 0,0 var(--edge));transition:clip-path var(--turn)
+}
+.index::after {
+  inset:-50%;
+  background:linear-gradient(to bottom right,transparent 39%,#0008 43%,#bdbab4 43.3%,var(--cream) 46%,#bbb9b2 50%,#0005 50.2%,transparent 54%);
+  transform:translate(var(--slide),var(--slide));transition:transform var(--turn)
+}
+.lesson-row:has(:focus-visible) .index,.lesson-row:active .index {--reveal:1;color:var(--black)}
+@media (any-hover:hover) {
+  .lesson-row:hover .index {--reveal:1;color:var(--black)}
 }
 .practice ol {border-top:1px dashed var(--border);padding-top:1.4em}
 .nc-key {display:inline-block;line-height:1.2}
@@ -918,14 +946,10 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
 #usage .doclinks .under {gap:.6em}
 #usage .doclinks .icon {color:var(--highlight)}
 footer {position:relative}
-footer::before {
-  left:var(--pad);background:repeating-conic-gradient(black 0 25%,var(--green) 25% 50%) 0 0/1em 1em
-}
-.credits .petal-print {flex:none;width:1.58em;height:auto;transform:rotate(-12deg);margin-right:.08em}
+footer::before {top:0;background:repeating-conic-gradient(black 0 25%,var(--green) 25% 50%) 0 0/1em 1em}
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .credits .petal-print,.nc-key kbd {transition:translate .24s var(--ease)}
+  .nc-key kbd {transition:translate .24s var(--ease)}
   .pitch:hover kbd {translate:0 2px}
-  .credits:hover .petal-print {translate:0 -3px}
 }
 @media(min-width:931px) {
   .sandbox {margin-top:clamp(36px,2.6vw,47px)}
@@ -947,14 +971,12 @@ footer::before {
   .smallLink {padding-inline:.65em}
   .smallLink .icon {display:none}
   .foot h2 {font-size:clamp(22px,6.5vw,29px)}
-  .credits {font-size:clamp(16px,4.8vw,21px)}
   .back-top {font-size:14px}
 }
 @media(max-width:370px) {
   .gallery-tag {font-size:12px}
   .arrows {gap:5px}
   .caption {font-size:14px}
-  .credits .petal-print {width:1.4em}
 }
 
 /* Incoming letters share the line box of the outgoing label. */
