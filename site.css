@@ -19,7 +19,7 @@
   --green:#00e781; --black:#000; --cream:#faf8ed; --lilac:#a593ff;
   --highlight:var(--green);
   --paper:var(--black); --text:#f5f5f5; --muted:#b3b3b3; --line:#353535; --border:#595959;
-  --flag:var(--green); --check:16px; --flag-width:calc(5 * var(--check));
+  --flag:var(--green); --check:16px;
   /* One centered column for the header, hero, sections and footer. */
   --pad:max(4%, (100% - 1280px) / 2); --head:clamp(76px,7.2vw,100px);
   --space:clamp(40px,4vw,54px); --ease:cubic-bezier(.25,.76,.23,1);
@@ -872,11 +872,15 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
   .get-console {font-size:15px}
 }
 
-/* Let the checker alone mark the start of each chapter. */
+/* Shift by one complete tile so the two rows loop inside the text margins. */
+@keyframes checker-slide {
+  to {background-position:var(--check) 0}
+}
 .content > section::before,footer::before {
-  content:"";position:absolute;top:0;left:var(--pad);width:var(--flag-width);height:var(--check);
+  content:"";position:absolute;top:0;inset-inline:var(--pad);height:var(--check);
   transform:translateY(-50%);pointer-events:none;
-  background:repeating-conic-gradient(var(--flag) 0 25%,transparent 25% 50%) 0 0/var(--check) var(--check)
+  background:repeating-conic-gradient(var(--flag) 0 25%,transparent 25% 50%) 0 0/var(--check) var(--check);
+  animation:checker-slide 1.6s linear infinite
 }
 /* Keep both rows above the green footer so the transparent tiles stay visible. */
 footer::before {top:calc(-1 * var(--check))}
