@@ -3,7 +3,8 @@
 (() => {
   'use strict'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  const petal = document.querySelector('#petal')
+  const stars = document.querySelector('#pixel-stars')
+  const core = stars.querySelector('.star-core')
   const download = document.querySelector('.hero .download')
   const hero = document.querySelector('.hero')
   const colors = ['#00e781', '#fffbee', '#bbb1fc', '#111016', '#ffe58c']
@@ -14,6 +15,22 @@
   const ctx = canvas.getContext('2d')
   let frameId
   const animations = []
+
+  // Animate within the SVG so the hit area stays still as the pixels scatter.
+  const constellation = [
+    [core, 'rotate(26deg) scale(1.14)'],
+    [stars.querySelector('.twinkle'), 'rotate(27deg)'],
+    [stars.querySelector('.star-left'), 'translate(-15px, 4px)'],
+    [stars.querySelector('.star-right'), 'translate(6px, -9px)'],
+    [stars.querySelector('.star-bottom'), 'translateY(6px)'],
+    [stars.querySelector('.dust'), 'translate(-4px, -7px)']
+  ]
+  function scatter() {
+    if (reduced.matches || !core.animate || core.getAnimations().length) return
+    for (const [part, pose] of constellation) {
+      part.animate({transform:['none', pose, 'none']}, {duration:800, easing:'ease-in-out'})
+    }
+  }
 
   function stop() {
     if (!canvas.isConnected) return
@@ -102,7 +119,7 @@
     ctx.setTransform(dpr,0,0,dpr,-left*dpr,-top*dpr)
     document.body.append(canvas)
 
-    const origin = petal.getBoundingClientRect()
+    const origin = core.getBoundingClientRect()
     const fromX = origin.left + origin.width/2
     const fromY = origin.top + origin.height/2
     const flight = full && fromY > 0 && y < height
@@ -115,7 +132,7 @@
     const dx = stacked ? width*.985 : film.left-unit*14
     const dy = stacked ? y : cy
     if (full) {
-      bounce(petal, 12, 0)
+      scatter()
       bounce(download, 0, Math.max(0,impact-55))
       bounce(hero.querySelector('h1 [lang="'+document.documentElement.lang+'"] .tape'), 3, impact+95)
     }
@@ -143,7 +160,10 @@
     frameId = requestAnimationFrame(draw)
   }
 
-  for (const button of [petal, download]) {
+  stars.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') scatter()
+  })
+  for (const button of [stars, download]) {
     button.addEventListener('click', () => play(download,true))
   }
   for (const control of document.querySelectorAll('.file,.all-files,.get-console,.arrows button,.episode,.practice summary,#show-search,#show-snippet')) {
@@ -154,7 +174,8 @@
   document.addEventListener('visibilitychange',stop)
   function syncMotion() {
     stop()
-    petal.disabled = !ctx || reduced.matches
+    stars.disabled = !ctx || reduced.matches
+    if (reduced.matches) stars.getAnimations?.({subtree:true}).forEach(animation => animation.cancel())
   }
   reduced.addEventListener('change',syncMotion)
   syncMotion()

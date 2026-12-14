@@ -24,11 +24,11 @@
 <link rel="preload" href="assets/fonts/Syne.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/NotoSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/NotoSansSC.woff2?v=97d546f94265" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=777208724c43">
+<link rel="stylesheet" href="site.css?v=90c26d68b649">
 <script>if (new URLSearchParams(location.search).get('lang')==='zh') document.documentElement.lang='zh'
 try { if(localStorage.getItem('anthem-theme')==='light') document.documentElement.dataset.theme='light' } catch {}</script>
 <script defer src="site.js?v=54f86b26b441"></script>
-<script defer src="stickers.js?v=bdfa8e4b02e4"></script>
+<script defer src="stickers.js?v=5f08f2a292c5"></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
@@ -88,19 +88,35 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
   </a>
   <span id="film-description" hidden><span lang="en">Pale violet flowers on golden stems sway above the water.</span><span lang="zh">金色花茎上的淡紫色花朵在水面上轻轻摇曳。</span></span>
  </div>
- <div class="petal-corner">
-  <span class="sparkles" aria-hidden="true"><i></i><i></i><i></i></span>
-  <button id="petal" type="button" disabled aria-label="Replay pixel animation / 重播像素动效">
-   <svg viewBox="0 0 200 200" class="petal-print" aria-hidden="true" fill="var(--lilac)" stroke="#09090b" stroke-width="6" stroke-linejoin="round">
-    <defs><path id="petal-shape" d="M100 15Q120 40 127 65L157 40 155 93 186 78Q177 157 100 181Q23 157 14 78L45 93 43 40 73 65Q80 40 100 15Z"/></defs>
-    <use href="#petal-shape" fill="var(--cream)" stroke="var(--cream)" stroke-width="24"/>
-    <path d="M100 15Q120 40 127 65L100 159Z" stroke="none"/>
-    <path d="M43 40L73 65 100 151 127 65 157 40 155 93 100 181 45 93Z"/>
-    <path d="M14 78L45 93Q86 118 100 181Q114 118 155 93L186 78Q177 157 100 181Q23 157 14 78Z" fill="#8073e6"/>
-    <use href="#petal-shape" fill="none"/>
-   </svg>
-  </button>
- </div>
+ <button id="pixel-stars" type="button" disabled aria-label="Replay pixel animation / 重播像素动效">
+  <svg viewBox="0 0 250 151" aria-hidden="true" fill="currentColor">
+   <defs>
+    <path id="pixel-star" d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1Z"/>
+    <path id="pixel-cross" d="M-10-32H10V-10H32V10H10V32H-10V10H-32V-10H-10Z"/>
+   </defs>
+   <g class="dust">
+    <path d="M8 49h6v6H8zM119 25h7v7h-7zM230 37h7v7h-7z"/>
+    <path fill="var(--green)" d="M29 43h9v9h-9zM131 36h6v6h-6zM210 8h9v9h-9zM224 142h5v5h-5z"/>
+    <path fill="var(--lilac)" d="M51 25h4v4h4v4h-4v4h-4v-4h-4v-4h4zM52 61h4v4h-4zM76 19h5v5h-5zM141 14h4v4h-4zM233 94h11v11h-11z"/>
+    <path fill="var(--pixel-ink)" d="M184 126h7v7h-7zM158 91h8v8h-8zM132 80h4v4h4v4h-4v4h-4v-4h-4v-4h4z"/>
+    <path fill="var(--cream)" d="M115 106h5v5h-5z"/>
+   </g>
+   <path d="M56 46h6v6h-6zM62 52h6v6h-6zM68 46h6v6h-6zM74 52h6v6h-6zM80 46h6v6h-6zM86 52h6v6h-6zM92 46h6v6h-6z"/>
+   <path fill="var(--pixel-ink)" d="M187 97h7v7h-7zM194 104h7v7h-7zM201 97h7v7h-7zM208 104h7v7h-7zM215 97h7v7h-7z"/>
+   <g stroke="#090a09" stroke-width="3">
+    <g class="twinkle"><path transform="rotate(13 101 24)" fill="var(--green)" stroke-width="2.4" d="M101 11Q103 22 114 24Q103 26 101 37Q99 26 88 24Q99 22 101 11Z"/></g>
+    <g class="star-left"><use href="#pixel-star" transform="translate(87 55) scale(6)" stroke-width=".55" fill="var(--cream)"/></g>
+    <g class="star-right"><use href="#pixel-star" transform="translate(205 52) scale(5)" stroke-width=".6" fill="var(--lilac)"/></g>
+    <path class="star-bottom" fill="var(--green)" d="M213 118h5v5h5v5h-5v5h-5v-5h-5v-5h5Z"/>
+    <g transform="translate(169 51) rotate(-9)" stroke-linejoin="round">
+     <g class="star-core">
+      <use href="#pixel-cross" y="5" fill="#018a51"/>
+      <use href="#pixel-cross" fill="var(--green)"/>
+     </g>
+    </g>
+   </g>
+  </svg>
+ </button>
  <div class="under-reel">
   <div class="project-note">Blender 5.1.2<span class="dot">/</span>EEVEE<span class="dot">/</span><span lang="en">Genshin Impact fan art</span><span lang="zh">《原神》二创</span></div>
   <button id="enlarge" type="button" aria-haspopup="dialog" aria-controls="screening" aria-label="Expand animation / 放大观看动画"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg><span lang="en">Expand</span><span lang="zh">放大观看</span></button>
@@ -123,7 +139,7 @@ try { if(localStorage.getItem('anthem-theme')==='light') document.documentElemen
  <p class="tip"><span lang="en">Keep the Textures folder next to the .blend files after unzipping.<br> Individual downloads already include their textures.</span><span lang="zh">解压后，把 Textures 文件夹和 .blend 文件放在一起。<br>单独下载的话，贴图已经打包进工程了。</span></p>
  </div>
  <div class="list">
- <a class="all-files" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival.zip" download><span><span lang="en">Full project</span><span lang="zh">完整工程包</span></span><small><span class="zip-tag peel"><span>ZIP</span></span> 6.7 MB</small><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a>
+ <a class="all-files" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival.zip" download><span><span lang="en">Full project</span><span lang="zh">完整工程包</span></span><small><span class="zip-tag">ZIP</span> 6.7 MB</small><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a>
  <a class="file" data-preview="scene" href="https://github.com/AnthemZhou/nebulab/releases/download/sabzeruz-v1.0.0/Sabzeruz-Festival-Study.zip" download>
   <img width="80" height="80" alt="" loading="lazy" src="assets/study.webp">
   <div><h3><span lang="en">Study version</span><span lang="zh">优化版工程</span></h3><p><span lang="en">I tidied up the nodes. The render looks a little different.</span><span lang="zh">我重新整理了节点，效果跟原版有点区别。</span></p></div>
