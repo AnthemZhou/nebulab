@@ -229,6 +229,7 @@ figcaption {margin:10px 0 12px}
 .under {display:inline-flex;color:var(--text);gap:4px;align-items:baseline}
 .doclinks {font-size:var(--copy-size);flex-wrap:wrap;margin-top:1.5em;gap:1.8em}
 footer {
+  position:relative;
   --text:var(--black);--muted:var(--black);--border:#000a;--highlight:var(--black);--flag:var(--green);
   background:var(--green);color:var(--black);
   padding-block:clamp(26px,2.4vw,34px) clamp(20px,1.8vw,26px)
@@ -882,8 +883,8 @@ kbd {font:inherit;font-size:.84em;color:var(--text);padding:.04em .46em .12em;bo
   background:repeating-conic-gradient(var(--flag) 0 25%,transparent 25% 50%) 0 0/var(--check) var(--check);
   animation:checker-slide 1.6s linear infinite
 }
-/* Keep both rows above the green footer so the transparent tiles stay visible. */
-footer::before {top:calc(-1 * var(--check))}
+/* The lower row cuts the page color into the green footer. */
+footer::before {background-color:var(--paper)}
 #files .tape {--strip:var(--green);color:var(--black);transform:rotate(-4deg)}
 #tutorials .tape {transform:rotate(1.8deg)}
 #plugin-title .tape {--strip:var(--lilac);color:var(--black);transform:rotate(-2.5deg)}
@@ -990,7 +991,6 @@ footer::before {top:calc(-1 * var(--check))}
 .zip-tag {padding:.24em .55em;border-radius:.4em;margin-right:.55em;font:500 1em/1.2 var(--body)}
 #usage .doclinks .under {gap:.6em}
 #usage .doclinks .icon {color:var(--highlight)}
-footer {position:relative;margin-top:var(--check)}
 @media (prefers-reduced-motion:no-preference) {
   .nc-key kbd,.arrows button,.zip-tag {transition:translate .15s var(--ease),box-shadow .15s var(--ease)}
   @media (hover:hover) {
